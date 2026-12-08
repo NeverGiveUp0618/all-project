@@ -29,6 +29,8 @@ const dom = new JSDOM(html, {
     w.localStorage.setItem('yst_stat_bazi', JSON.stringify({ text: '尚未开始练习', at: 1 }));
     // 金刚长寿
     w.localStorage.setItem('jingang_practice_v1', JSON.stringify({ v: 1, sessions: 3, read: { 'jg-1': 1 }, mastered: { 'jg-1': true, 'cs-1': true } }));
+    // 识症医鉴
+    w.localStorage.setItem('yishi_study_v1', JSON.stringify({ v: 1, viewed: { urticaria: 1, stroke: 1 }, saved: { urticaria: true } }));
   }
 });
 const d = dom.window.document;
@@ -38,10 +40,10 @@ setTimeout(() => {
   const nos = cards.map(c => c.querySelector('.no').textContent);
 
   console.log('\n== 顺序固定 ==');
-  ok(cards.length === 10, '10 张卡片（含第10张山门功法金刚长寿）');
-  ok(keys.join() === 'mangpai,bazi,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse,jingang',
+  ok(cards.length === 11, '11 张卡片（含第10张金刚长寿、第11张识症医鉴）');
+  ok(keys.join() === 'mangpai,bazi,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse,jingang,yishi',
      '顺序＝html 原序（即便 lrcourse 用了 99 次也没被提到前面）');
-  ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖,拾', '序号壹到拾，没乱');
+  ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖,拾,拾壹', '序号壹到拾壹，没乱');
   ok(!/appendChild\(c\)/.test(html) || !/sort\(function\(a,b\)/.test(html),
      '源码里没有按频率重排的逻辑');
 
@@ -64,6 +66,9 @@ setTimeout(() => {
     const jg = d.querySelector('.card[data-app="jingang"] .badge');
     ok(/行功 <b>3<\/b> 次/.test(jg.innerHTML) && /精修 <b>2<\/b>\/18 式/.test(jg.innerHTML),
        '金刚长寿卡显示实时行功与精修进度');
+    const ys = d.querySelector('.card[data-app="yishi"] .badge');
+    ok(/已识 <b>2<\/b> 症/.test(ys.innerHTML) && /收藏 <b>1<\/b> 条/.test(ys.innerHTML),
+       '识症医鉴卡显示实时识症与收藏进度');
     // ⚠️ 只查 badge：整页 innerHTML 会扫到 <script> 里的注释，那不算显示出来
     const badges = [...d.querySelectorAll('.card .badge')].map(b => b.innerHTML).join('|');
     ok(!/尚未|暂无|还没/.test(badges), '徽章里不出现「尚未开始」这类占位文本');
@@ -71,7 +76,7 @@ setTimeout(() => {
 
   console.log('\n== 两处 App 名一致 ==');
   const names = [...html.matchAll(/(\w+):'([^']+)'/g)].filter(m => keys.includes(m[1]));
-  ok(names.length === 10, 'index.html 的 NAMES 覆盖 10 个 App');
+  ok(names.length === 11, 'index.html 的 NAMES 覆盖 11 个 App');
   ok(names.every(m => new RegExp(m[1] + '\\s*:\\s*\\{u:').test(view)), 'view.html 的 APP 表也都有');
 
   console.log('\n== 进度备份 ==');

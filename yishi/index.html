@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#081115">
+<title>识症医鉴 · 易术堂医门</title>
+<link rel="icon" href="../icon192.png">
+<link rel="apple-touch-icon" href="../icon180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a id="wst-home-portal" href="../" aria-label="返回易术堂" title="返回易术堂">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+  </a>
+  <script id="wst-frame-guard">
+    (function(){try{if(window.self!==window.top){var el=document.getElementById('wst-home-portal');if(el)el.style.display='none';}}catch(e){}})();
+  </script>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-seal">医</span>
+        <div class="brand-txt">
+          <strong>识症医鉴</strong>
+          <small>按部位识病 · 易混淆鉴别 · 就医分诊图鉴</small>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="btn-theme" aria-label="切换玄青与素纸主题">
+        <span class="theme-dot"></span><span id="theme-lbl">素纸版</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 视图一：按身体部位识病（人体交互图 + 搜索 + 病症卡） -->
+    <section class="view active" id="view-body" aria-label="按部位识病">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="search-input" placeholder="搜症状或关键词：如 蚊子咬、起包、右下腹、胸闷、眼胀、腿肿..." autocomplete="off">
+        <button type="button" id="search-clear" hidden>清除</button>
+      </div>
+
+      <div class="body-hero" id="body-hero">
+        <div class="bodymap-panel">
+          <div class="panel-cap">点选身体区域 · 快速筛查</div>
+          <div id="bodymap-wrap"></div>
+        </div>
+        <div class="region-side">
+          <div class="hero-note">
+            <strong>不会看病，但要「认得出病、别扛错急症」</strong>
+            <p>很多大麻烦一开始都像小毛病（如荨麻疹像蚊子咬、带状疱疹像岔气、心梗像胃痛）。点左侧人体区域或直接搜症状，秒看直观特征图、挂什么科、要不要立刻去急诊。</p>
+          </div>
+          <div class="region-chips" id="region-chips"></div>
+        </div>
+      </div>
+
+      <div class="list-head">
+        <h2 id="list-title">全部常见与高危病症</h2>
+        <span class="list-count" id="list-count"></span>
+      </div>
+      <div class="disease-grid" id="disease-grid"></div>
+      <div class="disclaimer">提示：本图鉴仅作日常健康科普、常见混淆症状识别与医院挂号分诊参考，不构成临床诊断或治疗处方。身体不适请及时前往正规医院由医生面诊。</div>
+    </section>
+
+    <!-- 视图二：病症详情页（直观图谱 + 五维救命卡片） -->
+    <section class="view" id="view-detail" aria-label="病症详情">
+      <div class="detail-nav">
+        <button type="button" class="dnav-btn" id="btn-back-list">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          返回列表
+        </button>
+        <button type="button" class="dnav-btn" id="btn-bookmark">加入识症收藏</button>
+      </div>
+      <article class="detail-card" id="detail-content"></article>
+    </section>
+
+    <!-- 视图三：极易搞混对照专区 -->
+    <section class="view" id="view-confuse" aria-label="极易混淆对照">
+      <div class="sec-head">
+        <span class="sec-seal">辨</span>
+        <div>
+          <h2>最易搞混的症状对照</h2>
+          <p>别把大病当小毛病扛着，点开看直观鉴别图谱</p>
+        </div>
+      </div>
+      <div class="confuse-grid" id="confuse-grid"></div>
+    </section>
+
+    <!-- 视图四：急诊红牌墙 -->
+    <section class="view" id="view-urgent" aria-label="急诊红牌墙">
+      <div class="urgent-banner">
+        <strong>遇到以下高危信号，别等、别扛、别搜偏方——立刻去急诊科或拨打 120</strong>
+        <p>黄金抢救窗口以分钟计，提前认识这些致命症状，关键时刻能救自己和家人一命。</p>
+      </div>
+      <div class="disease-grid" id="urgent-grid"></div>
+    </section>
+
+    <!-- 视图五：我的识症清单 -->
+    <section class="view" id="view-mine" aria-label="我的识症清单">
+      <div class="mine-summary" id="mine-summary"></div>
+      <div class="sec-head" style="margin-top:18px">
+        <span class="sec-seal">藏</span>
+        <div>
+          <h2>已收藏的重点病症</h2>
+          <p>日常高频或家人需留意的病症，点开随时复查</p>
+        </div>
+      </div>
+      <div class="disease-grid" id="saved-grid"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button type="button" class="tab active" data-tab="body">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v8.5M7 10.5h10M9 20l3-4 3 4"/></svg>
+      </span>
+      <span class="tab-tx">部位</span>
+    </button>
+    <button type="button" class="tab" data-tab="confuse">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M10.5 12h3"/></svg>
+      </span>
+      <span class="tab-tx">易混</span>
+    </button>
+    <button type="button" class="tab" data-tab="urgent">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+      </span>
+      <span class="tab-tx">红牌</span>
+    </button>
+    <button type="button" class="tab" data-tab="mine">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg>
+      </span>
+      <span class="tab-tx">收藏</span>
+    </button>
+  </nav>
+
+  <script src="../guard.js"></script>
+  <script src="data.js"></script>
+  <script src="visuals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

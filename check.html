@@ -118,6 +118,12 @@ if (!ls) {
       if (!s) return '';
       var ses = +s.sessions || 0, m = Object.keys(s.mastered || {}).filter(function (k) { return s.mastered[k]; }).length;
       return (ses || m) ? ('行功 ' + ses + ' 次 · 精修 ' + m + '/18 式') : '';
+    }],
+    ['识症医鉴', function () {
+      var s = J('yishi_study_v1', null);
+      if (!s) return '';
+      var v = Object.keys(s.viewed || {}).length, sv = Object.keys(s.saved || {}).filter(function (k) { return s.saved[k]; }).length;
+      return (v || sv) ? ('已识 ' + v + ' 症 · 收藏 ' + sv + ' 条') : '';
     }]
   ];
   var t = document.getElementById('apps'), any = false;

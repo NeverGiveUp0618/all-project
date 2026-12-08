@@ -198,7 +198,11 @@
     $('detail-content').innerHTML =
       '<div class="sp-layout">' +
         '<div class="sp-art">' +
-          DG.renderMoveSVG(move.id, { uid: 'd' }) +
+          '<div id="detail-svg-host" style="width:100%;display:grid;place-items:center">' + DG.renderMoveSVG(move.id, { uid: 'd' }) + '</div>' +
+          '<div class="sp-art-actions">' +
+            '<button type="button" class="art-btn" id="btn-anim-toggle">暂停演示</button>' +
+            '<button type="button" class="art-btn" id="btn-anim-speed">慢放 0.65x</button>' +
+          '</div>' +
           '<div class="sp-art-actions">' +
             '<button type="button" class="art-btn" id="btn-single-prac">单式带练</button>' +
             '<button type="button" class="art-btn cinnabar' + (mastered ? ' stamped' : '') + '" id="btn-toggle-master">' +
@@ -229,6 +233,17 @@
         '</div>' +
       '</div>';
 
+    var animCtrl = DG.startMoveAnimation($('detail-svg-host'), move.id, { speed: 1.0 });
+    $('btn-anim-toggle').addEventListener('click', function () {
+      if (!animCtrl) return;
+      animCtrl.paused = !animCtrl.paused;
+      this.textContent = animCtrl.paused ? '播放演示' : '暂停演示';
+    });
+    $('btn-anim-speed').addEventListener('click', function () {
+      if (!animCtrl) return;
+      animCtrl.speed = animCtrl.speed < 0.9 ? 1.0 : 0.65;
+      this.textContent = animCtrl.speed < 0.9 ? '恢复 1.0x' : '慢放 0.65x';
+    });
     $('btn-toggle-master').addEventListener('click', function () {
       state.mastered[move.id] = !state.mastered[move.id];
       if (!state.mastered[move.id]) delete state.mastered[move.id];
@@ -355,6 +370,7 @@
 
     if (isNewMove) {
       $('st-svg').innerHTML = DG.renderMoveSVG(move.id, { uid: 'p' });
+      prac.animCtrl = DG.startMoveAnimation($('st-svg'), move.id, { speed: 1 / getSpeedFactor() });
       playBell('move');
     } else if (prac.phaseIdx === 0) {
       playBell('rep');
@@ -611,6 +627,7 @@
     });
     $('btn-st-toggle').addEventListener('click', function () {
       prac.paused = !prac.paused;
+      if (prac.animCtrl) prac.animCtrl.paused = prac.paused;
       this.textContent = prac.paused ? '继 续' : '暂 停';
     });
     $('btn-st-prev').addEventListener('click', function () {
