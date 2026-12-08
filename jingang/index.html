@@ -212,9 +212,12 @@
       <div class="prac-done" id="prac-done" hidden>
         <div class="done-seal">功德<br>圆满</div>
         <h3 id="done-title">本轮行功圆满</h3>
-        <p id="done-desc">气血周流，收功归丹。切记半小时内避风避冷饮。</p>
+        <p id="done-desc">气血周流，收功归丹。切记半小时内避风避冷饮。（行功记录默认由你手动标注，不会自动计次）</p>
         <div class="done-stats" id="done-stats"></div>
-        <button type="button" class="start-btn" id="btn-done-back">返 回 行 功 台</button>
+        <div class="done-actions">
+          <button type="button" class="art-btn cinnabar" id="btn-done-mark">手动记入今日行功</button>
+          <button type="button" class="start-btn" id="btn-done-back">返 回 行 功 台</button>
+        </div>
       </div>
     </section>
 
@@ -239,9 +242,21 @@
       <div class="doctrine-list" id="doctrine-list"></div>
     </section>
 
-    <!-- 视图五：修为录（境界、精修印记、行功日志） -->
+    <!-- 视图五：修为录（境界、手动标注行功、精修印记、行功日志） -->
     <section class="view" id="view-record" aria-label="功法修为录">
       <div class="realm-card" id="realm-card"></div>
+
+      <div class="manual-log-card">
+        <div class="setup-label" style="margin-top:0">手动标注行功（由你自己掌控，不自动计次）</div>
+        <div class="manual-row">
+          <button type="button" class="manual-btn yang" id="btn-log-jg">＋ 记一次金刚功</button>
+          <button type="button" class="manual-btn yin" id="btn-log-cs">＋ 记一次长寿功</button>
+        </div>
+        <div class="manual-note-row">
+          <input type="text" id="manual-note" placeholder="可选备注：如 晨练7遍微汗、睡前原传五部..." maxlength="40">
+        </div>
+      </div>
+
       <div class="sec-head" style="margin-top:22px">
         <span class="sec-seal">印记</span>
         <div>

@@ -412,6 +412,38 @@
     }, stepMs);
   }
 
+  function recalcFromLogs() {
+    var logs = state.logs || [];
+    var days = {};
+    for (var i = 0; i < logs.length; i++) {
+      if (logs[i] && logs[i].date) days[logs[i].date] = (days[logs[i].date] || 0) + 1;
+    }
+    state.sessions = logs.length;
+    state.days = days;
+  }
+
+  function addManualLog(label, note) {
+    state.logs = state.logs || [];
+    state.logs.unshift({
+      id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      date: todayStr(),
+      label: label,
+      note: (note || '').trim()
+    });
+    if (state.logs.length > 200) state.logs = state.logs.slice(0, 200);
+    recalcFromLogs();
+    saveState();
+    renderRecord();
+  }
+
+  function removeManualLog(idx) {
+    if (!state.logs || idx < 0 || idx >= state.logs.length) return;
+    state.logs.splice(idx, 1);
+    recalcFromLogs();
+    saveState();
+    renderRecord();
+  }
+
   function finishPractice() {
     stopPracticeTimer();
     prac.running = false;
@@ -419,27 +451,20 @@
 
     var sec = Math.max(10, Math.round((Date.now() - prac.startedAt) / 1000));
     var min = Math.max(1, Math.round(sec / 60));
-    var tk = todayStr();
 
-    state.sessions = (+state.sessions || 0) + 1;
-    state.totalReps = (+state.totalReps || 0) + Math.max(1, prac.completedReps);
-    state.days[tk] = (+state.days[tk] || 0) + 1;
-    state.logs = state.logs || [];
-    state.logs.unshift({ date: tk, label: prac.label, reps: Math.max(1, prac.completedReps), min: min });
-    if (state.logs.length > 30) state.logs = state.logs.slice(0, 30);
-    /* 把本轮练过的招式标记为已阅 */
-    for (var i = 0; i < prac.queue.length; i++) {
-      state.read[prac.queue[i].id] = state.read[prac.queue[i].id] || Date.now();
-    }
-    saveState();
-
+    /* 不自动计次：行功次数由用户自行手动标注 */
     $('prac-stage').hidden = true;
     $('prac-done').hidden = false;
     $('done-title').textContent = prac.label + ' · 圆满收功';
     $('done-stats').innerHTML =
-      '<div><b>' + min + ' 分</b><span>本轮用时</span></div>' +
-      '<div><b>' + Math.max(1, prac.completedReps) + ' 遍</b><span>累计行功</span></div>' +
-      '<div><b>' + state.sessions + ' 次</b><span>总修习轮数</span></div>';
+      '<div><b>' + min + ' 分</b><span>本轮跟随用时</span></div>' +
+      '<div><b>' + Math.max(1, prac.completedReps) + ' 遍</b><span>本轮演示遍数</span></div>' +
+      '<div><b>' + (+state.sessions || 0) + ' 次</b><span>已手动标注</span></div>';
+    var markBtn = $('btn-done-mark');
+    if (markBtn) {
+      markBtn.disabled = false;
+      markBtn.textContent = '手动记入今日行功';
+    }
   }
 
   /* ===== 经络速查 & 道长心法总纲 ===== */
@@ -511,10 +536,11 @@
 
     var logs = state.logs || [];
     $('log-list').innerHTML = logs.length
-      ? logs.slice(0, 10).map(function (l) {
-          return '<div class="log-row"><span><b>' + l.label + '</b> · ' + l.reps + ' 遍（约 ' + l.min + ' 分钟）</span><span style="color:var(--ink-dim)">' + l.date + '</span></div>';
+      ? logs.slice(0, 30).map(function (l, idx) {
+          var detail = l.note ? (' · ' + l.note) : (l.reps ? (' · ' + l.reps + ' 遍') : '');
+          return '<div class="log-row"><span><b>' + l.label + '</b>' + detail + '</span><span><span style="color:var(--ink-dim)">' + l.date + '</span><button type="button" class="log-del" data-del-log="' + idx + '">删</button></span></div>';
         }).join('')
-      : '<div class="log-empty">尚未留下行功记录，前往「行功」台开启第一轮修炼吧。</div>';
+      : '<div class="log-empty">尚未标注行功记录。练完后点上方按钮由你自己记一笔。</div>';
   }
 
   /* ===== 事件绑定 ===== */
@@ -644,10 +670,31 @@
         finishPractice();
       }
     });
+    $('btn-done-mark').addEventListener('click', function () {
+      addManualLog(prac.label || '金刚长寿功', '');
+      this.disabled = true;
+      this.textContent = '已记入今日行功';
+    });
     $('btn-done-back').addEventListener('click', function () {
       $('prac-done').hidden = true;
       $('prac-setup').hidden = false;
       renderRecord();
+    });
+
+    /* 手动标注行功 & 删除撤销 */
+    $('btn-log-jg').addEventListener('click', function () {
+      var noteEl = $('manual-note');
+      addManualLog('八部金刚功', noteEl ? noteEl.value : '');
+      if (noteEl) noteEl.value = '';
+    });
+    $('btn-log-cs').addEventListener('click', function () {
+      var noteEl = $('manual-note');
+      addManualLog('八部长寿功', noteEl ? noteEl.value : '');
+      if (noteEl) noteEl.value = '';
+    });
+    $('log-list').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-del-log]') : null;
+      if (btn) removeManualLog(+btn.getAttribute('data-del-log'));
     });
 
     /* 键盘左右键翻页 */

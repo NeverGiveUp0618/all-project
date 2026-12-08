@@ -71,7 +71,7 @@ setTimeout(() => {
   ok(d.querySelectorAll('#stamp-wall .sw-item').length === 18, '修为录展示全部18式印记墙');
   ok(d.getElementById('realm-card').textContent.includes('1/18'), '精修印记计数准确');
 
-  console.log('\n== 带练行功台 ==');
+  console.log('\n== 带练行功台（不自动计次）与手动标注 ==');
   d.querySelector('.tab[data-tab="practice"]').click();
   d.querySelector('#prac-suite-grid [data-suite="changshou5"]').click();
   d.getElementById('btn-start-prac').click();
@@ -80,7 +80,16 @@ setTimeout(() => {
   for (let i = 0; i < 5; i++) d.getElementById('btn-st-next').click();
   ok(!d.getElementById('prac-done').hidden, '完整行功后展示功德圆满印记卡');
   st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
-  ok(st.sessions === 1 && st.logs.length === 1, '完功自动累计行功次数与日志');
+  ok(!st.sessions && (!st.logs || st.logs.length === 0), '带练结束不自动计次（严格交由用户手动标注）');
+  // 手动标注一次金刚功，再验证删除撤销
+  d.querySelector('.tab[data-tab="record"]').click();
+  d.getElementById('manual-note').value = '晨练7遍';
+  d.getElementById('btn-log-jg').click();
+  st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
+  ok(st.sessions === 1 && st.logs.length === 1 && st.logs[0].note === '晨练7遍', '手动标注行功成功并保存备注');
+  d.querySelector('#log-list [data-del-log="0"]').click();
+  st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
+  ok(st.sessions === 0 && st.logs.length === 0, '手动删除撤销行功记录正常');
 
   dom.window.close();
   console.log(`\n${fail ? '✗' : '✓'} 通过 ${pass} 项，失败 ${fail} 项`);
