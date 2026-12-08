@@ -17,7 +17,9 @@
     suite: 'jingang',
     reps: 5,
     speed: 'normal',
+    voice: true,
     sound: true,
+    zen: false,
     running: false,
     paused: false,
     queue: [],
@@ -26,8 +28,11 @@
     phaseIdx: 0,
     timer: null,
     startedAt: 0,
-    audioCtx: null
+    audioCtx: null,
+    voiceAudio: null,
+    wakeLock: null
   };
+  var selectedFeels = {};
 
   function $(id) { return document.getElementById(id); }
 
@@ -118,7 +123,7 @@
     for (var i = 0; i < views.length; i++) {
       views[i].classList.toggle('active', views[i].id === viewId);
     }
-    var tabName = (viewId === 'view-detail' || viewId === 'view-volume') ? 'books' : viewId.replace('view-', '');
+    var tabName = (viewId === 'view-detail' || viewId === 'view-volume' || viewId === 'view-scroll') ? 'books' : viewId.replace('view-', '');
     currentTab = tabName;
     var tabs = document.querySelectorAll('.tab');
     for (var j = 0; j < tabs.length; j++) {
@@ -143,6 +148,20 @@
   function openBookVolume(bookKey, push) {
     renderBookList(bookKey);
     showView('view-volume', push !== false, { book: currentBook });
+  }
+
+  function openScrollOverview(bookKey, push) {
+    currentBook = bookKey === 'changshou' ? 'changshou' : 'jingang';
+    var book = DATA.books[currentBook];
+    $('scroll-title').textContent = book.title + ' · 全卷一屏图谱';
+    $('scroll-sheet').innerHTML = book.moves.map(function (m) {
+      return '<button type="button" class="sc-tile" data-open-move="' + m.id + '">' +
+        '<span class="sc-no">' + m.badge + '</span>' +
+        DG.renderMoveSVG(m.id, { compact: true, uid: 's' }) +
+        '<span class="sc-nm">' + m.short + '</span>' +
+      '</button>';
+    }).join('');
+    showView('view-scroll', push !== false, { book: currentBook });
   }
 
   /* ===== 卷册与招式目录 ===== */
@@ -204,9 +223,15 @@
     $('btn-next-move').dataset.target = idx < list.length - 1 ? list[idx + 1].id : '';
 
     var mastered = !!(state.mastered && state.mastered[move.id]);
-    var stepsHtml = move.steps.map(function (st) {
-      return '<li class="step-item"><span class="step-ph">' + st.phase + '</span><span>' + st.text + '</span></li>';
+    var stepsHtml = move.steps.map(function (st, sIdx) {
+      return '<li class="step-item" data-step-idx="' + sIdx + '"><span class="step-ph">' + st.phase + '</span><span>' + st.text + '</span></li>';
     }).join('');
+    var pitfallHtml = move.pitfall
+      ? '<div class="sp-block"><h4>易错红黑榜</h4><div class="pitfall-grid">' +
+          '<div class="pf-box wrong"><b>常见错法（避坑）</b>' + move.pitfall.wrong + '</div>' +
+          '<div class="pf-box right"><b>正确要领（正解）</b>' + move.pitfall.right + '</div>' +
+        '</div></div>'
+      : '';
 
     $('detail-content').innerHTML =
       '<div class="sp-layout">' +
@@ -236,7 +261,8 @@
             '<div class="sp-seal-big">' + move.seal + '</div>' +
           '</div>' +
           '<div class="sp-koujue">' + move.koujue + '</div>' +
-          '<div class="sp-block"><h4>身法步骤（建议 ' + move.defaultReps + ' / 7 / 9 遍）</h4><ol class="step-list">' + stepsHtml + '</ol></div>' +
+          '<div class="sp-block"><h4>身法步骤（建议 ' + move.defaultReps + ' / 7 / 9 遍）<span class="step-hint">点步骤定格看动作</span></h4><ol class="step-list" id="detail-step-list">' + stepsHtml + '</ol></div>' +
+          pitfallHtml +
           '<div class="sp-block"><h4>内功心法与呼吸</h4><div class="sp-box"><b>心法：</b>' + move.mind + '<br><br><b>呼吸：</b>' + move.breath + '</div></div>' +
           '<div class="sp-block"><h4>主调经络与功效</h4>' +
             '<div class="sp-chips">' + move.meridians.concat(move.organs).map(function (c) { return '<span class="sp-chip">' + c + '</span>'; }).join('') + '</div>' +
@@ -251,12 +277,26 @@
       if (!animCtrl) return;
       animCtrl.paused = !animCtrl.paused;
       this.textContent = animCtrl.paused ? '播放演示' : '暂停演示';
+      if (!animCtrl.paused) {
+        document.querySelectorAll('#detail-step-list .step-item').forEach(function (li) { li.classList.remove('active'); });
+      }
     });
     $('btn-anim-speed').addEventListener('click', function () {
       if (!animCtrl) return;
       animCtrl.speed = animCtrl.speed < 0.9 ? 1.0 : 0.65;
       this.textContent = animCtrl.speed < 0.9 ? '恢复 1.0x' : '慢放 0.65x';
     });
+    var stepList = $('detail-step-list');
+    if (stepList) {
+      stepList.addEventListener('click', function (e) {
+        var li = e.target.closest ? e.target.closest('.step-item') : null;
+        if (!li) return;
+        var sIdx = +li.getAttribute('data-step-idx') || 0;
+        stepList.querySelectorAll('.step-item').forEach(function (el) { el.classList.toggle('active', el === li); });
+        DG.setMoveFrame($('detail-svg-host'), move.id, sIdx);
+        $('btn-anim-toggle').textContent = '播放演示';
+      });
+    }
     $('btn-toggle-master').addEventListener('click', function () {
       state.mastered[move.id] = !state.mastered[move.id];
       if (!state.mastered[move.id]) delete state.mastered[move.id];
@@ -332,8 +372,48 @@
     $('prac-est').textContent = '共 ' + q.length + ' 式 · 预计约 ' + min + ' 分钟';
   }
 
+  /* ===== 离线语音指令播报（带独立开关） + 防熄屏 Wake Lock ===== */
+  function stopVoice() {
+    try {
+      if (prac.voiceAudio) { prac.voiceAudio.pause(); prac.voiceAudio.currentTime = 0; }
+    } catch (e) {}
+  }
+
+  function playVoice(clipKey) {
+    if (!prac.voice || !clipKey) return;
+    try {
+      stopVoice();
+      if (!prac.voiceAudio && typeof Audio === 'function') prac.voiceAudio = new Audio();
+      if (!prac.voiceAudio) return;
+      prac.voiceAudio.src = 'audio/' + clipKey + '.mp3';
+      var p = prac.voiceAudio.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function acquireWakeLock() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request('screen').then(function (lock) { prac.wakeLock = lock; }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function releaseWakeLock() {
+    try {
+      if (prac.wakeLock && prac.wakeLock.release) prac.wakeLock.release().catch(function () {});
+      prac.wakeLock = null;
+    } catch (e) {}
+  }
+
   function stopPracticeTimer() {
     if (prac.timer) { clearInterval(prac.timer); prac.timer = null; }
+  }
+
+  function endPracticeResources() {
+    stopPracticeTimer();
+    stopVoice();
+    releaseWakeLock();
   }
 
   function startPracticeSession(queue, reps, label) {
@@ -354,8 +434,12 @@
     $('prac-stage').hidden = false;
     $('st-book-tag').textContent = label;
     $('btn-st-toggle').textContent = '暂 停';
-    $('btn-st-sound').textContent = prac.sound ? '声开' : '静音';
+    $('btn-st-voice').textContent = prac.voice ? '指令开' : '指令关';
+    $('btn-st-sound').textContent = prac.sound ? '磬开' : '静音';
+    $('prac-stage').classList.toggle('zen', !!prac.zen);
+    $('btn-st-zen').textContent = prac.zen ? '常显' : '大字';
 
+    acquireWakeLock();
     showView('view-practice', true, { practicing: true });
     renderStageFrame(true);
     scheduleTick();
@@ -385,8 +469,11 @@
       $('st-svg').innerHTML = DG.renderMoveSVG(move.id, { uid: 'p' });
       prac.animCtrl = DG.startMoveAnimation($('st-svg'), move.id, { speed: 1 / getSpeedFactor() });
       playBell('move');
-    } else if (prac.phaseIdx === 0) {
-      playBell('rep');
+      playVoice(move.id);
+    } else {
+      if (prac.phaseIdx === 0) playBell('rep');
+      var cueClips = ['cue_inhale', 'cue_hold', 'cue_exhale'];
+      playVoice(cueClips[prac.phaseIdx % 3]);
     }
 
     var ring = $('st-breath-ring');
@@ -435,13 +522,14 @@
     state.days = days;
   }
 
-  function addManualLog(label, note) {
+  function addManualLog(label, note, feels) {
     state.logs = state.logs || [];
     state.logs.unshift({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       date: todayStr(),
       label: label,
-      note: (note || '').trim()
+      note: (note || '').trim(),
+      feels: Array.isArray(feels) ? feels.slice() : []
     });
     if (state.logs.length > 200) state.logs = state.logs.slice(0, 200);
     recalcFromLogs();
@@ -459,8 +547,10 @@
 
   function finishPractice() {
     stopPracticeTimer();
+    releaseWakeLock();
     prac.running = false;
     playBell('move');
+    playVoice('cue_done');
 
     var sec = Math.max(10, Math.round((Date.now() - prac.startedAt) / 1000));
     var min = Math.max(1, Math.round(sec / 60));
@@ -551,9 +641,19 @@
     $('log-list').innerHTML = logs.length
       ? logs.slice(0, 30).map(function (l, idx) {
           var detail = l.note ? (' · ' + l.note) : (l.reps ? (' · ' + l.reps + ' 遍') : '');
-          return '<div class="log-row"><span><b>' + l.label + '</b>' + detail + '</span><span><span style="color:var(--ink-dim)">' + l.date + '</span><button type="button" class="log-del" data-del-log="' + idx + '">删</button></span></div>';
+          var fhtml = (l.feels && l.feels.length)
+            ? '<span class="log-tags">' + l.feels.map(function (f) { return '<span class="log-tag">' + f + '</span>'; }).join('') + '</span>'
+            : '';
+          return '<div class="log-row"><span><b>' + l.label + '</b>' + detail + fhtml + '</span><span><span style="color:var(--ink-dim)">' + l.date + '</span><button type="button" class="log-del" data-del-log="' + idx + '">删</button></span></div>';
         }).join('')
       : '<div class="log-empty">尚未标注行功记录。练完后点上方按钮由你自己记一笔。</div>';
+
+    var ftWrap = $('feel-tags');
+    if (ftWrap && DATA.FEEL_TAGS) {
+      ftWrap.innerHTML = DATA.FEEL_TAGS.map(function (t) {
+        return '<button type="button" class="ftag' + (selectedFeels[t] ? ' on' : '') + '" data-feel="' + t + '">' + t + '</button>';
+      }).join('');
+    }
   }
 
   /* ===== 事件绑定 ===== */
@@ -574,6 +674,15 @@
     $('btn-back-cover').addEventListener('click', function () {
       updateCoverStats();
       showView('view-books', true);
+    });
+    $('btn-open-scroll').addEventListener('click', function () {
+      openScrollOverview(currentBook, true);
+    });
+    $('btn-scroll-back').addEventListener('click', function () {
+      openBookVolume(currentBook, true);
+    });
+    $('btn-scroll-switch').addEventListener('click', function () {
+      openScrollOverview(currentBook === 'jingang' ? 'changshou' : 'jingang', false);
     });
 
     /* 卷上 / 卷下切换 */
@@ -613,7 +722,7 @@
       tab.addEventListener('click', function () {
         var name = tab.getAttribute('data-tab');
         if (prac.running && name !== 'practice') {
-          stopPracticeTimer();
+          endPracticeResources();
           prac.running = false;
           $('prac-stage').hidden = true;
           $('prac-setup').hidden = false;
@@ -649,6 +758,10 @@
       prac.speed = btn.getAttribute('data-speed') || 'normal';
       updateEstimate();
     });
+    $('prac-voice').addEventListener('change', function () {
+      prac.voice = !!this.checked;
+      try { localStorage.setItem('jingang_voice_v1', prac.voice ? '1' : '0'); } catch (e) {}
+    });
     $('prac-sound').addEventListener('change', function () { prac.sound = !!this.checked; });
 
     $('btn-start-prac').addEventListener('click', function () {
@@ -660,13 +773,25 @@
       startPracticeSession(getSuiteQueue(prac.suite), prac.reps, titles[prac.suite]);
     });
 
+    $('btn-st-voice').addEventListener('click', function () {
+      prac.voice = !prac.voice;
+      if (!prac.voice) stopVoice();
+      this.textContent = prac.voice ? '指令开' : '指令关';
+      $('prac-voice').checked = prac.voice;
+      try { localStorage.setItem('jingang_voice_v1', prac.voice ? '1' : '0'); } catch (e) {}
+    });
     $('btn-st-sound').addEventListener('click', function () {
       prac.sound = !prac.sound;
-      this.textContent = prac.sound ? '声开' : '静音';
+      this.textContent = prac.sound ? '磬开' : '静音';
       $('prac-sound').checked = prac.sound;
     });
+    $('btn-st-zen').addEventListener('click', function () {
+      prac.zen = !prac.zen;
+      $('prac-stage').classList.toggle('zen', prac.zen);
+      this.textContent = prac.zen ? '常显' : '大字';
+    });
     $('btn-st-quit').addEventListener('click', function () {
-      stopPracticeTimer();
+      endPracticeResources();
       prac.running = false;
       $('prac-stage').hidden = true;
       $('prac-setup').hidden = false;
@@ -701,17 +826,27 @@
       renderRecord();
     });
 
-    /* 手动标注行功 & 删除撤销 */
-    $('btn-log-jg').addEventListener('click', function () {
-      var noteEl = $('manual-note');
-      addManualLog('八部金刚功', noteEl ? noteEl.value : '');
-      if (noteEl) noteEl.value = '';
+    /* 手动标注行功（带体感标签） & 删除撤销 */
+    $('feel-tags').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-feel]') : null;
+      if (!btn) return;
+      var t = btn.getAttribute('data-feel');
+      selectedFeels[t] = !selectedFeels[t];
+      if (!selectedFeels[t]) delete selectedFeels[t];
+      btn.classList.toggle('on', !!selectedFeels[t]);
     });
-    $('btn-log-cs').addEventListener('click', function () {
+    function submitManual(bookLabel) {
       var noteEl = $('manual-note');
-      addManualLog('八部长寿功', noteEl ? noteEl.value : '');
+      var feels = Object.keys(selectedFeels).filter(function (k) { return selectedFeels[k]; });
+      addManualLog(bookLabel, noteEl ? noteEl.value : '', feels);
       if (noteEl) noteEl.value = '';
-    });
+      selectedFeels = {};
+      renderRecord();
+    }
+    $('btn-log-jg').addEventListener('click', function () { submitManual('八部金刚功'); });
+    $('btn-log-cs').addEventListener('click', function () { submitManual('八部长寿功'); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') stopVoice(); });
+    window.addEventListener('pagehide', function () { stopVoice(); releaseWakeLock(); });
     $('log-list').addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-del-log]') : null;
       if (btn) removeManualLog(+btn.getAttribute('data-del-log'));
@@ -729,7 +864,7 @@
     window.addEventListener('popstate', function (e) {
       var st = e.state;
       if (!st || !st.view) {
-        stopPracticeTimer();
+        endPracticeResources();
         prac.running = false;
         $('prac-stage').hidden = true;
         $('prac-setup').hidden = false;
@@ -741,6 +876,8 @@
         openMoveDetail(st.moveId, false);
       } else if (st.view === 'view-volume') {
         openBookVolume(st.book || currentBook, false);
+      } else if (st.view === 'view-scroll') {
+        openScrollOverview(st.book || currentBook, false);
       } else {
         if (st.view === 'view-record') renderRecord();
         if (st.view === 'view-books') updateCoverStats();
@@ -752,6 +889,10 @@
   /* ===== 启动 ===== */
   function boot() {
     initTheme();
+    try {
+      var sv = localStorage.getItem('jingang_voice_v1');
+      if (sv === '0') { prac.voice = false; $('prac-voice').checked = false; }
+    } catch (e) {}
     renderShichenTip();
     updateCoverStats();
     renderBookList('jingang');

@@ -132,10 +132,24 @@
           <button type="button" class="stab active" data-book-tab="jingang" role="tab" aria-selected="true">卷上 · 金刚功</button>
           <button type="button" class="stab" data-book-tab="changshou" role="tab" aria-selected="false">卷下 · 长寿功</button>
         </div>
+        <button type="button" class="dnav-btn" id="btn-open-scroll">一卷全览</button>
       </div>
 
       <div class="book-intro-bar" id="book-intro-bar"></div>
       <div class="moves-grid" id="moves-grid"></div>
+    </section>
+
+    <!-- 视图一之三：一卷全览 · 古籍招式长卷（防忘顺序） -->
+    <section class="view" id="view-scroll" aria-label="古籍招式全览长卷">
+      <div class="detail-nav">
+        <button type="button" class="dnav-btn" id="btn-scroll-back">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          返回目录
+        </button>
+        <div class="dnav-pos" id="scroll-title">八部金刚功 · 全卷图谱</div>
+        <button type="button" class="dnav-btn" id="btn-scroll-switch">切另一卷</button>
+      </div>
+      <div class="scroll-sheet" id="scroll-sheet"></div>
     </section>
 
     <!-- 视图二：招式秘笈详情页（线装单页） -->
@@ -198,10 +212,16 @@
           </div>
 
           <div class="setup-foot">
-            <label class="sound-toggle">
-              <input type="checkbox" id="prac-sound" checked>
-              <span>开启古磬 / 木鱼换式节拍音</span>
-            </label>
+            <div class="toggle-col">
+              <label class="sound-toggle">
+                <input type="checkbox" id="prac-voice" checked>
+                <span>开启语音口令指令（换式报幕＋吸气/定住/呼气）</span>
+              </label>
+              <label class="sound-toggle">
+                <input type="checkbox" id="prac-sound" checked>
+                <span>开启古磬 / 木鱼换式节拍音</span>
+              </label>
+            </div>
             <div class="est-time" id="prac-est">预计时长约 8 分钟</div>
           </div>
 
@@ -214,8 +234,10 @@
         <div class="stage-top">
           <span class="stage-tag" id="st-book-tag">八部金刚功</span>
           <span class="stage-progress-txt" id="st-move-idx">1 / 10</span>
-          <button type="button" class="stage-mute" id="btn-st-sound" aria-label="开关声音">声开</button>
-          <button type="button" class="stage-quit" id="btn-st-quit">收功退出</button>
+          <button type="button" class="stage-mute" id="btn-st-voice" aria-label="开关语音指令">指令开</button>
+          <button type="button" class="stage-mute" id="btn-st-sound" aria-label="开关古磬节拍音">磬开</button>
+          <button type="button" class="stage-mute" id="btn-st-zen" aria-label="切换远距大字禅境">大字</button>
+          <button type="button" class="stage-quit" id="btn-st-quit">退出</button>
         </div>
 
         <div class="stage-progress-bar"><i id="st-bar-fill"></i></div>
@@ -290,7 +312,8 @@
           <button type="button" class="manual-btn yin" id="btn-log-cs">＋ 记一次长寿功</button>
         </div>
         <div class="manual-note-row">
-          <input type="text" id="manual-note" placeholder="可选备注：如 晨练7遍微汗、睡前原传五部..." maxlength="40">
+          <div class="feel-tags" id="feel-tags"></div>
+          <input type="text" id="manual-note" placeholder="可选补充备注：如 晨练7遍、面朝东..." maxlength="40">
         </div>
       </div>
 

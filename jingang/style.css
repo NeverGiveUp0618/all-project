@@ -407,9 +407,61 @@ button { font-family: inherit; color: inherit; }
 .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .step-item {
   display: flex; gap: 10px; align-items: flex-start;
-  padding: 9px 11px; border-radius: 9px;
+  padding: 9px 11px; border-radius: 9px; cursor: pointer;
   background: var(--paper-hi); border: 1px solid var(--line-soft);
-  font-size: 14px;
+  font-size: 14px; transition: border-color 0.18s, background 0.18s;
+}
+.step-item.active {
+  border-color: var(--gold); background: rgba(217, 182, 114, 0.14);
+}
+.step-hint { font-size: 11.5px; color: var(--ink-dim); font-weight: 400; margin-left: auto; letter-spacing: 0.04em; }
+.pitfall-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.pf-box { padding: 10px 12px; border-radius: 9px; font-size: 13.5px; }
+.pf-box.wrong { background: var(--cinnabar-bg); border: 1px solid rgba(204, 68, 58, 0.4); }
+.pf-box.right { background: rgba(111, 211, 200, 0.1); border: 1px solid rgba(111, 211, 200, 0.36); }
+.pf-box b { display: block; font-size: 12px; margin-bottom: 3px; letter-spacing: 0.08em; }
+.pf-box.wrong b { color: var(--cinnabar); }
+.pf-box.right b { color: var(--qi-yin); }
+@media (min-width: 640px) { .pitfall-grid { grid-template-columns: 1fr 1fr; } }
+
+/* 一卷全览古籍长卷 */
+.scroll-sheet {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+}
+.sc-tile {
+  text-align: center; padding: 10px 8px; border-radius: 12px; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+}
+.sc-tile:hover { border-color: var(--gold); }
+.sc-tile .move-svg { width: 100%; max-width: 116px; height: auto; }
+.sc-no { font-size: 11px; color: var(--gold); letter-spacing: 0.1em; }
+.sc-nm { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+@media (min-width: 640px) { .scroll-sheet { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 960px) { .scroll-sheet { grid-template-columns: repeat(5, 1fr); } }
+
+/* 远距大字禅境模式 */
+.prac-stage.zen .stage-core { grid-template-columns: 1fr; text-align: center; }
+.prac-stage.zen .stage-visual { display: none; }
+.prac-stage.zen .stage-info { text-align: center; padding: 18px 6px; }
+.prac-stage.zen .st-title { font-size: 32px; margin: 8px 0 14px; }
+.prac-stage.zen .st-rep-box strong { font-size: 34px; }
+.prac-stage.zen .st-cue { font-size: 22px; padding: 16px; }
+.toggle-col { display: flex; flex-direction: column; gap: 8px; }
+
+/* 体感标签 */
+.feel-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.ftag {
+  padding: 5px 10px; border-radius: 999px; cursor: pointer; font-size: 12px;
+  background: var(--bg0); border: 1px solid var(--line-soft); color: var(--ink-dim);
+}
+.ftag.on {
+  background: rgba(111, 211, 200, 0.16); border-color: var(--qi-yin); color: var(--qi-yin); font-weight: 700;
+}
+.log-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; }
+.log-tag {
+  font-size: 10.5px; padding: 1px 6px; border-radius: 999px;
+  background: rgba(111, 211, 200, 0.14); color: var(--qi-yin);
 }
 .step-ph {
   flex: 0 0 auto; padding: 1px 7px; border-radius: 4px;

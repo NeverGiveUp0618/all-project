@@ -56,15 +56,21 @@ setTimeout(() => {
   d.getElementById('btn-theme').click();
   ok(d.documentElement.getAttribute('data-theme') === 'paper', '点击可切换古籍宣纸卷');
 
-  console.log('\n== 招式秘笈详情、翻页与精修朱印 ==');
+  console.log('\n== 招式秘笈详情、步骤定格、易错红黑榜、翻页与精修朱印 ==');
   d.querySelector('#moves-grid .move-card').click();
   ok(d.getElementById('view-detail').classList.contains('active'), '点击招式进入秘笈详情页');
   ok(d.querySelector('#detail-content .sp-title').textContent.includes('窃吃昆仑长生酒'), '首式标题正确');
+  ok(d.querySelectorAll('#detail-content .pf-box').length === 2, '每式均展示易错红黑榜（避坑+正解）');
+  d.querySelector('#detail-step-list .step-item[data-step-idx="1"]').click();
+  ok(d.querySelector('#detail-step-list .step-item[data-step-idx="1"]').classList.contains('active'), '点选身法步骤可定格对应动作帧');
   d.getElementById('btn-toggle-master').click();
   let st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
   ok(st && st.mastered && st.mastered['cs-1'] === true, '盖精修朱印后已持久化到 jingang_practice_v1');
   d.getElementById('btn-next-move').click();
   ok(d.querySelector('#detail-content .sp-title').textContent.includes('升降日月任督走'), '下一式翻页正常');
+  d.getElementById('btn-back-books').click();
+  d.getElementById('btn-open-scroll').click();
+  ok(d.getElementById('view-scroll').classList.contains('active') && d.querySelectorAll('#scroll-sheet .sc-tile').length === 8, '一卷全览古籍长卷正常展示');
 
   console.log('\n== 经络速查、心法总纲与修为录 ==');
   d.querySelector('.tab[data-tab="meridian"]').click();
@@ -74,22 +80,27 @@ setTimeout(() => {
   ok(d.querySelectorAll('#stamp-wall .sw-item').length === 18, '修为录展示全部18式印记墙');
   ok(d.getElementById('realm-card').textContent.includes('1/18'), '精修印记计数准确');
 
-  console.log('\n== 带练行功台（不自动计次）与手动标注 ==');
+  console.log('\n== 带练行功台（语音开关/大字禅境/不自动计次）与手动体感标注 ==');
   d.querySelector('.tab[data-tab="practice"]').click();
   d.querySelector('#prac-suite-grid [data-suite="changshou5"]').click();
   d.getElementById('btn-start-prac').click();
   ok(!d.getElementById('prac-stage').hidden, '点击启功进入带练行功舞台');
+  d.getElementById('btn-st-voice').click();
+  ok(d.getElementById('btn-st-voice').textContent === '指令关' && w.localStorage.getItem('jingang_voice_v1') === '0', '行功台语音指令开关独立可控并持久化');
+  d.getElementById('btn-st-zen').click();
+  ok(d.getElementById('prac-stage').classList.contains('zen'), '远距大字禅境模式切换正常');
   // 连续点下一式直至圆满收功
   for (let i = 0; i < 5; i++) d.getElementById('btn-st-next').click();
   ok(!d.getElementById('prac-done').hidden, '完整行功后展示功德圆满印记卡');
   st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
   ok(!st.sessions && (!st.logs || st.logs.length === 0), '带练结束不自动计次（严格交由用户手动标注）');
-  // 手动标注一次金刚功，再验证删除撤销
+  // 手动标注一次金刚功（带体感标签与备注），再验证删除撤销
   d.querySelector('.tab[data-tab="record"]').click();
+  d.querySelector('#feel-tags [data-feel="周身微汗"]').click();
   d.getElementById('manual-note').value = '晨练7遍';
   d.getElementById('btn-log-jg').click();
   st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
-  ok(st.sessions === 1 && st.logs.length === 1 && st.logs[0].note === '晨练7遍', '手动标注行功成功并保存备注');
+  ok(st.sessions === 1 && st.logs.length === 1 && st.logs[0].note === '晨练7遍' && st.logs[0].feels.includes('周身微汗'), '手动标注行功成功并保存体感标签与备注');
   d.querySelector('#log-list [data-del-log="0"]').click();
   st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
   ok(st.sessions === 0 && st.logs.length === 0, '手动删除撤销行功记录正常');

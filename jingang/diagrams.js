@@ -405,10 +405,23 @@
     return ctrl;
   }
 
+  function setMoveFrame(container, id, frameIdx) {
+    if (!container) return;
+    var svg = container.querySelector ? container.querySelector('svg[data-move-svg]') : null;
+    var cfg = POSES[id] || POSES['jg-1'];
+    if (!svg || !cfg.frames || !cfg.frames.length) return;
+    var idx = ((frameIdx || 0) % cfg.frames.length + cfg.frames.length) % cfg.frames.length;
+    if (activeAnims && activeAnims.has(container)) {
+      activeAnims.get(container).paused = true;
+    }
+    applyPoseToSVG(svg, cfg.frames[idx]);
+  }
+
   root.JINGANG_DIAGRAMS = {
     renderMoveSVG: renderMoveSVG,
     startMoveAnimation: startMoveAnimation,
     stopMoveAnimation: stopMoveAnimation,
+    setMoveFrame: setMoveFrame,
     POSES: POSES
   };
 })(window);
