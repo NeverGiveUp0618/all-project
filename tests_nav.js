@@ -40,8 +40,8 @@ setTimeout(() => {
   const nos = cards.map(c => c.querySelector('.no').textContent);
 
   console.log('\n== 顺序固定 ==');
-  ok(cards.length === 11, '11 张卡片（含第10张金刚长寿、第11张识症医鉴）');
-  ok(keys.join() === 'mangpai,bazi,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse,jingang,yishi',
+  ok(cards.length === 11, '11 张卡片（金刚长寿与识症医鉴置于八字日练之下）');
+  ok(keys.join() === 'mangpai,bazi,jingang,yishi,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse',
      '顺序＝html 原序（即便 lrcourse 用了 99 次也没被提到前面）');
   ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖,拾,拾壹', '序号壹到拾壹，没乱');
   ok(!/appendChild\(c\)/.test(html) || !/sort\(function\(a,b\)/.test(html),
