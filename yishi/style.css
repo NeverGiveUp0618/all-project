@@ -161,6 +161,57 @@ button, input { font-family: inherit; color: inherit; }
   background: var(--jade-bg); border-color: var(--jade); color: var(--jade); font-weight: 700;
 }
 
+/* 快捷分块入口 */
+.quick-blocks { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.qblock {
+  text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer;
+  background: var(--card-hi); border: 1px solid var(--line);
+}
+.qblock.amber { border-color: rgba(240, 180, 76, 0.45); background: var(--amber-bg); }
+.qblock.red { border-color: rgba(239, 91, 91, 0.45); background: var(--red-bg); }
+.qb-tag {
+  display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+  margin-bottom: 4px; background: rgba(0, 0, 0, 0.22); color: var(--ink);
+}
+.qblock.amber .qb-tag { color: var(--amber); }
+.qblock.red .qb-tag { color: var(--red); }
+.qblock strong { display: block; font-size: 15px; color: var(--ink); }
+.qblock small { display: block; font-size: 12px; color: var(--ink-dim); margin-top: 2px; }
+
+/* 八大分块分区卡片网 */
+.zone-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.zcard {
+  text-align: left; padding: 14px; border-radius: 14px; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line-soft);
+  display: flex; flex-direction: column; gap: 6px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.zcard:hover { border-color: var(--jade); }
+.zcard:active { transform: scale(0.985); }
+.zcard-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.zcard-name { font-size: 16px; font-weight: 700; color: var(--ink); }
+.zcard-num {
+  font-size: 11px; padding: 2px 7px; border-radius: 999px;
+  background: var(--jade-bg); color: var(--jade); font-weight: 700;
+}
+.zcard-desc { font-size: 12px; color: var(--ink-dim); line-height: 1.5; }
+.zcard-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 4px; font-size: 11.5px; color: var(--ink-mute); }
+.zcard-red { color: var(--red); font-weight: 700; }
+
+/* 单个分区内页头部与级别筛选 */
+.zone-banner {
+  padding: 14px 16px; border-radius: 14px; margin-bottom: 12px;
+  background: var(--card); border: 1px solid var(--line);
+}
+.zone-banner h2 { margin: 0 0 4px; font-size: 19px; color: var(--jade); }
+.zone-banner p { margin: 0; font-size: 13px; color: var(--ink-dim); }
+.lvl-filter { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+
+@media (min-width: 820px) {
+  .zone-grid { grid-template-columns: repeat(4, 1fr); }
+  .quick-blocks { grid-template-columns: 1fr 1fr; }
+}
+
 .list-head { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 2px 10px; }
 .list-head h2 { margin: 0; font-size: 16.5px; }
 .list-count { font-size: 12px; color: var(--ink-dim); }

@@ -38,17 +38,25 @@ setTimeout(() => {
   ok(list.every(x => x.dept && x.western && x.tcm && x.confuseWith && x.diffTip && x.redFlags),
      '全部病症均标注：挂号科室 + 西医病名 + 中医称谓 + 易混鉴别 + 急诊红线');
   ok(d.querySelectorAll('#bodymap-wrap .bm-zone').length === 8, '人体交互图覆盖全部8大身体区域');
+  ok(d.querySelectorAll('#zone-grid .zcard').length === 8, '首页采用8大分块分区卡片（不一股脑铺开50条）');
 
-  // 搜索测试：搜“蚊子咬”、搜中医病名“瘾疹”和“肠痈”
+  // 点进皮肤体表分区
+  d.querySelector('#zone-grid [data-region="skin"]').click();
+  ok(d.getElementById('view-zone').classList.contains('active'), '点选分块卡片进入专属分区列表页');
+  ok(d.querySelectorAll('#zone-disease-grid .dcard').length === 8, '皮肤体表分区仅展示本区8种病症');
+
+  // 返回首页并测搜索：搜“蚊子咬”、搜中医病名“肠痈”
+  d.getElementById('btn-back-home').click();
   const inp = d.getElementById('search-input');
   inp.value = '蚊子'; inp.dispatchEvent(new w.Event('input'));
-  ok(d.getElementById('disease-grid').textContent.includes('荨麻疹'), '搜「蚊子」精准命中荨麻疹');
+  ok(d.getElementById('search-grid').textContent.includes('荨麻疹'), '搜「蚊子」精准命中荨麻疹');
   inp.value = '肠痈'; inp.dispatchEvent(new w.Event('input'));
-  ok(d.getElementById('disease-grid').textContent.includes('急性阑尾炎'), '搜中医病名「肠痈」精准命中急性阑尾炎');
+  ok(d.getElementById('search-grid').textContent.includes('急性阑尾炎'), '搜中医病名「肠痈」精准命中急性阑尾炎');
   d.getElementById('search-clear').click();
 
-  // 打开荨麻疹详情页，检查三联铭牌 + 直观对比图 + 收藏
-  d.querySelector('[data-open-disease="urticaria"]').click();
+  // 从皮肤分区打开荨麻疹详情页，检查三联铭牌 + 直观对比图 + 收藏
+  d.querySelector('#zone-grid [data-region="skin"]').click();
+  d.querySelector('#zone-disease-grid [data-open-disease="urticaria"]').click();
   ok(d.getElementById('view-detail').classList.contains('active'), '点开荨麻疹进入详情页');
   const detTxt = d.getElementById('detail-content').textContent;
   ok(detTxt.includes('一般挂号科室') && detTxt.includes('西医标准病名') && detTxt.includes('中医传统称谓') && detTxt.includes('瘾疹'),

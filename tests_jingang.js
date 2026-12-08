@@ -45,8 +45,11 @@ setTimeout(() => {
   });
   ok(allSvgOk, '全部18式均可独立渲染古籍白描+真气轨迹 SVG');
 
-  console.log('\n== 封面目录与双境主题 ==');
-  ok(d.querySelectorAll('#moves-grid .move-card').length === 10, '默认展示卷上八部金刚功10张招式卡');
+  console.log('\n== 封页分块分区、卷册目录与双境主题 ==');
+  ok(d.querySelectorAll('.zone-blocks .zblk').length === 4, '封页采用4大分块分区入口（不直接堆满招式）');
+  d.querySelector('[data-open-book="jingang"]').click();
+  ok(d.getElementById('view-volume').classList.contains('active'), '点启卷进入卷上金刚功专属目录页');
+  ok(d.querySelectorAll('#moves-grid .move-card').length === 10, '卷上八部金刚功展示10张招式卡');
   d.querySelector('[data-book-tab="changshou"]').click();
   ok(d.querySelectorAll('#moves-grid .move-card').length === 8, '切换卷下展示八部长寿功8张招式卡');
   ok(d.documentElement.getAttribute('data-theme') === 'ink', '默认玄墨鎏金卷');

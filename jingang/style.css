@@ -225,6 +225,38 @@ button { font-family: inherit; color: inherit; }
   transform: rotate(-4deg);
 }
 
+/* 四大分块分区卡片 */
+.zone-blocks { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.zblk {
+  text-align: left; padding: 16px; border-radius: 14px; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--line-soft);
+  display: flex; flex-direction: column; gap: 7px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.zblk:hover { border-color: var(--gold); }
+.zblk:active { transform: scale(0.99); }
+.zblk.yang { border-color: rgba(240, 201, 117, 0.42); }
+.zblk.yin { border-color: rgba(111, 211, 200, 0.38); }
+.zblk-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.zblk .cta-seal { background: rgba(217, 182, 114, 0.14); color: var(--gold); border: 1px solid var(--line); }
+.zblk.yang .cta-seal { background: rgba(240, 201, 117, 0.16); color: var(--qi-yang); border-color: rgba(240, 201, 117, 0.48); }
+.zblk.yin .cta-seal { background: rgba(111, 211, 200, 0.14); color: var(--qi-yin); border-color: rgba(111, 211, 200, 0.48); }
+.zblk-tag {
+  font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  background: var(--paper-hi); border: 1px solid var(--line-soft); color: var(--ink-dim);
+}
+.zblk h3 { margin: 2px 0 0; font-size: 18px; color: var(--gold-hi); letter-spacing: 0.08em; }
+.zblk p { margin: 0; font-size: 13px; color: var(--ink-dim); }
+.zblk-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto; padding-top: 6px; font-size: 12px; color: var(--gold);
+}
+.scroll-tabs-mini { display: flex; gap: 6px; }
+.scroll-tabs-mini .stab { padding: 6px 10px; font-size: 12.5px; }
+@media (min-width: 640px) {
+  .zone-blocks { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* 卷册切换标签 */
 .scroll-tabs {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;

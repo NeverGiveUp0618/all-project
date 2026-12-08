@@ -33,34 +33,76 @@
   </header>
 
   <main class="main">
-    <!-- 视图一：按身体部位识病（人体交互图 + 搜索 + 病症卡） -->
-    <section class="view active" id="view-body" aria-label="按部位识病">
+    <!-- 视图一：分块分区首页（搜索 + 人体交互图 + 8大身体分块卡片，不再一股脑摊开50条） -->
+    <section class="view active" id="view-body" aria-label="按部位分块识病">
       <div class="search-box">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input type="search" id="search-input" placeholder="搜症状或关键词：如 蚊子咬、起包、右下腹、胸闷、眼胀、腿肿..." autocomplete="off">
+        <input type="search" id="search-input" placeholder="搜症状、西医名或中医名：如 蚊子咬、起包、右下腹、肠痈..." autocomplete="off">
         <button type="button" id="search-clear" hidden>清除</button>
       </div>
 
-      <div class="body-hero" id="body-hero">
-        <div class="bodymap-panel">
-          <div class="panel-cap">点选身体区域 · 快速筛查</div>
-          <div id="bodymap-wrap"></div>
+      <!-- 搜索结果区（仅输入关键词时显示） -->
+      <div id="search-results-wrap" hidden>
+        <div class="list-head">
+          <h2 id="search-title">搜索结果</h2>
+          <span class="list-count" id="search-count"></span>
         </div>
-        <div class="region-side">
-          <div class="hero-note">
-            <strong>不会看病，但要「认得出病、别扛错急症」</strong>
-            <p>很多大麻烦一开始都像小毛病（如荨麻疹像蚊子咬、带状疱疹像岔气、心梗像胃痛）。点左侧人体区域或直接搜症状，秒看直观特征图、挂什么科、要不要立刻去急诊。</p>
-          </div>
-          <div class="region-chips" id="region-chips"></div>
-        </div>
+        <div class="disease-grid" id="search-grid"></div>
       </div>
 
-      <div class="list-head">
-        <h2 id="list-title">全部常见与高危病症</h2>
-        <span class="list-count" id="list-count"></span>
+      <!-- 默认首页：分块分区总览 -->
+      <div id="home-zones-wrap">
+        <div class="body-hero">
+          <div class="bodymap-panel">
+            <div class="panel-cap">点击人体部位 · 直入对应分区</div>
+            <div id="bodymap-wrap"></div>
+          </div>
+          <div class="region-side">
+            <div class="hero-note">
+              <strong>不会看病，但要「认得出病、别扛错急症」</strong>
+              <p>已按 8 大身体部位分块归类（共 50 种高危与易混病症）。先选你哪里不舒服进入对应分区，不再一屏堆满看花眼。</p>
+            </div>
+            <div class="quick-blocks">
+              <button type="button" class="qblock amber" data-jump-tab="confuse">
+                <span class="qb-tag">防坑必看</span>
+                <strong>12 组最易搞混对照</strong>
+                <small>荨麻疹 vs 蚊子包 · 带状疱疹 vs 岔气 · 心梗 vs 胃病</small>
+              </button>
+              <button type="button" class="qblock red" data-jump-tab="urgent">
+                <span class="qb-tag">急诊红牌</span>
+                <strong>致命急症速查墙</strong>
+                <small>中风 · 心梗 · 夹层 · 会厌炎 · 血栓 · 宫外孕 · 热射病</small>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-head">
+          <h2>八大身体部位 · 分区进入</h2>
+          <span class="list-count" id="zone-total-count"></span>
+        </div>
+        <div class="zone-grid" id="zone-grid"></div>
+        <div class="disclaimer">提示：本图鉴仅作日常健康科普、常见混淆症状识别与医院挂号分诊参考，不构成临床诊断或治疗处方。身体不适请及时前往正规医院由医生面诊。</div>
       </div>
-      <div class="disease-grid" id="disease-grid"></div>
-      <div class="disclaimer">提示：本图鉴仅作日常健康科普、常见混淆症状识别与医院挂号分诊参考，不构成临床诊断或治疗处方。身体不适请及时前往正规医院由医生面诊。</div>
+    </section>
+
+    <!-- 视图一之二：单个身体部位分区列表页 -->
+    <section class="view" id="view-zone" aria-label="部位分区病症列表">
+      <div class="detail-nav">
+        <button type="button" class="dnav-btn" id="btn-back-home">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          全部部位
+        </button>
+        <span class="list-count" id="zone-page-count"></span>
+      </div>
+      <div class="zone-banner" id="zone-banner"></div>
+      <div class="lvl-filter" id="zone-lvl-filter">
+        <button type="button" class="rchip active" data-lvl="all">全部</button>
+        <button type="button" class="rchip" data-lvl="red">急诊红牌</button>
+        <button type="button" class="rchip" data-lvl="amber">尽快就医</button>
+        <button type="button" class="rchip" data-lvl="green">常规门诊</button>
+      </div>
+      <div class="disease-grid" id="zone-disease-grid"></div>
     </section>
 
     <!-- 视图二：病症详情页（直观图谱 + 五维救命卡片） -->

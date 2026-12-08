@@ -118,7 +118,7 @@
     for (var i = 0; i < views.length; i++) {
       views[i].classList.toggle('active', views[i].id === viewId);
     }
-    var tabName = viewId === 'view-detail' ? 'books' : viewId.replace('view-', '');
+    var tabName = (viewId === 'view-detail' || viewId === 'view-volume') ? 'books' : viewId.replace('view-', '');
     currentTab = tabName;
     var tabs = document.querySelectorAll('.tab');
     for (var j = 0; j < tabs.length; j++) {
@@ -130,6 +130,19 @@
         history.pushState(Object.assign({ view: viewId, book: currentBook, moveId: currentMoveId }, extra || {}), '');
       } catch (e) {}
     }
+  }
+
+  function updateCoverStats() {
+    var jgM = DATA.books.jingang.moves.filter(function (m) { return state.mastered && state.mastered[m.id]; }).length;
+    var csM = DATA.books.changshou.moves.filter(function (m) { return state.mastered && state.mastered[m.id]; }).length;
+    var el1 = $('stat-jg-read'), el2 = $('stat-cs-read');
+    if (el1) el1.textContent = jgM ? ('已精修 ' + jgM + ' / 10 式') : '共 10 式秘笈';
+    if (el2) el2.textContent = csM ? ('已精修 ' + csM + ' / 8 式') : '共 8 式秘笈';
+  }
+
+  function openBookVolume(bookKey, push) {
+    renderBookList(bookKey);
+    showView('view-volume', push !== false, { book: currentBook });
   }
 
   /* ===== 卷册与招式目录 ===== */
@@ -545,14 +558,22 @@
 
   /* ===== 事件绑定 ===== */
   function bindEvents() {
-    /* 封面启卷按钮 */
+    /* 封面启卷按钮 → 进入专属卷册页 */
     document.querySelectorAll('[data-open-book]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var b = btn.getAttribute('data-open-book');
-        renderBookList(b);
-        var grid = $('moves-grid');
-        if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        openBookVolume(btn.getAttribute('data-open-book'), true);
       });
+    });
+    document.querySelectorAll('[data-jump-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-jump-tab');
+        if (name === 'record') renderRecord();
+        showView('view-' + name, true);
+      });
+    });
+    $('btn-back-cover').addEventListener('click', function () {
+      updateCoverStats();
+      showView('view-books', true);
     });
 
     /* 卷上 / 卷下切换 */
@@ -570,8 +591,7 @@
 
     /* 详情页返回与上下翻页 */
     $('btn-back-books').addEventListener('click', function () {
-      renderBookList(currentBook);
-      showView('view-books', true);
+      openBookVolume(currentBook, true);
     });
     $('btn-prev-move').addEventListener('click', function () {
       var t = this.dataset.target;
@@ -598,7 +618,7 @@
           $('prac-stage').hidden = true;
           $('prac-setup').hidden = false;
         }
-        if (name === 'books') renderBookList(currentBook);
+        if (name === 'books') updateCoverStats();
         if (name === 'record') renderRecord();
         showView('view-' + name, true);
       });
@@ -719,9 +739,11 @@
       }
       if (st.view === 'view-detail' && st.moveId) {
         openMoveDetail(st.moveId, false);
+      } else if (st.view === 'view-volume') {
+        openBookVolume(st.book || currentBook, false);
       } else {
         if (st.view === 'view-record') renderRecord();
-        if (st.view === 'view-books') renderBookList(st.book || currentBook);
+        if (st.view === 'view-books') updateCoverStats();
         showView(st.view, false);
       }
     });
@@ -731,6 +753,7 @@
   function boot() {
     initTheme();
     renderShichenTip();
+    updateCoverStats();
     renderBookList('jingang');
     renderMeridianAndDoctrine();
     renderRecord();

@@ -9,8 +9,10 @@
 
   var state = loadState();
   var activeRegion = 'all';
+  var zoneLevelFilter = 'all';
   var searchQuery = '';
   var currentDiseaseId = null;
+  var prevListView = 'view-body';
 
   function $(id) { return document.getElementById(id); }
 
@@ -62,13 +64,13 @@
     document.querySelectorAll('.view').forEach(function (el) {
       el.classList.toggle('active', el.id === viewId);
     });
-    var tabName = viewId === 'view-detail' ? 'body' : viewId.replace('view-', '');
+    var tabName = (viewId === 'view-detail' || viewId === 'view-zone') ? 'body' : viewId.replace('view-', '');
     document.querySelectorAll('.tab').forEach(function (t) {
       t.classList.toggle('active', t.getAttribute('data-tab') === tabName);
     });
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (push) {
-      try { history.pushState(Object.assign({ view: viewId, diseaseId: currentDiseaseId }, extra || {}), ''); } catch (e) {}
+      try { history.pushState(Object.assign({ view: viewId, region: activeRegion, diseaseId: currentDiseaseId }, extra || {}), ''); } catch (e) {}
     }
   }
 
@@ -88,29 +90,66 @@
 
   function renderBodyArea() {
     $('bodymap-wrap').innerHTML = VIS.renderBodyMapSVG(activeRegion);
-    var chips = '<button type="button" class="rchip' + (activeRegion === 'all' ? ' active' : '') + '" data-region="all">全部部位</button>' +
-      DATA.REGIONS.map(function (r) {
-        return '<button type="button" class="rchip' + (activeRegion === r.id ? ' active' : '') + '" data-region="' + r.id + '">' + r.name + '</button>';
-      }).join('');
-    $('region-chips').innerHTML = chips;
+    $('zone-total-count').textContent = '共 8 大分区 · ' + DATA.DISEASES.length + ' 种病症';
 
     var q = searchQuery.trim().toLowerCase();
-    var list = DATA.DISEASES.filter(function (d) {
-      if (activeRegion !== 'all' && d.region !== activeRegion) return false;
-      if (!q) return true;
-      var hay = [d.name, d.western || '', d.tcm || '', d.summary, d.confuseWith, d.diffTip, d.dept].concat(d.alias || [], d.symptoms || []).join(' ').toLowerCase();
-      return hay.indexOf(q) !== -1;
+    if (q) {
+      $('home-zones-wrap').hidden = true;
+      $('search-results-wrap').hidden = false;
+      var matched = DATA.DISEASES.filter(function (d) {
+        var hay = [d.name, d.western || '', d.tcm || '', d.summary, d.confuseWith, d.diffTip, d.dept].concat(d.alias || [], d.symptoms || []).join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      $('search-title').textContent = '搜索「' + searchQuery.trim() + '」';
+      $('search-count').textContent = '命中 ' + matched.length + ' 种';
+      $('search-grid').innerHTML = matched.length
+        ? matched.map(renderDiseaseCard).join('')
+        : '<div class="empty-tip">未匹配到相关病症，可换个通俗词（如「起包」「发痒」「胸闷」「右下腹」）。</div>';
+      return;
+    }
+
+    $('search-results-wrap').hidden = true;
+    $('home-zones-wrap').hidden = false;
+
+    $('zone-grid').innerHTML = DATA.REGIONS.map(function (r) {
+      var items = DATA.DISEASES.filter(function (d) { return d.region === r.id; });
+      var reds = items.filter(function (d) { return d.level === 'red'; }).length;
+      var samples = items.slice(0, 3).map(function (d) { return d.name.replace(/（.*）/, ''); }).join(' · ');
+      return '<button type="button" class="zcard" data-region="' + r.id + '">' +
+        '<div class="zcard-top"><span class="zcard-name">' + r.name + '</span><span class="zcard-num">' + items.length + ' 症</span></div>' +
+        '<div class="zcard-desc">' + samples + '</div>' +
+        '<div class="zcard-meta">' +
+          (reds ? '<span class="zcard-red">含 ' + reds + ' 项急诊红牌</span>' : '<span>日常与专科常见</span>') +
+          '<span>进入 ›</span>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+  }
+
+  function openZone(regionId, push) {
+    var reg = DATA.REGIONS.filter(function (r) { return r.id === regionId; })[0];
+    if (!reg) return;
+    activeRegion = reg.id;
+    zoneLevelFilter = 'all';
+    prevListView = 'view-zone';
+    $('zone-banner').innerHTML = '<h2>' + reg.name + '</h2><p>' + reg.desc + '</p>';
+    renderZoneList();
+    showView('view-zone', push !== false, { region: reg.id });
+  }
+
+  function renderZoneList() {
+    var items = DATA.DISEASES.filter(function (d) {
+      if (d.region !== activeRegion) return false;
+      if (zoneLevelFilter !== 'all' && d.level !== zoneLevelFilter) return false;
+      return true;
     });
-
-    var regionObj = DATA.REGIONS.filter(function (r) { return r.id === activeRegion; })[0];
-    $('list-title').textContent = q
-      ? '搜索「' + searchQuery.trim() + '」的结果'
-      : (regionObj ? regionObj.name + ' · 常见与高危病症' : '全部常见与高危病症');
-    $('list-count').textContent = '共 ' + list.length + ' 种';
-
-    $('disease-grid').innerHTML = list.length
-      ? list.map(renderDiseaseCard).join('')
-      : '<div class="empty-tip">未匹配到相关病症，建议换个通俗词（如「起包」「发痒」「胸闷」「右下腹」）或点上方「全部部位」。</div>';
+    $('zone-page-count').textContent = '共 ' + items.length + ' 种';
+    document.querySelectorAll('#zone-lvl-filter .rchip').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-lvl') === zoneLevelFilter);
+    });
+    $('zone-disease-grid').innerHTML = items.length
+      ? items.map(renderDiseaseCard).join('')
+      : '<div class="empty-tip">该分区暂无此紧急级别的病症，点「全部」查看本区全部病症。</div>';
   }
 
   function openDisease(id, push) {
@@ -211,21 +250,45 @@
     });
 
     document.addEventListener('click', function (e) {
+      var jt = e.target.closest ? e.target.closest('[data-jump-tab]') : null;
+      if (jt) {
+        var tn = jt.getAttribute('data-jump-tab');
+        prevListView = 'view-' + tn;
+        showView('view-' + tn, true);
+        return;
+      }
       var rz = e.target.closest ? e.target.closest('[data-region]') : null;
       if (rz) {
         var r = rz.getAttribute('data-region');
-        activeRegion = (activeRegion === r && r !== 'all') ? 'all' : r;
-        renderBodyArea();
+        if (r && r !== 'all') openZone(r, true);
+        return;
+      }
+      var lv = e.target.closest ? e.target.closest('#zone-lvl-filter [data-lvl]') : null;
+      if (lv) {
+        zoneLevelFilter = lv.getAttribute('data-lvl') || 'all';
+        renderZoneList();
         return;
       }
       var dz = e.target.closest ? e.target.closest('[data-open-disease]') : null;
       if (dz) {
+        var activeV = document.querySelector('.view.active');
+        if (activeV && activeV.id !== 'view-detail') prevListView = activeV.id;
         openDisease(dz.getAttribute('data-open-disease'), true);
       }
     });
 
-    $('btn-back-list').addEventListener('click', function () {
+    $('btn-back-home').addEventListener('click', function () {
+      activeRegion = 'all';
+      renderBodyArea();
       showView('view-body', true);
+    });
+
+    $('btn-back-list').addEventListener('click', function () {
+      if (prevListView === 'view-zone' && activeRegion !== 'all') {
+        showView('view-zone', true);
+      } else {
+        showView(prevListView || 'view-body', true);
+      }
     });
 
     $('btn-bookmark').addEventListener('click', function () {
@@ -251,8 +314,10 @@
         return;
       }
       if (st.view === 'view-detail' && st.diseaseId) openDisease(st.diseaseId, false);
+      else if (st.view === 'view-zone' && st.region) openZone(st.region, false);
       else {
         if (st.view === 'view-mine') renderMine();
+        if (st.view === 'view-body') { activeRegion = 'all'; renderBodyArea(); }
         showView(st.view, false);
       }
     });
