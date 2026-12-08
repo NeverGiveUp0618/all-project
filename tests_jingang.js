@@ -1,0 +1,88 @@
+/* 金刚长寿秘笈 · 自动化回归测试（数据/SVG图谱/主题/详情翻页/精修印/带练行功/零emoji） */
+const fs = require('fs');
+const path = require('path');
+let JSDOM;
+try { ({ JSDOM } = require('jsdom')); }
+catch (e) { ({ JSDOM } = require(path.join(__dirname, '..', 'bazi-course', 'node_modules', 'jsdom'))); }
+
+const dir = path.join(__dirname, 'jingang');
+const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+const dataJs = fs.readFileSync(path.join(dir, 'data.js'), 'utf8');
+const diagJs = fs.readFileSync(path.join(dir, 'diagrams.js'), 'utf8');
+const appJs = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
+
+let pass = 0, fail = 0;
+const ok = (c, m) => { c ? (pass++, console.log('  ✓', m)) : (fail++, console.log('  ✗', m)); };
+
+// 1. 零 emoji 检查（用户明确要求图标全自绘SVG、禁用emoji）
+const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
+ok(!emojiRe.test(html + dataJs + diagJs + appJs), '全站源码零 emoji（全自绘 SVG 图标）');
+
+// 2. 启动 JSDOM 注入脚本并模拟完整交互
+const inlined = html
+  .replace('<script src="../guard.js"></script>', '')
+  .replace('<script src="data.js"></script>', `<script>${dataJs}</script>`)
+  .replace('<script src="diagrams.js"></script>', `<script>${diagJs}</script>`)
+  .replace('<script src="app.js"></script>', `<script>${appJs}</script>`);
+
+const dom = new JSDOM(inlined, {
+  runScripts: 'dangerously',
+  pretendToBeVisual: true,
+  url: 'https://nevergiveup0618.github.io/all-project/jingang/'
+});
+const w = dom.window;
+const d = w.document;
+w.scrollTo = () => {};
+
+setTimeout(() => {
+  console.log('\n== 数据与18幅古籍图谱 ==');
+  ok(w.JINGANG_DATA.books.jingang.moves.length === 10, '八部金刚功共10式（起势+八部+收功）');
+  ok(w.JINGANG_DATA.books.changshou.moves.length === 8, '八部长寿功共8式（原传五部+续三式）');
+  ok(w.JINGANG_DATA.allMoves.length === 18, '总计18式招式完整');
+  const allSvgOk = w.JINGANG_DATA.allMoves.every(m => {
+    const svg = w.JINGANG_DIAGRAMS.renderMoveSVG(m.id);
+    return svg.includes('<svg') && svg.includes('dg-qi-flow') && svg.includes('dg-figure');
+  });
+  ok(allSvgOk, '全部18式均可独立渲染古籍白描+真气轨迹 SVG');
+
+  console.log('\n== 封面目录与双境主题 ==');
+  ok(d.querySelectorAll('#moves-grid .move-card').length === 10, '默认展示卷上八部金刚功10张招式卡');
+  d.querySelector('[data-book-tab="changshou"]').click();
+  ok(d.querySelectorAll('#moves-grid .move-card').length === 8, '切换卷下展示八部长寿功8张招式卡');
+  ok(d.documentElement.getAttribute('data-theme') === 'ink', '默认玄墨鎏金卷');
+  d.getElementById('btn-theme').click();
+  ok(d.documentElement.getAttribute('data-theme') === 'paper', '点击可切换古籍宣纸卷');
+
+  console.log('\n== 招式秘笈详情、翻页与精修朱印 ==');
+  d.querySelector('#moves-grid .move-card').click();
+  ok(d.getElementById('view-detail').classList.contains('active'), '点击招式进入秘笈详情页');
+  ok(d.querySelector('#detail-content .sp-title').textContent.includes('窃吃昆仑长生酒'), '首式标题正确');
+  d.getElementById('btn-toggle-master').click();
+  let st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
+  ok(st && st.mastered && st.mastered['cs-1'] === true, '盖精修朱印后已持久化到 jingang_practice_v1');
+  d.getElementById('btn-next-move').click();
+  ok(d.querySelector('#detail-content .sp-title').textContent.includes('升降日月任督走'), '下一式翻页正常');
+
+  console.log('\n== 经络速查、心法总纲与修为录 ==');
+  d.querySelector('.tab[data-tab="meridian"]').click();
+  ok(d.querySelectorAll('#meridian-grid .mer-card').length === 6, '经络速查6大脏腑方向完整');
+  ok(d.querySelectorAll('#doctrine-list .doc-card').length === 5, '道长心法总纲5篇完整');
+  d.querySelector('.tab[data-tab="record"]').click();
+  ok(d.querySelectorAll('#stamp-wall .sw-item').length === 18, '修为录展示全部18式印记墙');
+  ok(d.getElementById('realm-card').textContent.includes('1/18'), '精修印记计数准确');
+
+  console.log('\n== 带练行功台 ==');
+  d.querySelector('.tab[data-tab="practice"]').click();
+  d.querySelector('#prac-suite-grid [data-suite="changshou5"]').click();
+  d.getElementById('btn-start-prac').click();
+  ok(!d.getElementById('prac-stage').hidden, '点击启功进入带练行功舞台');
+  // 连续点下一式直至圆满收功
+  for (let i = 0; i < 5; i++) d.getElementById('btn-st-next').click();
+  ok(!d.getElementById('prac-done').hidden, '完整行功后展示功德圆满印记卡');
+  st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
+  ok(st.sessions === 1 && st.logs.length === 1, '完功自动累计行功次数与日志');
+
+  dom.window.close();
+  console.log(`\n${fail ? '✗' : '✓'} 通过 ${pass} 项，失败 ${fail} 项`);
+  process.exit(fail ? 1 : 0);
+}, 200);

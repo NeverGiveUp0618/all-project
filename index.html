@@ -94,7 +94,7 @@
   .card:nth-of-type(1){animation-delay:.5s}.card:nth-of-type(2){animation-delay:.58s}
   .card:nth-of-type(3){animation-delay:.66s}.card:nth-of-type(4){animation-delay:.74s}
   .card:nth-of-type(5){animation-delay:.82s}.card:nth-of-type(6){animation-delay:.9s}
-  .card:nth-of-type(7){animation-delay:.98s}.card:nth-of-type(8){animation-delay:1.06s}.card:nth-of-type(9){animation-delay:1.14s}
+  .card:nth-of-type(7){animation-delay:.98s}.card:nth-of-type(8){animation-delay:1.06s}.card:nth-of-type(9){animation-delay:1.14s}.card:nth-of-type(10){animation-delay:1.22s}
   .card:active{transform:scale(.985);}
   .card:hover{border-color:rgba(217,184,119,.5);
     box-shadow:0 12px 38px rgba(0,0,0,.55), 0 0 0 1px rgba(217,184,119,.14);
@@ -329,6 +329,12 @@
           <div class="badge"></div></div>
         <span class="no">玖</span><span class="arrow">&#8250;</span>
       </a>
+      <a class="card" data-app="jingang" href="view.html?app=jingang">
+        <div class="ic">功</div>
+        <div class="txt"><div class="t-main">金刚长寿</div><div class="t-sub"><span class="summary-item">山门秘笈</span> · <span class="summary-item">八部金刚功</span> · <span class="summary-item">八部长寿功</span></div>
+          <div class="badge"></div></div>
+        <span class="no">拾</span><span class="arrow">&#8250;</span>
+      </a>
     </main>
 
     <div class="foot">堪 舆 定 盘 &nbsp;·&nbsp; 择 术 而 入 &nbsp;·&nbsp; 可 添 加 到 主 屏<br>
@@ -391,7 +397,7 @@ window.YST_COUNTS={"mangpai":{"plain":78,"qna":11,"selftest":2695,"course":78,"r
 // —— 学习看板 + 继续上次 + 按使用频率排序 ——
 // 同域共享 localStorage,直接读各App的真实存储键
 (function(){
-  var NAMES={bazi:'八字日练',xiangfa:'象义随身',zeri:'择日学习',luopan:'罗盘学习',yangong:'杨公背诵',fengshui:'风水识形',jingjiang:'命理精讲',lrcourse:'六壬神课',mangpai:'盲派八字'};
+  var NAMES={bazi:'八字日练',xiangfa:'象义随身',zeri:'择日学习',luopan:'罗盘学习',yangong:'杨公背诵',fengshui:'风水识形',jingjiang:'命理精讲',lrcourse:'六壬神课',mangpai:'盲派八字',jingang:'金刚长寿'};
   function J(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
   function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
@@ -496,6 +502,15 @@ window.YST_COUNTS={"mangpai":{"plain":78,"qna":11,"selftest":2695,"course":78,"r
       try{ for(var i=0;i<localStorage.length;i++){ if((localStorage.key(i)||'').indexOf(pre)===0) c++; } }
       catch(e){ return null; }
       return c ? '已有学习记录' : null;
+    },
+    // 金刚长寿(jingang):jingang_practice_v1 {sessions, read, mastered}
+    jingang:function(){
+      var s=J('jingang_practice_v1',null); if(!s) return null;
+      var ses=+s.sessions||0, m=Object.keys(s.mastered||{}).filter(function(k){return s.mastered[k];}).length, r=Object.keys(s.read||{}).filter(function(k){return s.read[k];}).length, p=[];
+      if(ses) p.push('行功 <b>'+ses+'</b> 次');
+      if(m) p.push('精修 <b>'+m+'</b>/18 式');
+      else if(r) p.push('已阅 <b>'+r+'</b>/18 式');
+      return p.length ? p.join(' · ') : null;
     }
   };
 
@@ -645,7 +660,7 @@ if('serviceWorker' in navigator){
   var el=document.getElementById('ygBar');if(!el)return;
   function show(){
     var t=window.YG?YG.lastExport():0, d=t?Math.floor((Date.now()-t)/864e5):-1, has=false;
-    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(bazi|lr_|fs_|zeri|yg_beisong|kq_|jj_)/.test(k)||k==='bazi'){has=true;break;}}}catch(e){}
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(bazi|lr_|fs_|zeri|yg_beisong|kq_|jj_|jingang_)/.test(k)||k==='bazi'){has=true;break;}}}catch(e){}
     if(d>=0&&d<15)return;
     el.style.display='block';
     el.innerHTML='⚠️ <b>学习进度只存在这部手机的微信里</b>，微信一清缓存就没了。'+(d<0?'你<b>还没备份过</b>。':'上次备份是 <b>'+d+' 天前</b>。')+' <a href="backup.html" style="color:#ffd9a3;font-weight:600">→ 现在去备份（30 秒）</a>';

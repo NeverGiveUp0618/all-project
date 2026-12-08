@@ -112,6 +112,12 @@ if (!ls) {
       var pre = 'bazi_xiangyi_mobile_v2__', c = 0;
       for (var i = 0; i < ls.length; i++) if ((ls.key(i) || '').indexOf(pre) === 0) c++;
       return c ? c + ' 项记录' : '';
+    }],
+    ['金刚长寿', function () {
+      var s = J('jingang_practice_v1', null);
+      if (!s) return '';
+      var ses = +s.sessions || 0, m = Object.keys(s.mastered || {}).filter(function (k) { return s.mastered[k]; }).length;
+      return (ses || m) ? ('行功 ' + ses + ' 次 · 精修 ' + m + '/18 式') : '';
     }]
   ];
   var t = document.getElementById('apps'), any = false;

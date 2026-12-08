@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ink">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<title>金刚长寿秘笈 · 易术堂山门</title>
+<link rel="icon" href="../icon192.png">
+<link rel="apple-touch-icon" href="../icon180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 独立直开时才显示的返回易术堂悬浮钮（在套壳 iframe 中自动隐藏） -->
+  <a id="wst-home-portal" href="../" aria-label="返回易术堂" title="返回易术堂">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+  </a>
+  <script id="wst-frame-guard">
+    (function(){try{if(window.self!==window.top){var el=document.getElementById('wst-home-portal');if(el)el.style.display='none';}}catch(e){}})();
+  </script>
+
+  <!-- 顶部卷首栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-seal">山</span>
+        <div class="brand-txt">
+          <strong>金刚长寿秘笈</strong>
+          <small id="top-sub">全真龙门 · 张至顺道长传世功法</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="切换玄墨与宣纸卷面" title="切换玄墨/宣纸">
+          <span class="theme-dot"></span><span id="theme-lbl">宣纸卷</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容舞台 -->
+  <main class="main" id="app-main">
+    <!-- 视图一：秘笈首页（线装封面 + 卷册目录） -->
+    <section class="view active" id="view-books" aria-label="秘笈总览">
+      <!-- 线装古籍英雄封面 -->
+      <div class="tome-cover">
+        <div class="tome-spine" aria-hidden="true">
+          <span class="stitch"></span>
+          <span class="stitch"></span>
+          <span class="stitch"></span>
+          <span class="stitch"></span>
+        </div>
+        <div class="tome-bg" aria-hidden="true">
+          <svg class="bagua-ring" viewBox="0 0 240 240" fill="none">
+            <circle cx="120" cy="120" r="110" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/>
+            <circle cx="120" cy="120" r="90" stroke="currentColor" stroke-opacity=".14" stroke-width="1" stroke-dasharray="3 5"/>
+            <circle cx="120" cy="120" r="62" stroke="currentColor" stroke-opacity=".18" stroke-width="1"/>
+            <path d="M120 62 A29 29 0 0 1 120 120 A29 29 0 0 0 120 178 A58 58 0 0 1 120 62 Z" fill="currentColor" fill-opacity=".07"/>
+            <circle cx="120" cy="91" r="6" fill="currentColor" fill-opacity=".14"/>
+            <circle cx="120" cy="149" r="6" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <div class="tome-body">
+          <div class="tome-meta">
+            <span class="tome-pill" id="shichen-tip">时辰导引</span>
+            <p class="tome-lineage">五术之首曰「山」 · 养命固本 · 外阳内阴双修</p>
+            <h1 class="tome-h1">道门金刚长寿秘笈</h1>
+            <p class="tome-desc">朝借旭日阳刚，演《八部金刚功》疏通十二经脉；夜沐清月阴柔，修《八部长寿功》涵养先天元炁。</p>
+            <div class="tome-cta-row">
+              <button type="button" class="cta-btn yang" data-open-book="jingang">
+                <span class="cta-seal">阳</span>
+                <span><strong>启卷 · 八部金刚功</strong><small>外八部 · 起收十式</small></span>
+              </button>
+              <button type="button" class="cta-btn yin" data-open-book="changshou">
+                <span class="cta-seal">阴</span>
+                <span><strong>启卷 · 八部长寿功</strong><small>内八部 · 原传五部＋续三式</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tome-label-wrap" aria-hidden="true">
+            <div class="tome-label">
+              <span class="tome-label-sub">全真龙门正传</span>
+              <span class="tome-label-main">金刚长寿秘笈</span>
+            </div>
+            <div class="seal-stamp">山门<br>正传</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卷册切换与招式目录 -->
+      <div class="scroll-tabs" role="tablist" aria-label="选择功法卷册">
+        <button type="button" class="stab active" data-book-tab="jingang" role="tab" aria-selected="true">
+          <span class="stab-k">卷上</span> 八部金刚功 <em>外阳</em>
+        </button>
+        <button type="button" class="stab" data-book-tab="changshou" role="tab" aria-selected="false">
+          <span class="stab-k">卷下</span> 八部长寿功 <em>内阴</em>
+        </button>
+      </div>
+
+      <div class="book-intro-bar" id="book-intro-bar"></div>
+      <div class="moves-grid" id="moves-grid"></div>
+    </section>
+
+    <!-- 视图二：招式秘笈详情页（线装单页） -->
+    <section class="view" id="view-detail" aria-label="招式秘笈详情">
+      <div class="detail-nav">
+        <button type="button" class="dnav-btn" id="btn-back-books">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          目录
+        </button>
+        <div class="dnav-pos" id="detail-pos">第壹部 / 共十式</div>
+        <div class="dnav-pager">
+          <button type="button" class="dnav-btn" id="btn-prev-move">上一式</button>
+          <button type="button" class="dnav-btn" id="btn-next-move">下一式</button>
+        </div>
+      </div>
+
+      <article class="secret-page" id="detail-content"></article>
+    </section>
+
+    <!-- 视图三：带练行功台 -->
+    <section class="view" id="view-practice" aria-label="带练行功台">
+      <div class="prac-setup" id="prac-setup">
+        <div class="sec-head">
+          <span class="sec-seal">行功</span>
+          <div>
+            <h2>沉浸带练 · 行功台</h2>
+            <p>选定功法与遍数，随古磬节拍与呼吸光环一气呵成</p>
+          </div>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-label">一、择定功法套路</div>
+          <div class="choice-grid" id="prac-suite-grid">
+            <button type="button" class="choice-btn active" data-suite="jingang">
+              <strong>八部金刚功 · 全套</strong>
+              <small>含起势、外八部、收功（10式）</small>
+            </button>
+            <button type="button" class="choice-btn" data-suite="changshou5">
+              <strong>长寿功 · 原传五部</strong>
+              <small>张道长原传核心五部（宜夜修）</small>
+            </button>
+            <button type="button" class="choice-btn" data-suite="changshou8">
+              <strong>八部长寿功 · 全套</strong>
+              <small>原传五部＋续卷三式（8式）</small>
+            </button>
+          </div>
+
+          <div class="setup-label">二、每部行功遍数（奇数为阳）</div>
+          <div class="pill-row" id="prac-reps-row">
+            <button type="button" class="pill-btn active" data-reps="5">5 遍 · 入门</button>
+            <button type="button" class="pill-btn" data-reps="7">7 遍 · 巩固</button>
+            <button type="button" class="pill-btn" data-reps="9">9 遍 · 大成</button>
+          </div>
+
+          <div class="setup-label">三、行功节奏与古磬提示音</div>
+          <div class="pill-row" id="prac-speed-row">
+            <button type="button" class="pill-btn" data-speed="slow">舒缓绵长</button>
+            <button type="button" class="pill-btn active" data-speed="normal">标准道韵</button>
+            <button type="button" class="pill-btn" data-speed="brisk">明快轻练</button>
+          </div>
+
+          <div class="setup-foot">
+            <label class="sound-toggle">
+              <input type="checkbox" id="prac-sound" checked>
+              <span>开启古磬 / 木鱼换式节拍音</span>
+            </label>
+            <div class="est-time" id="prac-est">预计时长约 8 分钟</div>
+          </div>
+
+          <button type="button" class="start-btn" id="btn-start-prac">启 功 行 气</button>
+        </div>
+      </div>
+
+      <!-- 行功进行中全屏舞台 -->
+      <div class="prac-stage" id="prac-stage" hidden>
+        <div class="stage-top">
+          <span class="stage-tag" id="st-book-tag">八部金刚功</span>
+          <span class="stage-progress-txt" id="st-move-idx">1 / 10</span>
+          <button type="button" class="stage-mute" id="btn-st-sound" aria-label="开关声音">声开</button>
+          <button type="button" class="stage-quit" id="btn-st-quit">收功退出</button>
+        </div>
+
+        <div class="stage-progress-bar"><i id="st-bar-fill"></i></div>
+
+        <div class="stage-core">
+          <div class="stage-visual">
+            <div class="breath-ring" id="st-breath-ring"></div>
+            <div class="stage-svg-box" id="st-svg"></div>
+          </div>
+          <div class="stage-info">
+            <div class="st-badge" id="st-badge">第壹部</div>
+            <h3 class="st-title" id="st-title">双手插顶利三焦</h3>
+            <div class="st-rep-box">
+              <span>当前遍数</span>
+              <strong id="st-rep">1 / 5</strong>
+              <em id="st-phase">吸气蓄劲</em>
+            </div>
+            <div class="st-cue" id="st-cue">腹前合掌含劲，沿中线直插向上</div>
+            <div class="st-koujue" id="st-koujue"></div>
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <button type="button" class="ctrl-btn" id="btn-st-prev">上一式</button>
+          <button type="button" class="ctrl-btn primary" id="btn-st-toggle">暂 停</button>
+          <button type="button" class="ctrl-btn" id="btn-st-next">下一式</button>
+        </div>
+      </div>
+
+      <!-- 完功印记卡 -->
+      <div class="prac-done" id="prac-done" hidden>
+        <div class="done-seal">功德<br>圆满</div>
+        <h3 id="done-title">本轮行功圆满</h3>
+        <p id="done-desc">气血周流，收功归丹。切记半小时内避风避冷饮。</p>
+        <div class="done-stats" id="done-stats"></div>
+        <button type="button" class="start-btn" id="btn-done-back">返 回 行 功 台</button>
+      </div>
+    </section>
+
+    <!-- 视图四：经络速查 & 道长心法总纲 -->
+    <section class="view" id="view-meridian" aria-label="经络速查与心法总纲">
+      <div class="sec-head">
+        <span class="sec-seal">经络</span>
+        <div>
+          <h2>脏腑经络 · 对症选式</h2>
+          <p>按身体调理方向速查对应招式，点击直达秘笈图谱</p>
+        </div>
+      </div>
+      <div class="meridian-grid" id="meridian-grid"></div>
+
+      <div class="sec-head" style="margin-top:26px">
+        <span class="sec-seal">心法</span>
+        <div>
+          <h2>张至顺道长 · 行功总纲</h2>
+          <p>明阴阳、知时辰、守禁忌，方得山门真趣</p>
+        </div>
+      </div>
+      <div class="doctrine-list" id="doctrine-list"></div>
+    </section>
+
+    <!-- 视图五：修为录（境界、精修印记、行功日志） -->
+    <section class="view" id="view-record" aria-label="功法修为录">
+      <div class="realm-card" id="realm-card"></div>
+      <div class="sec-head" style="margin-top:22px">
+        <span class="sec-seal">印记</span>
+        <div>
+          <h2>十八式精修印记</h2>
+          <p>点亮每一式研习与精修朱砂印，点击直入招式</p>
+        </div>
+      </div>
+      <div class="stamp-wall" id="stamp-wall"></div>
+
+      <div class="sec-head" style="margin-top:22px">
+        <span class="sec-seal">历录</span>
+        <div>
+          <h2>近七日行功日志</h2>
+          <p>日日不断，水滴石穿</p>
+        </div>
+      </div>
+      <div class="log-list" id="log-list"></div>
+    </section>
+  </main>
+
+  <!-- 底部四格导航（色块+字风格，全自绘SVG零emoji） -->
+  <nav class="tabbar" aria-label="主导航">
+    <button type="button" class="tab active" data-tab="books">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4z"/><path d="M8 4v16"/><path d="M11.5 9h4M11.5 13h3"/></svg>
+      </span>
+      <span class="tab-tx">秘笈</span>
+    </button>
+    <button type="button" class="tab" data-tab="practice">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5A4.25 4.25 0 0 1 12 12a4.25 4.25 0 0 0 0 8.5"/><circle cx="12" cy="7.75" r="1" fill="currentColor"/><circle cx="12" cy="16.25" r="1" fill="currentColor"/></svg>
+      </span>
+      <span class="tab-tx">行功</span>
+    </button>
+    <button type="button" class="tab" data-tab="meridian">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v8.5M7 10.5h10M9 20l3-4 3 4"/></svg>
+      </span>
+      <span class="tab-tx">经络</span>
+    </button>
+    <button type="button" class="tab" data-tab="record">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/><path d="M8.5 9.5h7M8.5 13h5M8.5 16.5h3"/></svg>
+      </span>
+      <span class="tab-tx">修为</span>
+    </button>
+  </nav>
+
+  <script src="../guard.js"></script>
+  <script src="data.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

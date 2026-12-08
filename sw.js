@@ -1,7 +1,9 @@
-const CACHE = 'mingli-home-v60-zeri-508';
+const CACHE = 'mingli-home-v61-jingang';
 const ASSETS = ['./', './index.html', './view.html', './manifest.json',
                 './icon180.png', './icon192.png', './icon512.png',
-                './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js', './luopan/', './luopan/index.html', './luopan/style.css', './luopan/data.js', './luopan/plate-data.js', './luopan/dial.js', './luopan/model.js', './luopan/degree-memory.js', './luopan/guides.js', './luopan/app.js'];
+                './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js',
+                './luopan/', './luopan/index.html', './luopan/style.css', './luopan/data.js', './luopan/plate-data.js', './luopan/dial.js', './luopan/model.js', './luopan/degree-memory.js', './luopan/guides.js', './luopan/app.js',
+                './jingang/', './jingang/index.html', './jingang/style.css', './jingang/data.js', './jingang/diagrams.js', './jingang/app.js'];
 
 self.addEventListener('install', e => {
   // ⚠️ addAll 必须兜底：任何一个资源取不到都会让 install 失败，

@@ -27,6 +27,8 @@ const dom = new JSDOM(html, {
     w.localStorage.setItem('bazi_cat_stats', JSON.stringify({ 财: { a: 20, e: 4 } }));
     // ⚠️ 陈旧缓存：App 曾在数据没读出来时汇报过这句，被永久钉住
     w.localStorage.setItem('yst_stat_bazi', JSON.stringify({ text: '尚未开始练习', at: 1 }));
+    // 金刚长寿
+    w.localStorage.setItem('jingang_practice_v1', JSON.stringify({ v: 1, sessions: 3, read: { 'jg-1': 1 }, mastered: { 'jg-1': true, 'cs-1': true } }));
   }
 });
 const d = dom.window.document;
@@ -36,10 +38,10 @@ setTimeout(() => {
   const nos = cards.map(c => c.querySelector('.no').textContent);
 
   console.log('\n== 顺序固定 ==');
-  ok(cards.length === 9, '9 张卡片（独立罗盘放杨公背诵前）');
-  ok(keys.join() === 'mangpai,bazi,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse',
+  ok(cards.length === 10, '10 张卡片（含第10张山门功法金刚长寿）');
+  ok(keys.join() === 'mangpai,bazi,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse,jingang',
      '顺序＝html 原序（即便 lrcourse 用了 99 次也没被提到前面）');
-  ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖', '序号壹到玖，没乱');
+  ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖,拾', '序号壹到拾，没乱');
   ok(!/appendChild\(c\)/.test(html) || !/sort\(function\(a,b\)/.test(html),
      '源码里没有按频率重排的逻辑');
 
@@ -59,6 +61,9 @@ setTimeout(() => {
     // yst_stat_bazi 里钉着「尚未开始练习」，实时算得出来就必须盖过它
     ok(/综合正确率/.test(bz.innerHTML) && !/尚未开始/.test(bz.innerHTML),
        '八字日练显示实时数据，没被陈旧缓存「尚未开始练习」顶掉');
+    const jg = d.querySelector('.card[data-app="jingang"] .badge');
+    ok(/行功 <b>3<\/b> 次/.test(jg.innerHTML) && /精修 <b>2<\/b>\/18 式/.test(jg.innerHTML),
+       '金刚长寿卡显示实时行功与精修进度');
     // ⚠️ 只查 badge：整页 innerHTML 会扫到 <script> 里的注释，那不算显示出来
     const badges = [...d.querySelectorAll('.card .badge')].map(b => b.innerHTML).join('|');
     ok(!/尚未|暂无|还没/.test(badges), '徽章里不出现「尚未开始」这类占位文本');
@@ -66,7 +71,7 @@ setTimeout(() => {
 
   console.log('\n== 两处 App 名一致 ==');
   const names = [...html.matchAll(/(\w+):'([^']+)'/g)].filter(m => keys.includes(m[1]));
-  ok(names.length === 9, 'index.html 的 NAMES 覆盖 9 个 App');
+  ok(names.length === 10, 'index.html 的 NAMES 覆盖 10 个 App');
   ok(names.every(m => new RegExp(m[1] + '\\s*:\\s*\\{u:').test(view)), 'view.html 的 APP 表也都有');
 
   console.log('\n== 进度备份 ==');
