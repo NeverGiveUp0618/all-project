@@ -1,11 +1,37 @@
 {
   "date": "2026-12-09",
-  "count": 70,
+  "count": 83,
   "items": [
+    {
+      "id": "purpura",
+      "name": "紫癜（皮下出血）",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/henoch-schonlein-purpura-hsp/"
+        },
+        {
+          "title": "NIDDK：IgA血管炎",
+          "url": "https://www.niddk.nih.gov/health-information/kidney-disease/iga-vasculitis"
+        },
+        {
+          "title": "NHLBI：免疫性血小板减少症",
+          "url": "https://www.nhlbi.nih.gov/health/immune-thrombocytopenia"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "48d87bddf50869fcb5998d700cc2c7b5813ac7de243e46149ebc18e7c6895e4d",
+      "bytes": 243772
+    },
     {
       "id": "urticaria",
       "name": "荨麻疹（风疹块）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -17,6 +43,7 @@
       "id": "herpes_zoster",
       "name": "带状疱疹（缠腰龙）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -28,6 +55,7 @@
       "id": "eczema",
       "name": "湿疹 / 特应性皮炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -39,6 +67,7 @@
       "id": "erysipelas",
       "name": "丹毒 / 蜂窝织炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1216,
         1293
@@ -51,6 +80,7 @@
       "id": "folliculitis",
       "name": "毛囊炎 / 疖肿（火疖子）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -62,6 +92,7 @@
       "id": "tinea_corporis",
       "name": "体癣 / 股癣（真菌感染）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -73,6 +104,7 @@
       "id": "melanoma_abcde",
       "name": "可疑恶变色素痣 / 黑色素瘤",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -84,6 +116,7 @@
       "id": "contact_dermatitis",
       "name": "急性接触性皮炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -92,9 +125,78 @@
       "bytes": 248062
     },
     {
+      "id": "scabies",
+      "name": "疥疮",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/scabies/"
+        }
+      ],
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "ede7a8b7967c101e2ad51ee0111f678c176a6490d3ce79ad099891b7697c4001",
+      "bytes": 193136
+    },
+    {
+      "id": "psoriasis",
+      "name": "银屑病",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/psoriasis/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "4724874138bd683a52f79f5d6d5d98488d5bdedd1a5deb8a693b9a3c6a55e168",
+      "bytes": 264314
+    },
+    {
+      "id": "pityriasis_rosea",
+      "name": "玫瑰糠疹",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/pityriasis-rosea/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "86429a0e6492d7feb275333c3c79a11bb1d570b7729528fa001f4fa1114f5ee6",
+      "bytes": 238408
+    },
+    {
+      "id": "tinea_pedis",
+      "name": "足癣（脚气）",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/athletes-foot/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "59e12cb216be0e33b5d7e4dd3f4ed2a2e8ce952fec82300876abe79d34ceb015",
+      "bytes": 233756
+    },
+    {
       "id": "stroke",
       "name": "急性脑卒中（中风）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -106,6 +208,7 @@
       "id": "glaucoma_acute",
       "name": "急性闭角型青光眼",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -117,6 +220,7 @@
       "id": "migraine",
       "name": "偏头痛",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -128,6 +232,7 @@
       "id": "bells_palsy",
       "name": "周围性面瘫（面神经炎）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -139,6 +244,7 @@
       "id": "conjunctivitis",
       "name": "急性结膜炎（红眼病）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -150,6 +256,7 @@
       "id": "retinal_detachment",
       "name": "视网膜脱离（拖久致盲）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -161,6 +268,7 @@
       "id": "sudden_deafness",
       "name": "突发性耳聋（72h 黄金窗）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -172,6 +280,7 @@
       "id": "bppv_vertigo",
       "name": "耳石症（良性位置性眩晕）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -181,9 +290,78 @@
       "correction": "删去流程说明，改为复位治疗请由专业人员指导"
     },
     {
+      "id": "allergic_rhinitis",
+      "name": "过敏性鼻炎",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/allergic-rhinitis/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "1fcd99ece7d90469a6127e78528cdc85e08a3a726c75a3b71fc2147dfe0591cf",
+      "bytes": 209676
+    },
+    {
+      "id": "sinusitis",
+      "name": "鼻窦炎",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "2e6d3fff2dbc5e8e085613f376458cedce5e63a7f5cbf332a0cd53b3dfcdbe0a",
+      "bytes": 251150
+    },
+    {
+      "id": "otitis_media",
+      "name": "中耳炎",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/ear-infections/"
+        }
+      ],
+      "size": [
+        1216,
+        1293
+      ],
+      "sha256": "cf356a9497459d41264695939dca3f37a899ceb176a3eda7a7273d57e1311e75",
+      "bytes": 244478
+    },
+    {
+      "id": "tia",
+      "name": "短暂性脑缺血发作（TIA）",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/transient-ischaemic-attack-tia/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "3f49a87882ac2198289e1dbb11f4a83e75adfcd3f5f8810e3fbd59fcbcd0c2d9",
+      "bytes": 239740
+    },
+    {
       "id": "epiglottitis",
       "name": "急性会厌炎（致命喉痛）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -195,6 +373,7 @@
       "id": "tonsillitis",
       "name": "急性化脓性扁桃体炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -206,6 +385,7 @@
       "id": "pulpitis",
       "name": "急性牙髓炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -217,6 +397,7 @@
       "id": "persistent_ulcer",
       "name": "经久不愈口腔溃疡（>2 周警报）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -228,6 +409,7 @@
       "id": "heart_attack",
       "name": "急性心肌梗死 / 心绞痛",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -239,6 +421,7 @@
       "id": "pneumothorax",
       "name": "自发性气胸（肺破漏气）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1216,
         1293
@@ -250,6 +433,7 @@
       "id": "pneumonia",
       "name": "肺炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -261,6 +445,7 @@
       "id": "gerd",
       "name": "胃食管反流病（烧心）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -272,6 +457,7 @@
       "id": "aortic_dissection",
       "name": "急性主动脉夹层（极危撕裂痛）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -283,6 +469,7 @@
       "id": "myocarditis",
       "name": "病毒性心肌炎（感冒后防暴发）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -294,6 +481,7 @@
       "id": "pulmonary_embolism",
       "name": "急性肺栓塞",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -302,9 +490,27 @@
       "bytes": 294316
     },
     {
+      "id": "asthma",
+      "name": "哮喘及急性发作",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/asthma/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "a59ed6f1105f31e8c32537447418b5eb5b005f1c7fcdef75d4ae37c2f0c2cc75",
+      "bytes": 255182
+    },
+    {
       "id": "appendicitis",
       "name": "急性阑尾炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -316,6 +522,7 @@
       "id": "cholecystitis",
       "name": "急性胆囊炎 / 胆绞痛",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -327,6 +534,7 @@
       "id": "pancreatitis",
       "name": "急性胰腺炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1217,
         1292
@@ -338,6 +546,7 @@
       "id": "kidney_stone",
       "name": "泌尿系结石（肾绞痛）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -349,6 +558,7 @@
       "id": "gastroenteritis",
       "name": "急性胃肠炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -360,6 +570,7 @@
       "id": "gi_bleeding",
       "name": "上消化道出血（柏油黑便）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -371,6 +582,7 @@
       "id": "ectopic_pregnancy",
       "name": "宫外孕破裂 / 妇科急腹症",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -382,6 +594,7 @@
       "id": "bowel_obstruction",
       "name": "急性肠梗阻（痛、吐、胀、闭）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -390,9 +603,27 @@
       "bytes": 247226
     },
     {
+      "id": "urinary_tract_infection",
+      "name": "尿路感染（膀胱炎与肾脏感染）",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "849af70fa9f6bceed0ddce80e8138cb592372a5d0248f89fea24b8cb9acf5242",
+      "bytes": 201664
+    },
+    {
       "id": "lumbar_disc",
       "name": "腰椎间盘突出症",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -404,6 +635,7 @@
       "id": "cervical_spondylosis",
       "name": "颈椎病（神经根型 / 脊髓型）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -415,6 +647,7 @@
       "id": "stiff_neck",
       "name": "急性落枕 / 腰扭伤",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -426,6 +659,7 @@
       "id": "rotator_cuff",
       "name": "肩袖撕裂（极易误当肩周炎）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -437,6 +671,7 @@
       "id": "gout",
       "name": "急性痛风性关节炎",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -448,6 +683,7 @@
       "id": "dvt",
       "name": "下肢深静脉血栓（DVT）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -459,6 +695,7 @@
       "id": "tenosynovitis",
       "name": "腱鞘炎（妈妈手 / 弹响指）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -470,6 +707,7 @@
       "id": "testicular_torsion",
       "name": "睾丸扭转（6 小时黄金抢救窗）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1536,
         1024
@@ -482,6 +720,7 @@
       "id": "pad_claudication",
       "name": "下肢动脉硬化闭塞（腿脚缺血）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -493,6 +732,7 @@
       "id": "anaphylaxis",
       "name": "严重过敏反应 / 过敏性休克",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -504,6 +744,7 @@
       "id": "hypoglycemia",
       "name": "急性低血糖",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -515,6 +756,7 @@
       "id": "flu_vs_cold",
       "name": "流行性感冒（甲流/乙流）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -526,6 +768,7 @@
       "id": "hypertensive_crisis",
       "name": "高血压急症",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -537,6 +780,7 @@
       "id": "dka_crisis",
       "name": "糖尿病酮症酸中毒（DKA）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
@@ -548,12 +792,47 @@
       "id": "heatstroke",
       "name": "热射病（致命重症中暑）",
       "group": "病症图谱",
+      "sources": [],
       "size": [
         1199,
         1312
       ],
       "sha256": "9229ea3a2c80988344a723c59c80256458e68958cec20edd41a29383aa923466",
       "bytes": 262834
+    },
+    {
+      "id": "meningitis",
+      "name": "脑膜炎",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "NHS 健康科普",
+          "url": "https://www.nhs.uk/conditions/meningitis/"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "48cfb84bd624ca182b7d2c850f6adbc64bb8a5f7d39753f846e21ba38b25b4c5",
+      "bytes": 236304
+    },
+    {
+      "id": "co_poisoning",
+      "name": "一氧化碳中毒",
+      "group": "病症图谱",
+      "sources": [
+        {
+          "title": "CDC：一氧化碳中毒",
+          "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+        }
+      ],
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "30c4a3121f9c4923b5dc8deaa52f349daf7fcc2020630a8ec3a755c96a5a1d6d",
+      "bytes": 269060
     },
     {
       "id": "tongue_thin_white",

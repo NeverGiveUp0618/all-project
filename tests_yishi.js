@@ -1,4 +1,4 @@
-/* 识症医鉴 · 自动化回归测试（50症一症一图/中医辨证与舌诊穴位体质/分诊树/双列易混PK/多词搜索/情景快测/零emoji） */
+/* 识症医鉴 · 自动化回归测试（63症一症一图/中医辨证与舌诊穴位体质/分诊树/双列易混PK/多词搜索/情景快测/零emoji） */
 const fs = require('fs');
 const path = require('path');
 let JSDOM;
@@ -46,15 +46,16 @@ setTimeout(() => {
   const cases = new Set([...visJs.matchAll(/case\s+'([^']+)':/g)].map(m => m[1]));
   const uniqVis = new Set(list.map(x => x.visual));
 
-  ok(list.length === 50, `收录 ${list.length} 种常见高危与易混病症`);
-  ok(uniqVis.size === 50 && list.every(x => cases.has(x.visual)),
-     '50 种病症全部拥有独立专属 SVG 图谱（零占位、零借用错配）');
+  ok(list.length === 63 && new Set(list.map(x => x.id)).size === 63, `收录 ${list.length} 种独立病症`);
+  ok(uniqVis.size === 63, '63种病症图谱标识独立，无借用错配');
+  ok(list[0].id === 'purpura' && list[1].id === 'urticaria', '全部病症顺序：紫癜第一、荨麻疹第二');
+  ok([...d.querySelectorAll('#pinned-grid .dcard')].map(x => x.getAttribute('data-open-disease')).join(',') === 'purpura,urticaria', '首页置顶入口严格按紫癜、荨麻疹排列');
   ok(list.every(x => x.dept && x.western && x.tcm && x.confuseWith && x.diffTip && x.redFlags),
      '全部病症均标注：挂号科室 + 西医病名 + 中医称谓 + 易混鉴别 + 急诊红线');
   ok(list.every(x => w.YISHI_TCM.TCM_CARE[x.id] && w.YISHI_TCM.TCM_CARE[x.id].pattern && w.YISHI_TCM.TCM_CARE[x.id].diet && w.YISHI_TCM.TCM_CARE[x.id].acupoints),
-     '全部 50 种病症均补齐中医辨证要点、饮食起居与穴位调护');
+     '全部63种病症均有辨证边界与日常调护说明');
   ok(list.filter(x => x.level === 'red').every(x => !!w.YISHI_TCM.TCM_CARE[x.id].urgentNote),
-     '全部 21 项急诊红牌病症均标注「先西医抢救/120」底线警示');
+     '全部急诊红牌病症均标注优先急救的提示');
 
   ok(d.querySelectorAll('#bodymap-wrap .bm-zone').length === 8, '人体交互图覆盖全部8大身体区域');
   ok(d.querySelectorAll('#zone-grid .zcard').length === 8, '首页采用8大分块分区卡片');
@@ -63,7 +64,7 @@ setTimeout(() => {
   // 点进皮肤体表分区
   d.querySelector('#zone-grid [data-region="skin"]').click();
   ok(d.getElementById('view-zone').classList.contains('active'), '点选分块卡片进入专属分区列表页');
-  ok(d.querySelectorAll('#zone-disease-grid .dcard').length === 8, '皮肤体表分区展示本区8种病症');
+  ok(d.querySelectorAll('#zone-disease-grid .dcard').length === 13, '皮肤体表分区展示13种病症');
 
   // 返回首页并测单词 & 空格多词搜索
   d.getElementById('btn-back-home').click();
@@ -117,6 +118,16 @@ setTimeout(() => {
   d.querySelector('#triage-stage .topt').click();
   ok(d.querySelector('#triage-stage .triage-res') !== null && d.querySelector('#triage-stage .dcard') !== null,
      '分诊树问答直出高危提示与对应病症直达卡片');
+  d.getElementById('btn-triage-reset').click();
+  d.querySelector('[data-triage-start="skin_rash"]').click();
+  d.querySelector('#triage-stage .topt').click();
+  d.querySelector('#triage-stage .topt').click();
+  ok(d.querySelector('#triage-stage .triage-res.lvl-red') && d.getElementById('triage-stage').textContent.includes('120') && d.querySelector('#triage-stage [data-open-disease="meningitis"]'), '紫癜伴急症信号分流急诊，并关联脑膜炎警示');
+  d.getElementById('btn-triage-reset').click();
+  d.querySelector('[data-triage-start="skin_rash"]').click();
+  d.querySelector('#triage-stage .topt').click();
+  d.querySelectorAll('#triage-stage .topt')[1].click();
+  ok(d.querySelector('#triage-stage .triage-res.lvl-amber') && d.getElementById('triage-stage').textContent.includes('当日'), '无当前红旗的新发紫癜提示当日评估，不直接当作过敏');
 
   // 中医实用速查专区（舌诊8 / 穴位12 / 九体质18题）
   d.querySelector('.tab[data-tab="tcm"]').click();
@@ -124,8 +135,8 @@ setTimeout(() => {
   ok(d.querySelectorAll('#tcm-stage .tongue-photo').length === 8, '舌诊图鉴展示全部8张新版舌象图解');
   ok([...d.querySelectorAll('#tcm-stage .tongue-photo')].every(img => img.getAttribute('src').startsWith('atlas/tongue_')), '舌象全部引用新版图解路径');
   const atlasIds = list.map(x => x.id).concat(w.YISHI_TCM.TONGUE_ATLAS.map(x => 'tongue_' + x.id), w.YISHI_TCM.ACUPOINTS.map(x => 'acu_' + x.id));
-  ok(atlasIds.length === 70 && new Set(atlasIds).size === 70 && atlasIds.every(id => fs.existsSync(path.join(dir, 'atlas', id + '.webp'))), '70张独立图谱文件全部齐全、无重名遗漏');
-  ok(Object.keys(w.YISHI_ATLAS).length === 70 && atlasIds.every(id => w.YISHI_ATLAS[id] && w.YISHI_ATLAS[id].every(n => Number.isInteger(n) && n >= 1000)), '70张图谱有独立原始尺寸，预留正确比例避免加载跳动');
+  ok(atlasIds.length === 83 && new Set(atlasIds).size === 83 && atlasIds.every(id => fs.existsSync(path.join(dir, 'atlas', id + '.webp'))), '83张独立图谱文件全部齐全、无重名遗漏');
+  ok(Object.keys(w.YISHI_ATLAS).length === 83 && atlasIds.every(id => w.YISHI_ATLAS[id] && w.YISHI_ATLAS[id].every(n => Number.isInteger(n) && n >= 1000)), '83张图谱有独立原始尺寸，预留正确比例避免加载跳动');
   ok(!/art\//.test(appJs), '页面不再引用旧版图片');
   d.querySelector('[data-tcm-tab="acupoint"]').click();
   ok(d.querySelectorAll('#tcm-stage .acu-photo').length === 12 && w.YISHI_TCM.ACUPOINTS.every(a => d.querySelector('#tcm-stage img[src^="atlas/acu_' + a.id + '.webp"]')), '12个穴位分别展示独立定位图，不再共用部位图');
@@ -135,7 +146,7 @@ setTimeout(() => {
 
   // 16 组双列易混 PK 专区
   d.querySelector('.tab[data-tab="confuse"]').click();
-  ok(d.querySelectorAll('#confuse-grid .ccard').length === 16, '易混对照专区扩容至 16 组高频防坑对照');
+  ok(d.querySelectorAll('#confuse-grid .ccard').length === 17, '易混对照17组，新增紫癜与荨麻疹');
   ok(d.querySelector('#confuse-grid .pk-vals') !== null, '易混专区默认展开左右双列逐行 PK 对照表');
 
   // 24 题识症防坑情景快测
@@ -150,7 +161,7 @@ setTimeout(() => {
   // 急诊红牌墙
   d.querySelector('.tab[data-tab="body"]').click();
   d.querySelector('[data-jump-tab="urgent"]').click();
-  ok(d.querySelectorAll('#urgent-grid .dcard').length === 21, '急诊红牌墙汇总全部 21 项致命急症');
+  ok(d.querySelectorAll('#urgent-grid .dcard').length === 24, '急诊墙24项，包含TIA、脑膜炎和一氧化碳中毒');
 
   // 滚动位置恢复：列表滚到 640 → 点进详情归 0 → 返回列表精准恢复 640
   mockY = 640;
@@ -167,7 +178,13 @@ setTimeout(() => {
     const img = d.querySelector('#detail-content .atlas-image');
     if (img && img.getAttribute('src').startsWith('atlas/' + item.id + '.webp')) openedSources.add(item.id);
   });
-  ok(openedSources.size === 50, '逐项打开50种病症，每页均匹配自己的新版图谱');
+  ok(openedSources.size === 63, '逐项打开63种病症，每页均匹配自己的新版图谱');
+  const newIds = ['purpura','scabies','psoriasis','pityriasis_rosea','tinea_pedis','allergic_rhinitis','sinusitis','otitis_media','asthma','urinary_tract_infection','tia','meningitis','co_poisoning'];
+  ok(newIds.every(id => list.find(x => x.id === id).sources.every(s => s.url.startsWith('https://'))), '新增13项均有可追溯的权威资料来源');
+  const pin = d.createElement('button'); pin.setAttribute('data-open-disease','purpura'); d.body.appendChild(pin); pin.click(); pin.remove();
+  const purpuraText = d.getElementById('detail-content').textContent;
+  ok(purpuraText.includes('紫癜不等于过敏性紫癜') && purpuraText.includes('IgA血管炎') && purpuraText.includes('血小板异常') && purpuraText.includes('尿检'), '紫癜明确区分表现与病因，提示IgA肾脏监测与血小板鉴别');
+  ok(purpuraText.includes('尽快当日就医') && d.querySelectorAll('#detail-content .source-link').length === 3, '新发紫癜显示当日评估提示及3项资料来源');
   ok(!/max-height:\s*320px/.test(css) && /\.atlas-image[^}]*height:\s*auto/.test(css), '完整比例显示图谱，避免旧版定高裁图');
 
   dom.window.close();

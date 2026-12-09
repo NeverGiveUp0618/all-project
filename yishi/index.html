@@ -53,6 +53,8 @@
 
       <!-- 默认首页：分块分区总览 -->
       <div id="home-zones-wrap">
+        <div class="list-head"><h2>置顶病症</h2><span class="list-count">紫癜 · 荨麻疹</span></div>
+        <div class="disease-grid pinned-grid" id="pinned-grid" aria-label="置顶病症，紫癜第一，荨麻疹第二"></div>
         <div class="body-hero">
           <div class="bodymap-panel">
             <div class="panel-cap">点击人体部位 · 直入对应分区</div>
@@ -61,7 +63,7 @@
           <div class="region-side">
             <div class="hero-note">
               <strong>不会看病，但要「认得出病、别扛错急症、懂日常调护」</strong>
-              <p>收录 50 种高危与易混病症（50 套一症一图专属图谱 + 中西医病名辨证与穴位调护），急诊抢救绝不耽误，慢病调养有章可循。</p>
+              <p>收录 <span id="disease-total">63</span> 种高危与易混病症（<span id="disease-atlas-total">63</span> 套独立病症图谱），提供易混对照、就医提示与日常调护参考。</p>
             </div>
             <div class="quick-blocks">
               <button type="button" class="qblock jade" data-jump-tab="triage">
@@ -71,12 +73,12 @@
               </button>
               <button type="button" class="qblock amber" data-jump-tab="confuse">
                 <span class="qb-tag">防坑必看</span>
-                <strong>16 组双列易混 PK 对照</strong>
+                <strong><span id="confusion-total">17</span> 组双列易混 PK 对照</strong>
                 <small>中风 vs 面瘫 · 夹层 vs 心梗 · 痛风 vs 丹毒 · 体癣 vs 湿疹</small>
               </button>
               <button type="button" class="qblock red" data-jump-tab="urgent">
                 <span class="qb-tag">急诊红牌</span>
-                <strong>致命急症速查墙（21 项）</strong>
+                <strong>急症速查墙（<span id="urgent-total">24</span> 项）</strong>
                 <small>中风 · 心梗 · 夹层 · 会厌炎 · 血栓 · 宫外孕 · 热射病</small>
               </button>
             </div>

@@ -1319,6 +1319,631 @@
     heatstroke:          { western: '热射病（重症中暑）', tcm: '中暑 / 暑厥 / 暑风' }
   };
 
+  /* 2026-12-09 新增13项；紫癜第一，荨麻疹第二。 */
+  var ADDITIONAL_DISEASES = [
+  {
+    "id": "purpura",
+    "name": "紫癜（皮下出血）",
+    "western": "紫癜（皮下出血）",
+    "region": "skin",
+    "level": "amber",
+    "dept": "皮肤科 / 血液科；儿童可先看儿科",
+    "summary": "紫癜是一类皮肤或黏膜出血表现，常见红紫色点或片，按压通常不褪色；不能把所有紫癜都当成过敏。",
+    "symptoms": [
+      "可表现为散在出血点、紫红斑或易出现淤青，既可平坦也可略隆起",
+      "IgA血管炎可有下肢紫癜、关节不适或腹痛；肾脏受累有时需尿检才发现",
+      "伴鼻出血、牙龈出血等时，应排查血小板、凝血或药物相关问题"
+    ],
+    "confuseWith": "荨麻疹、普通淤青、IgA血管炎或血小板异常等不同病因",
+    "diffTip": "荨麻疹多为瘙痒性隆起风团，单个常在24小时内消退；紫癜属于出血性表现，不能靠按压、照片或是否发痒确定病因。",
+    "redFlags": "新发紫癜伴发热精神差、意识异常、迅速扩散、明显黏膜出血、剧烈腹痛、便血或血尿少尿，应立即急诊。",
+    "doList": [
+      "新发不明原因紫癜尽快当日就医，携带用药清单并记录出现时间",
+      "按医嘱检查血常规及血小板、尿常规等；怀疑IgA血管炎时关注血压与尿检随访"
+    ],
+    "dontList": [
+      "不要只按“过敏”处理，或自行服激素、止血药及偏方",
+      "不要刮痧、拔罐、重按出血处；不要擅停医生处方的抗凝或抗血小板药，应尽快联系医生"
+    ],
+    "relatedIds": [
+      "urticaria",
+      "meningitis",
+      "contact_dermatitis"
+    ],
+    "alias": [
+      "紫斑",
+      "紫点",
+      "出血点",
+      "过敏性紫癜",
+      "IgA血管炎",
+      "血小板减少",
+      "按压不褪色",
+      "淤青"
+    ],
+    "visual": "atlas_purpura",
+    "tcm": "紫斑（传统描述，不代表病因）",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/henoch-schonlein-purpura-hsp/"
+      },
+      {
+        "title": "NIDDK：IgA血管炎",
+        "url": "https://www.niddk.nih.gov/health-information/kidney-disease/iga-vasculitis"
+      },
+      {
+        "title": "NHLBI：免疫性血小板减少症",
+        "url": "https://www.nhlbi.nih.gov/health/immune-thrombocytopenia"
+      }
+    ],
+    "visitLabel": "新发不明原因：尽快当日就医",
+    "clinicalNotes": [
+      {
+        "title": "紫癜不等于过敏性紫癜",
+        "text": "紫癜描述的是出血表现，血管炎、血小板或凝血异常、药物等均可能相关；照片不能区分这些原因。"
+      },
+      {
+        "title": "IgA血管炎：还要关注肾脏",
+        "text": "旧称过敏性紫癜，常累及下肢皮肤，也可影响关节、肠道和肾脏；即使没有肉眼血尿，也可能需要尿检、血压监测及随访。"
+      },
+      {
+        "title": "血小板异常：关注其他出血",
+        "text": "若还有容易淤青、鼻或牙龈出血等，应由医生结合血常规等判断。并非所有紫癜都存在血小板减少，也不能凭出血点自行诊断ITP。"
+      },
+      {
+        "title": "按压观察只是线索",
+        "text": "深肤色时红紫点可能不明显；按压不褪色不能判断严重程度。若伴发热精神差等急症信号，不要等待皮疹齐全或反复按压才去医院。"
+      }
+    ]
+  },
+  {
+    "id": "scabies",
+    "name": "疥疮",
+    "western": "疥疮",
+    "region": "skin",
+    "level": "amber",
+    "dept": "皮肤科",
+    "summary": "疥螨引起的可传播皮肤病，密切皮肤接触是重要传播方式，常有明显夜间瘙痒。",
+    "symptoms": [
+      "指缝、手腕等处可有丘疹或细小隧道样痕迹",
+      "夜间瘙痒明显，同住者也可能发痒",
+      "儿童、老年人或免疫力低下者的分布与外观可能不同"
+    ],
+    "confuseWith": "湿疹、虫咬反应",
+    "diffTip": "要结合接触史、分布与检查判断，不能仅凭“晚上痒”确诊。",
+    "redFlags": "大片结痂、皮肤化脓、发热或免疫力低下者病情加重，应尽快就医。",
+    "doList": [
+      "尽快面诊并按完整疗程治疗",
+      "同住及密切接触者是否同步处理、衣被如何清洗，按医嘱安排"
+    ],
+    "dontList": [
+      "不要只给发痒部位止痒而忽略感染处理",
+      "不要共用毛巾衣被，避免用刺激性偏方擦洗"
+    ],
+    "relatedIds": [
+      "eczema",
+      "urticaria",
+      "contact_dermatitis"
+    ],
+    "alias": [
+      "疥螨",
+      "夜间痒",
+      "全家发痒",
+      "指缝痒"
+    ],
+    "visual": "atlas_scabies",
+    "tcm": "疥疮",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/scabies/"
+      }
+    ]
+  },
+  {
+    "id": "psoriasis",
+    "name": "银屑病",
+    "western": "银屑病",
+    "region": "skin",
+    "level": "green",
+    "dept": "皮肤科",
+    "summary": "可反复发作的炎症性皮肤病，常有干燥斑块及银白色鳞屑，表现和严重程度因人而异。",
+    "symptoms": [
+      "边界较清的斑块上可覆盖鳞屑",
+      "头皮、肘膝等部位可受累，也可有指甲变化",
+      "可伴瘙痒、疼痛或关节不适"
+    ],
+    "confuseWith": "湿疹、体癣",
+    "diffTip": "鳞屑外观并不能单独确诊，应由皮肤科结合病史和检查鉴别。",
+    "redFlags": "皮疹大面积迅速加重、伴发热或明显全身不适，应及时急诊；关节肿痛也应就医。",
+    "doList": [
+      "温和清洁和保湿，按医嘱长期管理",
+      "记录皮疹及关节变化，复诊时说明"
+    ],
+    "dontList": [
+      "不要强行刮掉鳞屑",
+      "不要自行使用来源不明的“根治”药或擅改处方药"
+    ],
+    "relatedIds": [
+      "eczema",
+      "tinea_corporis",
+      "pityriasis_rosea"
+    ],
+    "alias": [
+      "牛皮癣",
+      "银白鳞屑",
+      "头皮斑块"
+    ],
+    "visual": "atlas_psoriasis",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/psoriasis/"
+      }
+    ]
+  },
+  {
+    "id": "pityriasis_rosea",
+    "name": "玫瑰糠疹",
+    "western": "玫瑰糠疹",
+    "region": "skin",
+    "level": "green",
+    "dept": "皮肤科",
+    "summary": "常见的自限性皮疹，部分人先有一块较大的母斑，随后出现较小的鳞屑斑；并非人人都典型。",
+    "symptoms": [
+      "早期可出现单个椭圆形、带细屑的较大斑片",
+      "随后胸背等处散发较小斑片，可沿皮纹排列",
+      "可有瘙痒，外观和颜色会因肤色而不同"
+    ],
+    "confuseWith": "体癣、银屑病、湿疹",
+    "diffTip": "单块母斑可以像体癣，多发斑也可像其他皮疹，不能靠一张图确诊。",
+    "redFlags": "孕期新发皮疹应及时联系产科及皮肤科；伴明显全身不适或迅速加重应及时就医。",
+    "doList": [
+      "诊断不明时就诊，说明近期用药及妊娠情况",
+      "温和护理，避免抓挠和刺激性洗浴"
+    ],
+    "dontList": [
+      "不要把所有环形皮疹都当成真菌感染",
+      "不要自行长期使用复方药膏"
+    ],
+    "relatedIds": [
+      "tinea_corporis",
+      "psoriasis",
+      "eczema"
+    ],
+    "alias": [
+      "母斑",
+      "躯干椭圆红斑",
+      "领圈样鳞屑"
+    ],
+    "visual": "atlas_pityriasis_rosea",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/pityriasis-rosea/"
+      }
+    ]
+  },
+  {
+    "id": "tinea_pedis",
+    "name": "足癣（脚气）",
+    "western": "足癣（脚气）",
+    "region": "skin",
+    "level": "green",
+    "dept": "皮肤科",
+    "summary": "足部皮肤真菌感染，可累及趾缝、足底及足侧缘，和湿疹有时很像。",
+    "symptoms": [
+      "趾缝可发白浸渍、脱屑或瘙痒",
+      "足底也可干燥起屑、皲裂或疼痛",
+      "部分患者有小水疱，不能仅靠起疱判断病因"
+    ],
+    "confuseWith": "足部湿疹、接触性皮炎",
+    "diffTip": "需要结合分布、病程，必要时做真菌检查；不是所有脱皮都是脚气。",
+    "redFlags": "脚部明显红肿热痛、化脓或发热，尤其糖尿病、免疫力低下者，应及时就医。",
+    "doList": [
+      "保持趾缝干爽，穿透气鞋袜并规律更换",
+      "按医嘱完成抗真菌治疗，不共用毛巾鞋袜"
+    ],
+    "dontList": [
+      "不要自行只涂激素止痒",
+      "不要用强酸强碱、热水烫洗或挑破水疱"
+    ],
+    "relatedIds": [
+      "eczema",
+      "tinea_corporis",
+      "erysipelas"
+    ],
+    "alias": [
+      "脚气",
+      "脚癣",
+      "趾缝发白",
+      "脚底脱皮"
+    ],
+    "visual": "atlas_tinea_pedis",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/athletes-foot/"
+      }
+    ]
+  },
+  {
+    "id": "allergic_rhinitis",
+    "name": "过敏性鼻炎",
+    "western": "过敏性鼻炎",
+    "region": "head",
+    "level": "green",
+    "dept": "耳鼻喉科 / 变态反应科",
+    "summary": "接触花粉、尘螨等过敏原后发生的鼻部炎症，常有鼻痒、喷嚏、流涕。",
+    "symptoms": [
+      "鼻痒、连续喷嚏、清水样流涕或鼻塞",
+      "可伴眼痒、流泪或咳嗽",
+      "症状可能随接触环境或季节变化"
+    ],
+    "confuseWith": "普通感冒、鼻窦炎",
+    "diffTip": "症状可以重叠，应结合诱因、病程和检查，不用鼻涕颜色或是否发热单独下结论。",
+    "redFlags": "伴明显呼吸困难、喉紧或全身过敏反应应立即急救；持续单侧鼻塞或血性分泌物需就医。",
+    "doList": [
+      "记录可能诱因并减少明确过敏原暴露",
+      "症状反复、影响睡眠或合并喘息时就医"
+    ],
+    "dontList": [
+      "不要长期自行使用通鼻减充血喷剂",
+      "不要把所有反复流涕都当成感冒自行服抗生素"
+    ],
+    "relatedIds": [
+      "sinusitis",
+      "flu_vs_cold",
+      "asthma"
+    ],
+    "alias": [
+      "鼻痒",
+      "打喷嚏",
+      "清水鼻涕",
+      "尘螨",
+      "花粉"
+    ],
+    "visual": "atlas_allergic_rhinitis",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/allergic-rhinitis/"
+      }
+    ]
+  },
+  {
+    "id": "sinusitis",
+    "name": "鼻窦炎",
+    "western": "鼻窦炎",
+    "region": "head",
+    "level": "green",
+    "dept": "耳鼻喉科",
+    "summary": "鼻窦黏膜炎症，常有鼻塞、分泌物和面部胀痛，可发生在感冒之后。",
+    "symptoms": [
+      "鼻塞、流涕、嗅觉减退",
+      "面颊、额部等可有压迫或胀痛感",
+      "可伴头痛、咳嗽或发热，病程因原因而异"
+    ],
+    "confuseWith": "过敏性鼻炎、感冒、牙源性疼痛",
+    "diffTip": "鼻涕颜色不能单独判断是否细菌感染或需要抗生素。",
+    "redFlags": "眼周肿胀、视力变化、剧烈头痛或意识异常等需急诊；症状明显加重也需及时就医。",
+    "doList": [
+      "记录持续时间、复发情况及是否有牙痛",
+      "症状迁延或反复时由耳鼻喉科评估"
+    ],
+    "dontList": [
+      "不要因黄绿鼻涕就自行使用抗生素",
+      "不要把眼周肿痛或视力变化当成普通鼻塞拖延"
+    ],
+    "relatedIds": [
+      "allergic_rhinitis",
+      "flu_vs_cold",
+      "pulpitis"
+    ],
+    "alias": [
+      "鼻窦",
+      "面颊胀痛",
+      "额头胀痛",
+      "嗅觉下降"
+    ],
+    "visual": "atlas_sinusitis",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"
+      }
+    ]
+  },
+  {
+    "id": "otitis_media",
+    "name": "中耳炎",
+    "western": "中耳炎",
+    "region": "head",
+    "level": "amber",
+    "dept": "耳鼻喉科 / 儿科",
+    "summary": "中耳位于鼓膜后方，感染或积液可引起耳痛、耳闷和听力变化，儿童较常见。",
+    "symptoms": [
+      "耳痛、发热或听力下降",
+      "可有耳闷、压力感，有时有耳流液",
+      "幼儿可能抓耳、烦躁、拒食或反应变差"
+    ],
+    "confuseWith": "外耳道炎、突发性耳聋",
+    "diffTip": "感染部位要靠耳镜等检查分辨；突然明显听力下降仍需尽快排查突聋。",
+    "redFlags": "耳后红肿疼痛、耳廓外突、严重头痛或精神状态改变应急诊；婴幼儿发热应及时评估。",
+    "doList": [
+      "记录发热、耳痛和听力变化，安排耳鼻喉科评估",
+      "耳流液时保持清洁，按医嘱护理"
+    ],
+    "dontList": [
+      "不要自行深入掏耳或冲洗",
+      "鼓膜状态不明时不要擅滴药、滴油或使用偏方"
+    ],
+    "relatedIds": [
+      "sudden_deafness",
+      "bppv_vertigo"
+    ],
+    "alias": [
+      "耳朵疼",
+      "鼓膜后积液",
+      "耳流脓",
+      "耳闷"
+    ],
+    "visual": "atlas_otitis_media",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/ear-infections/"
+      }
+    ]
+  },
+  {
+    "id": "asthma",
+    "name": "哮喘及急性发作",
+    "western": "哮喘及急性发作",
+    "region": "chest",
+    "level": "amber",
+    "dept": "呼吸内科 / 儿科；严重发作急诊",
+    "summary": "气道炎症及可变气流受限可导致喘鸣、咳嗽、气短和胸闷；急性严重发作可危及生命。",
+    "symptoms": [
+      "喘鸣、反复咳嗽、气短或胸闷",
+      "症状可在夜间、清晨或特定诱因后加重",
+      "轻重会波动，需专业评估及规范管理"
+    ],
+    "confuseWith": "肺炎、严重过敏、心肺其他疾病",
+    "diffTip": "不是所有喘息都是哮喘；应由医生结合病史和肺功能等评估。",
+    "redFlags": "呼吸明显费力、不能完整说话、口唇发紫、疲惫嗜睡或症状迅速加重，立即拨打120。",
+    "doList": [
+      "已确诊者按个人哮喘行动计划和处方处理",
+      "首次出现或反复喘息应就医；严重发作及时呼救"
+    ],
+    "dontList": [
+      "不要用按穴、熏蒸或偏方代替吸入治疗和急救",
+      "不要因短暂缓解就擅停长期控制药"
+    ],
+    "relatedIds": [
+      "anaphylaxis",
+      "pneumonia",
+      "pulmonary_embolism"
+    ],
+    "alias": [
+      "喘鸣",
+      "喘息",
+      "支气管哮喘",
+      "夜间咳嗽"
+    ],
+    "visual": "atlas_asthma",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/asthma/"
+      }
+    ]
+  },
+  {
+    "id": "urinary_tract_infection",
+    "name": "尿路感染（膀胱炎与肾脏感染）",
+    "western": "尿路感染（膀胱炎与肾脏感染）",
+    "region": "abdomen",
+    "level": "amber",
+    "dept": "泌尿外科 / 肾内科 / 全科；儿童看儿科",
+    "summary": "尿路不同部位的感染可有不同表现，尿频、尿急、尿痛常见，发热腰痛需警惕肾脏感染。",
+    "symptoms": [
+      "排尿灼痛、尿频或尿急",
+      "可有下腹不适、血尿；肾脏受累可伴腰背痛或发热寒战",
+      "老年人或儿童表现可不典型，不能只凭尿味判断"
+    ],
+    "confuseWith": "泌尿系结石、其他排尿异常",
+    "diffTip": "是否感染及累及部位需结合尿液检查等判断；气味变化本身不够确诊。",
+    "redFlags": "发热寒战伴腰痛、反复呕吐、明显乏力、意识异常或少尿应及时急诊；孕妇、婴幼儿及高风险人群尽快评估。",
+    "doList": [
+      "按医嘱留取尿液检查并规范用药",
+      "记录发热、排尿及腰痛情况，不憋尿；饮水遵医嘱兼顾心肾情况"
+    ],
+    "dontList": [
+      "不要自行服用剩余抗生素或随意停药",
+      "不要把发热腰痛只当成“上火”或单纯膀胱炎"
+    ],
+    "relatedIds": [
+      "kidney_stone",
+      "gastroenteritis"
+    ],
+    "alias": [
+      "膀胱炎",
+      "肾盂肾炎",
+      "尿频",
+      "尿急",
+      "尿痛",
+      "排尿灼痛"
+    ],
+    "visual": "atlas_urinary_tract_infection",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+      }
+    ]
+  },
+  {
+    "id": "tia",
+    "name": "短暂性脑缺血发作（TIA）",
+    "western": "短暂性脑缺血发作（TIA）",
+    "region": "head",
+    "level": "red",
+    "dept": "急诊科 / 卒中中心",
+    "summary": "可突然出现与脑卒中相似的神经症状并短暂缓解；发作当时不能自行区分TIA与脑卒中。",
+    "symptoms": [
+      "突然一侧面部、手臂或腿无力麻木",
+      "突然说话不清、理解困难或视力异常",
+      "即使症状已消失，也仍需紧急评估"
+    ],
+    "confuseWith": "脑卒中、低血糖、偏头痛先兆",
+    "diffTip": "不能因为“几分钟就好了”排除危险，也不要等待是否再次发作才就医。",
+    "redFlags": "出现任何突发神经症状立即拨打120；等待救护期间症状消失，也不能取消医院评估。",
+    "doList": [
+      "记录症状起始时间、最后正常时间和消退时间",
+      "呼叫120，说明症状即使已缓解也曾发生"
+    ],
+    "dontList": [
+      "不要自己开车或继续运动观察",
+      "不要自行加服阿司匹林等药物，尤其病因未明时"
+    ],
+    "relatedIds": [
+      "stroke",
+      "hypoglycemia",
+      "migraine"
+    ],
+    "alias": [
+      "小中风",
+      "短暂性脑缺血",
+      "突然手麻又好了",
+      "短暂失语",
+      "一过性黑蒙"
+    ],
+    "visual": "atlas_tia",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/transient-ischaemic-attack-tia/"
+      }
+    ]
+  },
+  {
+    "id": "meningitis",
+    "name": "脑膜炎",
+    "western": "脑膜炎",
+    "region": "systemic",
+    "level": "red",
+    "dept": "急诊科 / 儿科急诊",
+    "summary": "脑和脊髓外的保护膜发生炎症或感染，部分类型进展迅速；不能等待典型症状全部出现。",
+    "symptoms": [
+      "可有发热、明显头痛、颈部僵硬、畏光或呕吐",
+      "可出现意识异常、嗜睡、抽搐或迅速恶化",
+      "部分患者出现按压不褪色皮疹，也可能完全没有皮疹"
+    ],
+    "confuseWith": "流感、普通头痛、其他感染",
+    "diffTip": "早期可以像感冒或胃肠炎；无皮疹、症状不齐全均不能排除。",
+    "redFlags": "怀疑脑膜炎，尤其伴意识异常、抽搐或迅速加重，立即急诊或拨打120。",
+    "doList": [
+      "及时呼救，说明发热、精神状态及皮疹变化",
+      "儿童出现难唤醒、拒食、异常哭声等也应立即评估"
+    ],
+    "dontList": [
+      "不要等出现全部症状或皮疹才去医院",
+      "不要自行扳颈测试，不给意识不清者喂食喂水"
+    ],
+    "relatedIds": [
+      "purpura",
+      "flu_vs_cold",
+      "migraine"
+    ],
+    "alias": [
+      "发热颈硬",
+      "脑膜刺激",
+      "头痛畏光",
+      "发烧出紫点"
+    ],
+    "visual": "atlas_meningitis",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "NHS 健康科普",
+        "url": "https://www.nhs.uk/conditions/meningitis/"
+      }
+    ]
+  },
+  {
+    "id": "co_poisoning",
+    "name": "一氧化碳中毒",
+    "western": "一氧化碳中毒",
+    "region": "systemic",
+    "level": "red",
+    "dept": "安全脱离现场后拨打120，必要时联系119",
+    "summary": "燃料不充分燃烧等可产生无色无味的一氧化碳，密闭环境中吸入后可影响供氧并危及生命。",
+    "symptoms": [
+      "常有头痛、头晕、乏力或恶心呕吐",
+      "可有胸痛、意识模糊、昏迷等严重表现",
+      "同一环境多人不适，或离开环境后好转，是重要暴露线索"
+    ],
+    "confuseWith": "流感、低血糖、普通头晕",
+    "diffTip": "需结合炭火、燃气、发电机或车辆等暴露史；闻不到气味不代表安全。",
+    "redFlags": "怀疑中毒即到安全室外并呼叫120；有意识异常、胸痛或呼吸问题更需紧急救援。",
+    "doList": [
+      "自身安全优先，尽快离开可疑环境并在安全处呼救",
+      "告知救援人员潜在来源及现场人数"
+    ],
+    "dontList": [
+      "不要冒险进入可疑密闭现场救人或返回取物",
+      "不要把开窗通风当成可以继续留在现场的保证"
+    ],
+    "relatedIds": [
+      "hypoglycemia",
+      "flu_vs_cold",
+      "heatstroke"
+    ],
+    "alias": [
+      "煤气中毒",
+      "炭火中毒",
+      "燃气热水器",
+      "密闭取暖",
+      "一氧化碳"
+    ],
+    "visual": "atlas_co_poisoning",
+    "tcm": "不作一对一中医病名对应，需专业辨证",
+    "sources": [
+      {
+        "title": "CDC：一氧化碳中毒",
+        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+      }
+    ]
+  }
+];
+  Array.prototype.push.apply(DISEASES, ADDITIONAL_DISEASES);
+  var pinnedOrder = { purpura: 0, urticaria: 1 };
+  DISEASES.sort(function(a,b) {
+    var ap = Object.prototype.hasOwnProperty.call(pinnedOrder,a.id) ? pinnedOrder[a.id] : 2;
+    var bp = Object.prototype.hasOwnProperty.call(pinnedOrder,b.id) ? pinnedOrder[b.id] : 2;
+    if(ap !== bp) return ap-bp;
+    return REGIONS.map(function(r){return r.id;}).indexOf(a.region)-REGIONS.map(function(r){return r.id;}).indexOf(b.region);
+  });
+  CONFUSION_PAIRS.unshift({"id": "purpura", "rightId": "urticaria", "title": "紫癜 vs 荨麻疹", "leftName": "紫癜（出血表现）", "rightName": "荨麻疹（风团）", "tag": "先看出血与急症线索", "brief": "不能把所有紫癜都当成过敏；按压与外观仅为线索", "rows": [{"k": "外观与触感", "l": "红紫点、斑或淤青，可平坦或略隆起", "r": "常见隆起风团，瘙痒明显，可融合成片"}, {"k": "按压与变化", "l": "按压通常不褪色；不会像风团那样数小时内完全消失", "r": "风团常可褪色，单个通常在24小时内消退；此项不能单独确诊"}, {"k": "原因不能混同", "l": "需排查血管、血小板、凝血或药物等原因", "r": "可与多种因素有关，也并非每例都能找到过敏原"}, {"k": "急症信号", "l": "伴发热精神差、明显出血或剧烈腹痛等须急诊", "r": "伴喉紧、气短、晕厥等须立即急救"}]});
+  RELATED_MAP.urticaria = ['purpura','scabies','eczema','contact_dermatitis'];
+  RELATED_MAP.eczema = ['scabies','psoriasis','pityriasis_rosea','tinea_pedis','tinea_corporis'];
+
+  DISEASES.forEach(function(d){
+    if(d.id === 'urticaria' && d.alias.indexOf('寻麻疹') < 0) d.alias.push('寻麻疹');
+    if(d.id === 'asthma') d.visitLabel = '尽快评估；严重发作立即急救';
+    if(d.id === 'urinary_tract_infection') d.visitLabel = '尽快就医；发热腰痛等当天评估';
+  });
+
   for (var i = 0; i < DISEASES.length; i++) {
     var d = DISEASES[i];
     var m = MED_NAMES[d.id];
@@ -1327,10 +1952,11 @@
       d.tcm = m.tcm;
     }
     if (VISUAL_OVERRIDES[d.id]) d.visual = VISUAL_OVERRIDES[d.id];
-    d.relatedIds = RELATED_MAP[d.id] || [];
+    d.relatedIds = RELATED_MAP[d.id] || d.relatedIds || [];
   }
 
   root.YISHI_DATA = {
+    PINNED_IDS: ['purpura', 'urticaria'],
     REGIONS: REGIONS,
     LEVELS: LEVELS,
     DISEASES: DISEASES,

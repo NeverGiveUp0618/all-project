@@ -357,6 +357,18 @@
     }
   ];
 
+  /* 紫癜入口与急症边界：按压观察不能用于自行确诊。 */
+  var skinTree = TRIAGE_TREES.filter(function(t){return t.id === 'skin_rash';})[0];
+  skinTree.title = '皮肤紫点 / 风团 / 红斑 / 水疱';
+  skinTree.desc = '先看紫癜等出血表现，再看风团、皮炎与其他皮疹线索';
+  skinTree.nodes.q1.options.unshift({label:'红紫点或淤青，按压通常不褪色，或伴其他部位出血',next:'q_purpura'});
+  skinTree.nodes.q_purpura = {
+    q:'有没有发热精神差、意识异常、迅速扩散、明显出血、剧烈腹痛或血尿少尿？',
+    options:[{label:'有任意一项，或情况迅速变差',next:'r_purpura_red'},{label:'没有上述信号，但新发不明原因出血点或紫斑',next:'r_purpura_amber'}]
+  };
+  skinTree.nodes.r_purpura_red = {level:'red',title:'出血表现伴急症信号：立即急诊',tip:'立即急诊或拨打120；不能只按过敏处理，也不要等待皮疹齐全或反复按压观察。',ids:['purpura','meningitis']};
+  skinTree.nodes.r_purpura_amber = {level:'amber',title:'新发不明原因紫癜：尽快当日就医',tip:'需要医生结合血常规、尿检等排查病因。按压不褪色不能确定是血管炎还是血小板等问题。',ids:['purpura']};
+
   root.YISHI_TOOLS = {
     HOT_SEARCHES: HOT_SEARCHES,
     TRIAGE_TREES: TRIAGE_TREES,

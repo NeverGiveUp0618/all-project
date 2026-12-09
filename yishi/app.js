@@ -150,7 +150,7 @@
     var isKnown = !!(state.viewed && state.viewed[d.id]);
     return '<button type="button" class="dcard" data-open-disease="' + d.id + '">' +
       '<div class="dcard-top">' +
-        '<span><span class="lvl lvl-' + lvl.code + '">' + lvl.short + '</span>' + (isKnown ? '<span class="dcard-known">已识</span>' : '') + '</span>' +
+        '<span><span class="lvl lvl-' + lvl.code + '">' + (d.id === 'purpura' ? '新发紫癜：当日评估' : lvl.short) + '</span>' + (isKnown ? '<span class="dcard-known">已识</span>' : '') + '</span>' +
         '<span class="dcard-dept">' + d.dept + '</span>' +
       '</div>' +
       '<h3 class="dcard-name">' + d.name + '</h3>' +
@@ -170,6 +170,8 @@
   }
 
   function renderBodyArea() {
+    var pinned = DATA.PINNED_IDS || [];
+    if ($('pinned-grid')) $('pinned-grid').innerHTML = pinned.map(function (id) { return getDisease(id); }).filter(Boolean).map(renderDiseaseCard).join('');
     $('bodymap-wrap').innerHTML = VIS.renderBodyMapSVG(activeRegion);
     $('zone-total-count').textContent = '共 8 大分区 · ' + DATA.DISEASES.length + ' 种病症';
 
@@ -242,7 +244,7 @@
       : '<div class="empty-tip">该分区暂无此紧急级别的病症，点「全部」查看本区全部病症。</div>';
   }
 
-  /* ===== 二、病症详情页（含写实临床图切换 + 手动标已识 + 易混直跳 + 中医辨证调护） ===== */
+  /* ===== 二、病症详情页（医学图解 + 手动标已识 + 易混直跳 + 调护与来源） ===== */
   function openDisease(id, push) {
     var d = getDisease(id);
     currentDiseaseId = d.id;
@@ -280,10 +282,17 @@
 
     var visHtml = '<div class="vis-bar"><span class="vis-mode-note">医学图解 · 特征与细节</span></div>' +
       '<div class="vis-photo-box">' + atlasImage(d.id, d.name, 'vis-photo', true) + '</div>';
+    var notesHtml = (d.clinicalNotes || []).map(function (n) {
+      return '<div class="det-block"><h3>' + n.title + '</h3><div class="det-box">' + n.text + '</div></div>';
+    }).join('');
+    var sourcesHtml = d.sources && d.sources.length
+      ? '<div class="det-block"><h3>资料来源</h3><ul class="det-ul">' + d.sources.map(function (s) {
+          return '<li><a class="source-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer">' + s.title + '</a></li>';
+        }).join('') + '</ul></div>' : '';
 
     $('detail-content').innerHTML =
       '<div class="det-head">' +
-        '<span class="lvl lvl-' + lvl.code + '">' + lvl.label + '</span>' +
+        '<span class="lvl lvl-' + lvl.code + '">' + (d.visitLabel || lvl.label) + '</span>' +
       '</div>' +
       '<h1 class="det-title">' + d.name + '</h1>' +
       '<div class="med-plate">' +
@@ -292,6 +301,7 @@
         '<div><span>中医传统称谓</span><strong>' + (d.tcm || '—') + '</strong></div>' +
       '</div>' +
       '<div class="vis-wrap">' + visHtml + '</div>' +
+      notesHtml +
       '<div class="det-block"><h3>典型症状自查</h3><ul class="det-ul">' +
         d.symptoms.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
       '</ul></div>' +
@@ -311,7 +321,7 @@
           '</ul></div>' +
         '</div>' +
       '</div>' +
-      tcmHtml;
+      tcmHtml + sourcesHtml;
 
     showView('view-detail', push !== false, { diseaseId: d.id });
   }
@@ -894,6 +904,10 @@
   }
 
   function boot() {
+    if ($('disease-total')) $('disease-total').textContent = DATA.DISEASES.length;
+    if ($('disease-atlas-total')) $('disease-atlas-total').textContent = DATA.DISEASES.length;
+    if ($('urgent-total')) $('urgent-total').textContent = DATA.DISEASES.filter(function(d){return d.level === 'red';}).length;
+    if ($('confusion-total')) $('confusion-total').textContent = DATA.CONFUSION_PAIRS.length;
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     var savedTheme = 'light';
     try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
