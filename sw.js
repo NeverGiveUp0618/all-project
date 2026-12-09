@@ -1,4 +1,4 @@
-const CACHE = 'mingli-home-v66-jingang-pro';
+const CACHE = 'mingli-home-v67-wuxia-art';
 const ASSETS = ['./', './index.html', './view.html', './manifest.json',
                 './icon180.png', './icon192.png', './icon512.png',
                 './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js',

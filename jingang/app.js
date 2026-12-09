@@ -150,6 +150,14 @@
     showView('view-volume', push !== false, { book: currentBook });
   }
 
+  function renderArtPlate(move) {
+    return '<div class="wuxia-plate">' +
+      '<img src="art/' + move.id + '.webp" alt="' + move.name + '武侠漫画招式图" loading="eager">' +
+      '<span class="wp-seal">' + move.seal + '</span>' +
+      '<span class="wp-cap">' + move.badge + ' · ' + move.short + '</span>' +
+    '</div>';
+  }
+
   function openScrollOverview(bookKey, push) {
     currentBook = bookKey === 'changshou' ? 'changshou' : 'jingang';
     var book = DATA.books[currentBook];
@@ -157,7 +165,7 @@
     $('scroll-sheet').innerHTML = book.moves.map(function (m) {
       return '<button type="button" class="sc-tile" data-open-move="' + m.id + '">' +
         '<span class="sc-no">' + m.badge + '</span>' +
-        DG.renderMoveSVG(m.id, { compact: true, uid: 's' }) +
+        '<img src="art/' + m.id + '.webp" alt="' + m.short + '" loading="lazy">' +
         '<span class="sc-nm">' + m.short + '</span>' +
       '</button>';
     }).join('');
@@ -184,7 +192,7 @@
         : (isRead ? '<span class="mc-stamp read">已阅</span>' : '');
       var lineage = m.lineage ? '<span class="mc-lineage">' + m.lineage + '</span>' : '';
       return '<button type="button" class="move-card" data-move-id="' + m.id + '">' +
-        '<div class="mc-thumb">' + DG.renderMoveSVG(m.id, { compact: true, uid: 't' }) + '</div>' +
+        '<div class="mc-thumb"><img src="art/' + m.id + '.webp" alt="' + m.short + '" loading="lazy"></div>' +
         '<div class="mc-body">' +
           '<div class="mc-top"><span class="mc-badge">' + m.badge + '</span>' + lineage + '</div>' +
           '<div class="mc-name">' + m.name + '</div>' +
@@ -236,10 +244,10 @@
     $('detail-content').innerHTML =
       '<div class="sp-layout">' +
         '<div class="sp-art">' +
-          '<div id="detail-svg-host" style="width:100%;display:grid;place-items:center">' + DG.renderMoveSVG(move.id, { uid: 'd' }) + '</div>' +
+          '<div id="detail-svg-host" style="width:100%;display:grid;place-items:center">' + renderArtPlate(move) + '</div>' +
           '<div class="sp-art-actions">' +
-            '<button type="button" class="art-btn" id="btn-anim-toggle">暂停演示</button>' +
-            '<button type="button" class="art-btn" id="btn-anim-speed">慢放 0.65x</button>' +
+            '<button type="button" class="art-btn" id="btn-view-mode">切气脉动态图</button>' +
+            '<button type="button" class="art-btn" id="btn-anim-speed" hidden>慢放 0.65x</button>' +
           '</div>' +
           '<div class="sp-art-actions">' +
             '<button type="button" class="art-btn" id="btn-single-prac">单式带练</button>' +
@@ -272,16 +280,33 @@
         '</div>' +
       '</div>';
 
-    var animCtrl = DG.startMoveAnimation($('detail-svg-host'), move.id, { speed: 1.0 });
-    $('btn-anim-toggle').addEventListener('click', function () {
-      if (!animCtrl) return;
-      animCtrl.paused = !animCtrl.paused;
-      this.textContent = animCtrl.paused ? '播放演示' : '暂停演示';
-      if (!animCtrl.paused) {
-        document.querySelectorAll('#detail-step-list .step-item').forEach(function (li) { li.classList.remove('active'); });
-      }
+    var viewMode = 'art';
+    var animCtrl = null;
+    var host = $('detail-svg-host');
+    var modeBtn = $('btn-view-mode');
+    var spdBtn = $('btn-anim-speed');
+
+    function switchToSvg() {
+      viewMode = 'svg';
+      host.innerHTML = DG.renderMoveSVG(move.id, { uid: 'd' });
+      animCtrl = DG.startMoveAnimation(host, move.id, { speed: 1.0 });
+      modeBtn.textContent = '回武侠漫画图';
+      spdBtn.hidden = false;
+      spdBtn.textContent = '慢放 0.65x';
+    }
+    function switchToArt() {
+      viewMode = 'art';
+      DG.stopMoveAnimation(host);
+      animCtrl = null;
+      host.innerHTML = renderArtPlate(move);
+      modeBtn.textContent = '切气脉动态图';
+      spdBtn.hidden = true;
+    }
+    modeBtn.addEventListener('click', function () {
+      if (viewMode === 'art') switchToSvg();
+      else switchToArt();
     });
-    $('btn-anim-speed').addEventListener('click', function () {
+    spdBtn.addEventListener('click', function () {
       if (!animCtrl) return;
       animCtrl.speed = animCtrl.speed < 0.9 ? 1.0 : 0.65;
       this.textContent = animCtrl.speed < 0.9 ? '恢复 1.0x' : '慢放 0.65x';
@@ -293,8 +318,7 @@
         if (!li) return;
         var sIdx = +li.getAttribute('data-step-idx') || 0;
         stepList.querySelectorAll('.step-item').forEach(function (el) { el.classList.toggle('active', el === li); });
-        DG.setMoveFrame($('detail-svg-host'), move.id, sIdx);
-        $('btn-anim-toggle').textContent = '播放演示';
+        if (viewMode === 'svg') DG.setMoveFrame(host, move.id, sIdx);
       });
     }
     $('btn-toggle-master').addEventListener('click', function () {
@@ -466,8 +490,7 @@
     $('st-koujue').textContent = move.koujue;
 
     if (isNewMove) {
-      $('st-svg').innerHTML = DG.renderMoveSVG(move.id, { uid: 'p' });
-      prac.animCtrl = DG.startMoveAnimation($('st-svg'), move.id, { speed: 1 / getSpeedFactor() });
+      $('st-svg').innerHTML = renderArtPlate(move);
       playBell('move');
       playVoice(move.id);
     } else {

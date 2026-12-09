@@ -43,7 +43,9 @@ setTimeout(() => {
     const svg = w.JINGANG_DIAGRAMS.renderMoveSVG(m.id);
     return svg.includes('<svg') && svg.includes('dg-qi-flow') && svg.includes('dg-figure');
   });
-  ok(allSvgOk, '全部18式均可独立渲染古籍白描+真气轨迹 SVG');
+  const allArtExist = w.JINGANG_DATA.allMoves.every(m => fs.existsSync(path.join(dir, 'art', m.id + '.webp')));
+  ok(allArtExist, '全部18式 A100 古代武侠漫画风 WebP 图谱文件齐备');
+  ok(allSvgOk, '全部18式均可独立渲染古籍白描+真气轨迹 SVG（切换备用）');
 
   console.log('\n== 封页分块分区、卷册目录与双境主题 ==');
   ok(d.querySelectorAll('.zone-blocks .zblk').length === 4, '封页采用4大分块分区入口（不直接堆满招式）');
