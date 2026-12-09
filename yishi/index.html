@@ -137,7 +137,10 @@
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           返回列表
         </button>
-        <button type="button" class="dnav-btn" id="btn-bookmark">加入识症收藏</button>
+        <div class="detail-nav-actions">
+          <button type="button" class="dnav-btn" id="btn-known">标为已识</button>
+          <button type="button" class="dnav-btn" id="btn-bookmark">收藏</button>
+        </div>
       </div>
       <article class="detail-card" id="detail-content"></article>
     </section>
@@ -210,6 +213,17 @@
         </div>
       </div>
       <div class="disease-grid" id="saved-grid"></div>
+      <div class="sec-head mine-head-row" style="margin-top:20px">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="sec-seal">识</span>
+          <div>
+            <h2>手动标注的已识病症</h2>
+            <p>只有你在详情页主动点击「标为已识」才会记入进度</p>
+          </div>
+        </div>
+        <button type="button" class="dnav-btn" id="btn-clear-known" hidden>清空重标</button>
+      </div>
+      <div class="disease-grid" id="known-grid"></div>
     </section>
   </main>
 

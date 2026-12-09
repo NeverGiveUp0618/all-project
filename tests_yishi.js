@@ -85,6 +85,15 @@ setTimeout(() => {
   ok(d.querySelector('#detail-content .vis-photo') !== null, '体表可见病症默认展示 A100 写实临床科普图');
   d.querySelector('[data-toggle-vis]').click();
   ok(d.querySelector('#detail-content .vis-svg') !== null, '详情页可一键切换回简明要点 SVG 图谱');
+  let stBefore = JSON.parse(w.localStorage.getItem('yishi_study_v1') || '{}');
+  ok(!stBefore.viewed || !stBefore.viewed.urticaria, '仅打开详情页不自动计入已识（须手动标注）');
+  d.getElementById('btn-known').click();
+  let stAfter = JSON.parse(w.localStorage.getItem('yishi_study_v1'));
+  ok(stAfter && stAfter.viewed && !!stAfter.viewed.urticaria, '手动点击「标为已识」写入 yishi_study_v1.viewed');
+  d.getElementById('btn-known').click();
+  stAfter = JSON.parse(w.localStorage.getItem('yishi_study_v1'));
+  ok(stAfter && stAfter.viewed && !stAfter.viewed.urticaria, '再次点击可撤销已识标注');
+  d.getElementById('btn-known').click();
   d.getElementById('btn-bookmark').click();
   let st = JSON.parse(w.localStorage.getItem('yishi_study_v1'));
   ok(st && st.saved && st.saved.urticaria === true, '收藏持久化写入 yishi_study_v1');

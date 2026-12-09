@@ -117,9 +117,10 @@
 
   function renderDiseaseCard(d) {
     var lvl = DATA.LEVELS[d.level] || DATA.LEVELS.green;
+    var isKnown = !!(state.viewed && state.viewed[d.id]);
     return '<button type="button" class="dcard" data-open-disease="' + d.id + '">' +
       '<div class="dcard-top">' +
-        '<span class="lvl lvl-' + lvl.code + '">' + lvl.short + '</span>' +
+        '<span><span class="lvl lvl-' + lvl.code + '">' + lvl.short + '</span>' + (isKnown ? '<span class="dcard-known">已识</span>' : '') + '</span>' +
         '<span class="dcard-dept">' + d.dept + '</span>' +
       '</div>' +
       '<h3 class="dcard-name">' + d.name + '</h3>' +
@@ -207,19 +208,21 @@
       : '<div class="empty-tip">该分区暂无此紧急级别的病症，点「全部」查看本区全部病症。</div>';
   }
 
-  /* ===== 二、病症详情页（含写实临床图切换 + 易混直跳 + 中医辨证调护） ===== */
+  /* ===== 二、病症详情页（含写实临床图切换 + 手动标已识 + 易混直跳 + 中医辨证调护） ===== */
   function openDisease(id, push, keepVisualMode) {
     var d = getDisease(id);
     if (!keepVisualMode) detailUseSvg = false;
     currentDiseaseId = d.id;
-    if (!state.viewed[d.id]) {
-      state.viewed[d.id] = Date.now();
-      saveState();
-    }
     var lvl = DATA.LEVELS[d.level] || DATA.LEVELS.green;
+    var known = !!(state.viewed && state.viewed[d.id]);
+    var kn = $('btn-known');
+    if (kn) {
+      kn.textContent = known ? '已识（点此撤销）' : '标为已识';
+      kn.classList.toggle('known', known);
+    }
     var saved = !!(state.saved && state.saved[d.id]);
     var bm = $('btn-bookmark');
-    bm.textContent = saved ? '已收藏' : '加入识症收藏';
+    bm.textContent = saved ? '已收藏' : '收藏';
     bm.classList.toggle('saved', saved);
 
     var relHtml = '';
@@ -553,18 +556,27 @@
 
   function renderMine() {
     var total = DATA.DISEASES.length;
-    var viewed = Object.keys(state.viewed || {}).length;
+    var knownIds = Object.keys(state.viewed || {}).filter(function (k) { return state.viewed[k]; });
     var savedIds = Object.keys(state.saved || {}).filter(function (k) { return state.saved[k]; });
     var quizDone = (state.quiz && state.quiz.done) || 0;
 
     $('mine-summary').innerHTML =
-      '<div><b>' + viewed + '/' + total + '</b><span>已识病症</span></div>' +
+      '<div><b>' + knownIds.length + '/' + total + '</b><span>已识病症（手动）</span></div>' +
       '<div><b>' + savedIds.length + '</b><span>重点收藏</span></div>' +
       '<div><b>' + quizDone + '</b><span>快测已练</span></div>';
 
     $('saved-grid').innerHTML = savedIds.length
       ? savedIds.map(function (id) { return renderDiseaseCard(getDisease(id)); }).join('')
-      : '<div class="empty-tip">尚未收藏病症。在任意病症详情页点右上角「加入识症收藏」即可保存。</div>';
+      : '<div class="empty-tip">尚未收藏病症。在任意病症详情页点右上角「收藏」即可保存。</div>';
+
+    var clr = $('btn-clear-known');
+    if (clr) clr.hidden = !knownIds.length;
+    var kg = $('known-grid');
+    if (kg) {
+      kg.innerHTML = knownIds.length
+        ? knownIds.map(function (id) { return renderDiseaseCard(getDisease(id)); }).join('')
+        : '<div class="empty-tip">尚未标注已识病症。阅读病症详情后，点右上角「标为已识」即可手动记入。</div>';
+    }
   }
 
   /* ===== 八、事件绑定 ===== */
@@ -768,6 +780,17 @@
       }
     });
 
+    $('btn-known').addEventListener('click', function () {
+      if (!currentDiseaseId) return;
+      if (state.viewed[currentDiseaseId]) delete state.viewed[currentDiseaseId];
+      else state.viewed[currentDiseaseId] = Date.now();
+      saveState();
+      openDisease(currentDiseaseId, false, true);
+      if (activeRegion !== 'all') renderZoneList();
+      renderUrgent();
+      renderMine();
+    });
+
     $('btn-bookmark').addEventListener('click', function () {
       if (!currentDiseaseId) return;
       state.saved[currentDiseaseId] = !state.saved[currentDiseaseId];
@@ -775,6 +798,18 @@
       saveState();
       openDisease(currentDiseaseId, false, true);
     });
+
+    var clrKnown = $('btn-clear-known');
+    if (clrKnown) {
+      clrKnown.addEventListener('click', function () {
+        if (!confirm('确定清空全部已识标注，重新手动标注吗？（收藏与快测记录不受影响）')) return;
+        state.viewed = {};
+        saveState();
+        if (activeRegion !== 'all') renderZoneList();
+        renderUrgent();
+        renderMine();
+      });
+    }
 
     document.querySelectorAll('.tab').forEach(function (tab) {
       tab.addEventListener('click', function () {
