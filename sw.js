@@ -1,4 +1,4 @@
-const CACHE = 'mingli-home-v73-yishi-upgrade';
+const CACHE = 'mingli-home-v74-yishi-photos';
 const ASSETS = ['./', './index.html', './view.html', './manifest.json',
                 './icon180.png', './icon192.png', './icon512.png',
                 './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js',

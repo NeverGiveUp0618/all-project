@@ -556,6 +556,38 @@ button, input { font-family: inherit; color: inherit; }
   background: var(--jade); color: #06211c; font-size: 13.5px; font-weight: 700;
 }
 
+/* 写实临床科普图容器与切换条 */
+.vis-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px;
+}
+.vis-mode-note { font-size: 11.5px; color: var(--ink-mute); }
+.vis-toggle-btn {
+  border: 1px solid var(--line); background: var(--card-hi); color: var(--jade);
+  border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.vis-toggle-btn:hover { background: var(--jade); color: #06211c; }
+.vis-photo-box {
+  position: relative; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--card-hi);
+}
+.vis-photo {
+  width: 100%; max-height: 320px; object-fit: cover; display: block;
+}
+.vis-photo-cap {
+  position: absolute; right: 8px; bottom: 8px;
+  padding: 2px 8px; border-radius: 999px; font-size: 10.5px;
+  background: rgba(8, 17, 21, 0.72); color: #eef5f3;
+}
+.tongue-photo {
+  width: 106px; height: 106px; object-fit: cover; display: block;
+  border-radius: 10px; border: 1px solid var(--line);
+}
+.tcm-subbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px; font-size: 12px; color: var(--ink-dim);
+}
+
 /* 宽屏自适应 */
 @media (min-width: 640px) {
   .disease-grid { grid-template-columns: repeat(2, 1fr); }

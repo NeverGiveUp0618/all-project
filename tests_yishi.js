@@ -82,6 +82,9 @@ setTimeout(() => {
      '详情页清晰展示挂号科室、西医病名与中医称谓');
   ok(detTxt.includes('中医辨证与日常调护') && detTxt.includes('血海'), '详情页展示中医辨证要点、食疗与穴位调护');
   ok(d.querySelectorAll('#detail-content .rel-pill').length >= 2, '详情页支持易混病症一键直跳对照');
+  ok(d.querySelector('#detail-content .vis-photo') !== null, '体表可见病症默认展示 A100 写实临床科普图');
+  d.querySelector('[data-toggle-vis]').click();
+  ok(d.querySelector('#detail-content .vis-svg') !== null, '详情页可一键切换回简明要点 SVG 图谱');
   d.getElementById('btn-bookmark').click();
   let st = JSON.parse(w.localStorage.getItem('yishi_study_v1'));
   ok(st && st.saved && st.saved.urticaria === true, '收藏持久化写入 yishi_study_v1');
@@ -99,7 +102,11 @@ setTimeout(() => {
   // 中医实用速查专区（舌诊8 / 穴位12 / 九体质18题）
   d.querySelector('.tab[data-tab="tcm"]').click();
   ok(d.getElementById('view-tcm').classList.contains('active'), '切入中医实用速查专区');
-  ok(d.querySelectorAll('#tcm-stage .tongue-svg').length === 8, '舌诊图鉴渲染全部 8 种舌象 SVG 图谱');
+  ok(d.querySelectorAll('#tcm-stage .tongue-photo').length === 8, '舌诊图鉴默认展示全部 8 张写实舌象 WebP 图');
+  d.querySelector('[data-toggle-tongue]').click();
+  ok(d.querySelectorAll('#tcm-stage .tongue-svg').length === 8, '舌诊图鉴支持一键切换回 8 种简明 SVG 示意图');
+  const artFiles = fs.readdirSync(path.join(dir, 'art')).filter(f => f.endsWith('.webp'));
+  ok(artFiles.length === 20, `yishi/art/ 目录齐全存在全部 ${artFiles.length} 张审定写实 WebP 图`);
   d.querySelector('[data-tcm-tab="acupoint"]').click();
   ok(d.querySelectorAll('#tcm-stage .acu-svg').length === 12, '家庭穴位渲染全部 12 个穴位定位图');
   d.querySelector('[data-tcm-tab="const"]').click();

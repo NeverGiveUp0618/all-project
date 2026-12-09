@@ -23,8 +23,17 @@
 
   /* 中医专区运行时状态 */
   var activeTcmTab = 'tongue';
+  var tonguePhotoMode = true;
   var constIdx = 0;
   var constScores = {};
+
+  /* 经人工逐张审图过关的 12 种体表病症写实临床科普图（总计 20 张含 8 舌象） */
+  var PHOTO_DISEASES = {
+    urticaria: 1, herpes_zoster: 1, eczema: 1, erysipelas: 1,
+    folliculitis: 1, tinea_corporis: 1, melanoma_abcde: 1, contact_dermatitis: 1,
+    conjunctivitis: 1, gout: 1, dvt: 1, pad_claudication: 1
+  };
+  var detailUseSvg = false;
 
   /* 快测运行时状态 */
   var quizSession = null;
@@ -198,9 +207,10 @@
       : '<div class="empty-tip">该分区暂无此紧急级别的病症，点「全部」查看本区全部病症。</div>';
   }
 
-  /* ===== 二、病症详情页（含易混直跳 + 中医辨证调护） ===== */
-  function openDisease(id, push) {
+  /* ===== 二、病症详情页（含写实临床图切换 + 易混直跳 + 中医辨证调护） ===== */
+  function openDisease(id, push, keepVisualMode) {
     var d = getDisease(id);
+    if (!keepVisualMode) detailUseSvg = false;
     currentDiseaseId = d.id;
     if (!state.viewed[d.id]) {
       state.viewed[d.id] = Date.now();
@@ -232,6 +242,23 @@
         '</div></div>';
     }
 
+    var hasPhoto = !!PHOTO_DISEASES[d.id];
+    var visHtml = '';
+    if (hasPhoto && !detailUseSvg) {
+      visHtml = '<div class="vis-bar">' +
+          '<span class="vis-mode-note">写实临床参考图（AI 科普示意）</span>' +
+          '<button type="button" class="vis-toggle-btn" data-toggle-vis="1">切简明要点图</button>' +
+        '</div>' +
+        '<div class="vis-photo-box">' +
+          '<img class="vis-photo" src="art/' + d.id + '.webp?v=74" alt="' + d.name + '临床特征写实科普图" loading="eager">' +
+          '<span class="vis-photo-cap">科普示意 · 仅供参考</span>' +
+        '</div>';
+    } else {
+      visHtml = (hasPhoto
+        ? '<div class="vis-bar"><span class="vis-mode-note">临床特征简明要点图</span><button type="button" class="vis-toggle-btn" data-toggle-vis="1">切写实参考图</button></div>'
+        : '') + VIS.renderDiseaseVisual(d.visual, d.name);
+    }
+
     $('detail-content').innerHTML =
       '<div class="det-head">' +
         '<span class="lvl lvl-' + lvl.code + '">' + lvl.label + '</span>' +
@@ -242,7 +269,7 @@
         '<div><span>西医标准病名</span><strong>' + (d.western || d.name) + '</strong></div>' +
         '<div><span>中医传统称谓</span><strong>' + (d.tcm || '—') + '</strong></div>' +
       '</div>' +
-      '<div class="vis-wrap">' + VIS.renderDiseaseVisual(d.visual, d.name) + '</div>' +
+      '<div class="vis-wrap">' + visHtml + '</div>' +
       '<div class="det-block"><h3>典型症状自查</h3><ul class="det-ul">' +
         d.symptoms.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
       '</ul></div>' +
@@ -345,10 +372,17 @@
     });
     var stage = $('tcm-stage');
     if (activeTcmTab === 'tongue') {
-      stage.innerHTML = '<div class="tongue-grid">' + TCM.TONGUE_ATLAS.map(function (t) {
+      stage.innerHTML = '<div class="tcm-subbar">' +
+          '<span>' + (tonguePhotoMode ? '当前：写实舌象参考（AI 科普示意）' : '当前：简明舌象示意图') + '</span>' +
+          '<button type="button" class="vis-toggle-btn" data-toggle-tongue="1">' + (tonguePhotoMode ? '切简明示意图' : '切写实舌象图') + '</button>' +
+        '</div>' +
+        '<div class="tongue-grid">' + TCM.TONGUE_ATLAS.map(function (t) {
+        var imgPart = tonguePhotoMode
+          ? '<img class="tongue-photo" src="art/tongue_' + t.id + '.webp?v=74" alt="' + t.name + '" loading="lazy">'
+          : VIS.renderTongueSVG(t.id);
         return '<div class="tcm-card">' +
           '<div class="tcm-card-top">' +
-            VIS.renderTongueSVG(t.id) +
+            imgPart +
             '<div><span class="tcm-tag">' + t.tag + '</span><h3>' + t.name + '</h3><div class="tcm-meta"><div><b>舌象特征：</b>' + t.look + '</div></div></div>' +
           '</div>' +
           '<div class="tcm-meta">' +
@@ -628,6 +662,18 @@
         return;
       }
 
+      if (e.target.closest && e.target.closest('[data-toggle-vis]') && currentDiseaseId) {
+        detailUseSvg = !detailUseSvg;
+        openDisease(currentDiseaseId, false, true);
+        return;
+      }
+
+      if (e.target.closest && e.target.closest('[data-toggle-tongue]')) {
+        tonguePhotoMode = !tonguePhotoMode;
+        renderTcmView();
+        return;
+      }
+
       var tt = e.target.closest ? e.target.closest('[data-tcm-tab]') : null;
       if (tt) {
         activeTcmTab = tt.getAttribute('data-tcm-tab') || 'tongue';
@@ -727,7 +773,7 @@
       state.saved[currentDiseaseId] = !state.saved[currentDiseaseId];
       if (!state.saved[currentDiseaseId]) delete state.saved[currentDiseaseId];
       saveState();
-      openDisease(currentDiseaseId, false);
+      openDisease(currentDiseaseId, false, true);
     });
 
     document.querySelectorAll('.tab').forEach(function (tab) {
