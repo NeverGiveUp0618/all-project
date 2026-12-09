@@ -233,6 +233,9 @@ function renderDetail() {
 }
 function setMode(next) {
   mode = next;
+  $("show-names").disabled = next === "quiz";
+  $("name-labels").hidden = next === "quiz" || !$("show-names").checked;
+  if (next === "quiz") $("point-label").hidden = true;
   $("detail").hidden = next === "quiz";
   $("quiz").hidden = next !== "quiz";
   $("learn-mode").classList.toggle("active", next === "learn");
@@ -398,7 +401,20 @@ document
   .querySelectorAll("[data-view]")
   .forEach((b) => (b.onclick = () => view(b.dataset.view)));
 $("lines").onchange = updateMarkers;
+try {
+  $("show-names").checked = localStorage.getItem("yishi_acu_labels_v1") !== "0";
+} catch {}
+$("show-names").onchange = () => {
+  const enabled = $("show-names").checked;
+  $("name-labels").hidden = !enabled || mode === "quiz";
+  if (!enabled) $("point-label").hidden = true;
+  try {
+    localStorage.setItem("yishi_acu_labels_v1", enabled ? "1" : "0");
+  } catch {}
+};
+let labelRevision = 0;
 function updateMarkers() {
+  labelRevision++;
   if (!instanced) return;
   const visible = new Set(visibleRecords().map((p) => p.code));
   const dummy = new THREE.Object3D();
@@ -586,7 +602,97 @@ async function init3D(meridians) {
     const projected = new THREE.Vector3();
     const labelPosition = new THREE.Vector3();
     const labelRay = new THREE.Raycaster();
-    let lastLabelCheck = 0, labelVisible = false;
+    let lastLabelCheck = 0,
+      labelVisible = false;
+    const nameLayer = $("name-labels");
+    let lastNameCheck = 0,
+      lastNameState = "";
+    const nameVector = new THREE.Vector3();
+    const nameRay = new THREE.Raycaster();
+    function renderNames() {
+      const enabled = $("show-names").checked && mode !== "quiz";
+      nameLayer.hidden = !enabled;
+      if (!enabled) return;
+      const state = [
+        camera.position.toArray().map(n => n.toFixed(1)),
+        camera.quaternion.toArray().map(n => n.toFixed(4)),
+        labelRevision,
+        viewport.clientWidth,
+        viewport.clientHeight,
+        filter,
+        subset,
+        $("search").value,
+        selected?.code,
+      ].join("|");
+      if (state === lastNameState || performance.now() - lastNameCheck < 220)
+        return;
+      lastNameState = state;
+      lastNameCheck = performance.now();
+      nameLayer.replaceChildren();
+      const boxes = [];
+      if (selected) {
+        nameVector.set(...selected.positions[0]).project(camera);
+        boxes.push({x:(nameVector.x * .5 + .5) * viewport.clientWidth - 72,
+          y:(-nameVector.y * .5 + .5) * viewport.clientHeight - 42,w:144,h:32});
+      }
+      const available = visibleRecords();
+      // Give the selected channel priority without piling names on top of each other.
+      available.sort(
+        (a, b) =>
+          Number(b.meridian === selected?.meridian) -
+          Number(a.meridian === selected?.meridian),
+      );
+      for (const point of available) {
+        if (point.code === selected?.code) continue;
+        const nearest = point.positions.reduce((best, pos) =>
+          camera.position.distanceToSquared(new THREE.Vector3(...pos)) <
+          camera.position.distanceToSquared(new THREE.Vector3(...best))
+            ? pos
+            : best,
+        );
+        nameVector.set(...nearest).project(camera);
+        if (
+          nameVector.z > 1 ||
+          Math.abs(nameVector.x) > 0.97 ||
+          Math.abs(nameVector.y) > 0.97
+        )
+          continue;
+        const x = (nameVector.x * 0.5 + 0.5) * viewport.clientWidth + 8;
+        const y = (-nameVector.y * 0.5 + 0.5) * viewport.clientHeight - 10;
+        const box = { x, y, w: point.name.length * 11 + 6, h: 18 };
+        if (
+          x + box.w > viewport.clientWidth ||
+          y < 0 ||
+          y + 18 > viewport.clientHeight
+        )
+          continue;
+        if (
+          boxes.some(
+            (b) =>
+              x < b.x + b.w + 3 &&
+              x + box.w + 3 > b.x &&
+              y < b.y + b.h + 2 &&
+              y + 20 > b.y,
+          )
+        )
+          continue;
+        const position = new THREE.Vector3(...nearest);
+        const direction = position.clone().sub(camera.position);
+        const distance = direction.length();
+        nameRay.set(camera.position, direction.normalize());
+        const hit = nameRay.intersectObject(skin, true)[0];
+        if (hit && hit.distance < distance - 5) continue;
+        boxes.push(box);
+        if (point.code === selected?.code) continue;
+        const span = document.createElement("span");
+        span.className = "acu-name-label";
+        span.dataset.code = point.code;
+        span.textContent = point.name;
+        span.style.left = x + "px";
+        span.style.top = y + "px";
+        nameLayer.append(span);
+      }
+    }
     let frame;
     function render() {
       frame = requestAnimationFrame(render);
@@ -599,12 +705,16 @@ async function init3D(meridians) {
       }
       controls.update();
       renderer.render(scene, camera);
-      if (selected && mode !== "quiz") {
+      renderNames();
+      if (selected && mode !== "quiz" && $("show-names").checked) {
         // Label the nearest side, and never project a front-surface label through the back.
         if (performance.now() - lastLabelCheck > 160) {
           const nearest = selected.positions.reduce((best, p) =>
             camera.position.distanceToSquared(new THREE.Vector3(...p)) <
-            camera.position.distanceToSquared(new THREE.Vector3(...best)) ? p : best);
+            camera.position.distanceToSquared(new THREE.Vector3(...best))
+              ? p
+              : best,
+          );
           labelPosition.set(...nearest);
           const direction = labelPosition.clone().sub(camera.position);
           const distance = direction.length();

@@ -724,3 +724,24 @@ body:has(#instructions:not([hidden])) .catalog {
     padding: 7px 9px;
   }
 }
+
+#name-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.acu-name-label {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 18px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #f7f5efde;
+  color: #294f45;
+  box-shadow: 0 0 0 1px #f7f5ef80;
+}
+.legend label:has(input:disabled) {
+  opacity: 0.45;
+}

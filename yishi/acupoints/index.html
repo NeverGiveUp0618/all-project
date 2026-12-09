@@ -79,6 +79,7 @@
         <div id="viewport">
           <div id="loading" role="status">正在载入立体人体…</div>
           <div id="point-label" hidden></div>
+          <div id="name-labels" aria-hidden="true"></div>
           <div class="orientation">人体左侧 / 右侧按本人方向</div>
         </div>
         <div class="views">
@@ -93,9 +94,12 @@
           ><span><b class="dot estimated"></b>补充示意</span
           ><span><b class="dot selected"></b>当前选穴</span
           ><label><input type="checkbox" id="lines" checked />经络连线</label>
+          <label
+            ><input type="checkbox" id="show-names" checked />显示穴名</label
+          >
         </div>
         <p class="scene-note">
-          拖动旋转 · 双指 / 滚轮缩放 · 点击选穴<br />位置为学习示意，实际定位须核对标准与教材。
+          拖动旋转 · 双指 / 滚轮缩放 · 点击选穴<br />穴名密集处会避让，放大可看更多名称。<br />位置为学习示意，实际定位须核对标准与教材。
         </p>
         <div id="webgl-error" hidden>
           <p>
