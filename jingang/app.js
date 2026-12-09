@@ -152,7 +152,7 @@
 
   function renderArtPlate(move, withVideo) {
     var media = withVideo
-      ? '<video class="wuxia-vid" src="video/' + move.id + '.mp4?v=69" poster="art/' + move.id + '.webp" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>'
+      ? '<video class="wuxia-vid" src="video/' + move.id + '.mp4?v=70" poster="art/' + move.id + '.webp" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>'
       : '<img src="art/' + move.id + '.webp" alt="' + move.name + '武侠漫画招式图" loading="eager">';
     return '<div class="wuxia-plate">' +
       media +
