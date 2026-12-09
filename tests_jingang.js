@@ -93,6 +93,12 @@ setTimeout(() => {
   ok(d.getElementById('btn-st-voice').textContent === '指令关' && w.localStorage.getItem('jingang_voice_v1') === '0', '行功台语音指令开关独立可控并持久化');
   d.getElementById('btn-st-zen').click();
   ok(d.getElementById('prac-stage').classList.contains('zen'), '远距大字禅境模式切换正常');
+  // 模拟从带练直接切走/返回，必须立刻停掉行功舞台与语音计时器
+  d.querySelector('.tab[data-tab="books"]').click();
+  ok(d.getElementById('prac-stage').hidden, '离开行功台立刻停止带练并关闭语音计时器');
+  // 重新开一轮并验证完整收功不自动计次
+  d.querySelector('.tab[data-tab="practice"]').click();
+  d.getElementById('btn-start-prac').click();
   // 连续点下一式直至圆满收功
   for (let i = 0; i < 5; i++) d.getElementById('btn-st-next').click();
   ok(!d.getElementById('prac-done').hidden, '完整行功后展示功德圆满印记卡');

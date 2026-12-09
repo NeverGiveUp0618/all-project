@@ -119,6 +119,13 @@
 
   /* ===== 视图与 History 路由（支持全面屏手势逐层返回） ===== */
   function showView(viewId, push, extra) {
+    /* 铁闸兜底：只要离开行功台（无论按钮、底栏还是手势返回），立刻停表停语音释放常亮 */
+    if (viewId !== 'view-practice' && prac.running) {
+      endPracticeResources();
+      prac.running = false;
+      if ($('prac-stage')) $('prac-stage').hidden = true;
+      if ($('prac-setup')) $('prac-setup').hidden = false;
+    }
     var views = document.querySelectorAll('.view');
     for (var i = 0; i < views.length; i++) {
       views[i].classList.toggle('active', views[i].id === viewId);
@@ -396,7 +403,12 @@
   /* ===== 离线语音指令播报（带独立开关） + 防熄屏 Wake Lock ===== */
   function stopVoice() {
     try {
-      if (prac.voiceAudio) { prac.voiceAudio.pause(); prac.voiceAudio.currentTime = 0; }
+      if (prac.voiceAudio) {
+        prac.voiceAudio.pause();
+        prac.voiceAudio.currentTime = 0;
+        prac.voiceAudio.removeAttribute('src');
+        if (prac.voiceAudio.load) prac.voiceAudio.load();
+      }
     } catch (e) {}
   }
 
@@ -406,7 +418,7 @@
       stopVoice();
       if (!prac.voiceAudio && typeof Audio === 'function') prac.voiceAudio = new Audio();
       if (!prac.voiceAudio) return;
-      prac.voiceAudio.src = 'audio/' + clipKey + '.mp3';
+      prac.voiceAudio.src = 'audio/' + clipKey + '.mp3?v=72';
       var p = prac.voiceAudio.play();
       if (p && p.catch) p.catch(function () {});
     } catch (e) {}
@@ -875,8 +887,15 @@
     }
     $('btn-log-jg').addEventListener('click', function () { submitManual('八部金刚功'); });
     $('btn-log-cs').addEventListener('click', function () { submitManual('八部长寿功'); });
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') stopVoice(); });
-    window.addEventListener('pagehide', function () { stopVoice(); releaseWakeLock(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible') {
+        stopVoice();
+        if (prac.running) { prac.paused = true; if ($('btn-st-toggle')) $('btn-st-toggle').textContent = '继 续'; }
+      }
+    });
+    window.addEventListener('pagehide', function () { endPracticeResources(); prac.running = false; });
+    window.addEventListener('beforeunload', function () { endPracticeResources(); prac.running = false; });
+    window.addEventListener('unload', function () { endPracticeResources(); prac.running = false; });
     $('log-list').addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-del-log]') : null;
       if (btn) removeManualLog(+btn.getAttribute('data-del-log'));
