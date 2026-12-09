@@ -56,9 +56,9 @@ setTimeout(() => {
   ok(d.querySelectorAll('#moves-grid .move-card').length === 10, '卷上八部金刚功展示10张招式卡');
   d.querySelector('[data-book-tab="changshou"]').click();
   ok(d.querySelectorAll('#moves-grid .move-card').length === 8, '切换卷下展示八部长寿功8张招式卡');
-  ok(d.documentElement.getAttribute('data-theme') === 'ink', '默认玄墨鎏金卷');
+  ok(d.documentElement.getAttribute('data-theme') === 'paper', '默认古籍宣纸卷');
   d.getElementById('btn-theme').click();
-  ok(d.documentElement.getAttribute('data-theme') === 'paper', '点击可切换古籍宣纸卷');
+  ok(d.documentElement.getAttribute('data-theme') === 'ink', '点击可切换玄墨鎏金卷');
 
   console.log('\n== 招式秘笈详情、步骤定格、易错红黑榜、翻页与精修朱印 ==');
   d.querySelector('#moves-grid .move-card').click();

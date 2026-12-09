@@ -5,7 +5,7 @@
   var DATA = window.YISHI_DATA;
   var VIS = window.YISHI_VISUALS;
   var STORE_KEY = 'yishi_study_v1';
-  var THEME_KEY = 'yishi_theme_v1';
+  var THEME_KEY = 'yishi_theme_v2';
 
   var state = loadState();
   var activeRegion = 'all';
@@ -53,7 +53,7 @@
   }
 
   function applyTheme(t) {
-    t = t === 'light' ? 'light' : 'dark';
+    t = t === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
     var lbl = $('theme-lbl');
     if (lbl) lbl.textContent = t === 'dark' ? '素纸版' : '玄青版';
@@ -232,7 +232,7 @@
 
   function bindEvents() {
     $('btn-theme').addEventListener('click', function () {
-      var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      var cur = document.documentElement.getAttribute('data-theme') || 'light';
       applyTheme(cur === 'dark' ? 'light' : 'dark');
     });
 
@@ -324,8 +324,8 @@
   }
 
   function boot() {
-    var savedTheme = 'dark';
-    try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+    var savedTheme = 'light';
+    try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
     applyTheme(savedTheme);
     renderBodyArea();
     renderConfuse();

@@ -5,7 +5,7 @@
   var DATA = window.JINGANG_DATA;
   var DG = window.JINGANG_DIAGRAMS;
   var STORE_KEY = 'jingang_practice_v1';
-  var THEME_KEY = 'jingang_theme_v1';
+  var THEME_KEY = 'jingang_theme_v2';
 
   var state = loadState();
   var currentTab = 'books';
@@ -98,9 +98,9 @@
     }
   }
 
-  /* ===== 双境主题切换（玄墨鎏金 / 古籍宣纸） ===== */
+  /* ===== 双境主题切换（默认古籍宣纸 / 可切玄墨鎏金） ===== */
   function applyTheme(theme) {
-    theme = theme === 'paper' ? 'paper' : 'ink';
+    theme = theme === 'ink' ? 'ink' : 'paper';
     document.documentElement.setAttribute('data-theme', theme);
     var lbl = $('theme-lbl');
     if (lbl) lbl.textContent = theme === 'ink' ? '宣纸卷' : '玄墨卷';
@@ -108,11 +108,11 @@
   }
 
   function initTheme() {
-    var saved = 'ink';
-    try { saved = localStorage.getItem(THEME_KEY) || 'ink'; } catch (e) {}
+    var saved = 'paper';
+    try { saved = localStorage.getItem(THEME_KEY) || 'paper'; } catch (e) {}
     applyTheme(saved);
     $('btn-theme').addEventListener('click', function () {
-      var cur = document.documentElement.getAttribute('data-theme') || 'ink';
+      var cur = document.documentElement.getAttribute('data-theme') || 'paper';
       applyTheme(cur === 'ink' ? 'paper' : 'ink');
     });
   }
