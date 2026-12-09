@@ -170,8 +170,6 @@
   }
 
   function renderBodyArea() {
-    var pinned = DATA.PINNED_IDS || [];
-    if ($('pinned-grid')) $('pinned-grid').innerHTML = pinned.map(function (id) { return getDisease(id); }).filter(Boolean).map(renderDiseaseCard).join('');
     $('bodymap-wrap').innerHTML = VIS.renderBodyMapSVG(activeRegion);
     $('zone-total-count').textContent = '共 8 大分区 · ' + DATA.DISEASES.length + ' 种病症';
 

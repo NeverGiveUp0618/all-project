@@ -49,7 +49,7 @@ setTimeout(() => {
   ok(list.length === 63 && new Set(list.map(x => x.id)).size === 63, `收录 ${list.length} 种独立病症`);
   ok(uniqVis.size === 63, '63种病症图谱标识独立，无借用错配');
   ok(list[0].id === 'purpura' && list[1].id === 'urticaria', '全部病症顺序：紫癜第一、荨麻疹第二');
-  ok([...d.querySelectorAll('#pinned-grid .dcard')].map(x => x.getAttribute('data-open-disease')).join(',') === 'purpura,urticaria', '首页置顶入口严格按紫癜、荨麻疹排列');
+  ok(!d.querySelector('#pinned-grid') && !d.querySelector('#home-zones-wrap').textContent.includes('置顶病症'), '部位首页不再显示置顶病症卡片');
   ok(list.every(x => x.dept && x.western && x.tcm && x.confuseWith && x.diffTip && x.redFlags),
      '全部病症均标注：挂号科室 + 西医病名 + 中医称谓 + 易混鉴别 + 急诊红线');
   ok(list.every(x => w.YISHI_TCM.TCM_CARE[x.id] && w.YISHI_TCM.TCM_CARE[x.id].pattern && w.YISHI_TCM.TCM_CARE[x.id].diet && w.YISHI_TCM.TCM_CARE[x.id].acupoints),

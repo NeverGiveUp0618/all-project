@@ -279,7 +279,6 @@ button, input { font-family: inherit; color: inherit; }
 
 /* 直观临床图谱 SVG 样式 */
 .vis-wrap { margin: 6px 0 16px; }
-.pinned-grid { margin-bottom: 18px; }
 .source-link { color: var(--jade); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .vis-svg { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
 .vis-bg { fill: var(--bg0); stroke: var(--line); stroke-width: 1.2; }
