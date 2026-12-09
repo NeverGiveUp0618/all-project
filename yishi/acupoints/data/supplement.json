@@ -1,0 +1,1138 @@
+{
+  "standard": "GB/T 12346-2021 + GB/T 40997-2021",
+  "note": "原创学习示意坐标，未经过临床定位审核；口鼻内部穴为投影，穴位组分点为近似示意。",
+  "points": [
+    {
+      "name": "印堂",
+      "code": "GV24+",
+      "meridian": "GV",
+      "region": "眉间",
+      "hint": "两眉头之间。国标纳入督脉，编码GV24+；WHO361目录未收此穴。",
+      "positions": [
+        [
+          0,
+          1611.86,
+          94
+        ]
+      ],
+      "mirror": false,
+      "estimated": true,
+      "pinyin": "Yintang"
+    },
+    {
+      "name": "四神聪",
+      "code": "EX-HN1",
+      "meridian": "EX",
+      "region": "头顶",
+      "hint": "围绕百会的四点组。",
+      "positions": [
+        [
+          22.51,
+          1708.54,
+          -24.16
+        ],
+        [
+          -23.49,
+          1708.54,
+          -24.16
+        ],
+        [
+          -0.49,
+          1708.54,
+          -1.16
+        ],
+        [
+          -0.49,
+          1708.54,
+          -47.16
+        ]
+      ],
+      "mirror": false,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Sishencong"
+    },
+    {
+      "name": "当阳",
+      "code": "EX-HN2",
+      "meridian": "EX",
+      "region": "头部",
+      "hint": "额部，头临泣上方。",
+      "positions": [
+        [
+          28.39,
+          1687.79,
+          58.27
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Dangyang"
+    },
+    {
+      "name": "鱼腰",
+      "code": "EX-HN4",
+      "meridian": "EX",
+      "region": "眉部",
+      "hint": "眉的中段，先记眉头攒竹，再记眉中鱼腰。",
+      "positions": [
+        [
+          29.93,
+          1611.86,
+          92.66
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Yuyao"
+    },
+    {
+      "name": "太阳",
+      "code": "EX-HN5",
+      "meridian": "EX",
+      "region": "颞部",
+      "hint": "眼外侧与眉梢后方的颞部。",
+      "positions": [
+        [
+          66.28,
+          1604.68,
+          47.05
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Taiyang"
+    },
+    {
+      "name": "耳尖",
+      "code": "EX-HN6",
+      "meridian": "EX",
+      "region": "耳部",
+      "hint": "耳廓上端。",
+      "positions": [
+        [
+          73.38,
+          1614.89,
+          -6.59
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Erjian"
+    },
+    {
+      "name": "球后",
+      "code": "EX-HN7",
+      "meridian": "EX",
+      "region": "眼眶",
+      "hint": "眶下缘外侧段；只作识别记忆。",
+      "positions": [
+        [
+          45.47,
+          1577.99,
+          79.41
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Qiuhou"
+    },
+    {
+      "name": "上迎香",
+      "code": "EX-HN8",
+      "meridian": "EX",
+      "region": "鼻旁",
+      "hint": "鼻翼沟上端，和迎香作上下比较。",
+      "positions": [
+        [
+          -19.56,
+          1570.38,
+          87.36
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Shangyingxiang"
+    },
+    {
+      "name": "内迎香",
+      "code": "EX-HN9",
+      "meridian": "EX",
+      "region": "鼻腔内",
+      "hint": "在鼻腔内；模型只示意鼻部投影，不是实际体表穴。",
+      "positions": [
+        [
+          -23.56,
+          1567.38,
+          87.36
+        ]
+      ],
+      "mirror": true,
+      "internal": true,
+      "estimated": true,
+      "pinyin": "Neiyingxiang"
+    },
+    {
+      "name": "聚泉",
+      "code": "EX-HN10",
+      "meridian": "EX",
+      "region": "口腔内",
+      "hint": "舌背中部；闭口模型只显示口部投影。",
+      "positions": [
+        [
+          0,
+          1540,
+          108
+        ]
+      ],
+      "mirror": false,
+      "internal": true,
+      "estimated": true,
+      "pinyin": "Juquan"
+    },
+    {
+      "name": "海泉",
+      "code": "EX-HN11",
+      "meridian": "EX",
+      "region": "口腔内",
+      "hint": "舌下系带处；闭口模型只显示口部投影。",
+      "positions": [
+        [
+          0,
+          1530,
+          108
+        ]
+      ],
+      "mirror": false,
+      "internal": true,
+      "estimated": true,
+      "pinyin": "Haiquan"
+    },
+    {
+      "name": "金津玉液",
+      "code": "EX-HN12 / EX-HN13",
+      "meridian": "EX",
+      "region": "口腔内",
+      "hint": "舌下两侧的一组穴：左金津、右玉液。模型为口部投影。",
+      "positions": [
+        [
+          9,
+          1530,
+          108
+        ]
+      ],
+      "mirror": true,
+      "internal": true,
+      "estimated": true,
+      "pinyin": "Jinjin Yuye"
+    },
+    {
+      "name": "翳明",
+      "code": "EX-HN14",
+      "meridian": "EX",
+      "region": "颈项",
+      "hint": "耳后，翳风的后方。",
+      "positions": [
+        [
+          60.38,
+          1552.89,
+          -29.59
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Yiming"
+    },
+    {
+      "name": "安眠",
+      "code": "安眠",
+      "meridian": "EX",
+      "region": "颈项",
+      "hint": "在翳风与风池之间。",
+      "positions": [
+        [
+          48.5,
+          1555.39,
+          -36.05
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Anmian"
+    },
+    {
+      "name": "牵正",
+      "code": "牵正",
+      "meridian": "EX",
+      "region": "面颊",
+      "hint": "耳垂前方的面颊部。",
+      "positions": [
+        [
+          60.38,
+          1552.89,
+          10.41
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Qianzheng"
+    },
+    {
+      "name": "新设",
+      "code": "新设",
+      "meridian": "EX",
+      "region": "颈项",
+      "hint": "风池下方的颈侧区域。",
+      "positions": [
+        [
+          36.61,
+          1502.89,
+          -65.51
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Xinshe"
+    },
+    {
+      "name": "颈百劳",
+      "code": "EX-HN15",
+      "meridian": "EX",
+      "region": "颈项",
+      "hint": "大椎上方的项部两侧。",
+      "positions": [
+        [
+          21.58,
+          1496.16,
+          -94.62
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Jingbailao"
+    },
+    {
+      "name": "血压点",
+      "code": "血压点",
+      "meridian": "EX",
+      "region": "颈项",
+      "hint": "下颈部后正中线两侧；穴名不代表能替代降压治疗。",
+      "positions": [
+        [
+          43.58,
+          1458.16,
+          -94.62
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Xueyadian"
+    },
+    {
+      "name": "提托",
+      "code": "提托",
+      "meridian": "EX",
+      "region": "下腹",
+      "hint": "下腹两侧，与关元同一水平。",
+      "positions": [
+        [
+          100.0,
+          918.39,
+          106.94
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Tituo"
+    },
+    {
+      "name": "子宫",
+      "code": "EX-CA1",
+      "meridian": "EX",
+      "region": "下腹",
+      "hint": "下腹两侧，与中极同一水平。",
+      "positions": [
+        [
+          75.63,
+          883.56,
+          93.95
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Zigong"
+    },
+    {
+      "name": "定喘",
+      "code": "EX-B1",
+      "meridian": "EX",
+      "region": "背部",
+      "hint": "大椎两旁的小范围区域。",
+      "positions": [
+        [
+          11.58,
+          1446.16,
+          -94.62
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Dingchuan"
+    },
+    {
+      "name": "夹脊",
+      "code": "EX-B2",
+      "meridian": "EX",
+      "region": "背部",
+      "hint": "从第一胸椎至第五腰椎，两侧各17点的穴位组；点列仅示意节段。",
+      "positions": [
+        [
+          12,
+          1434.33,
+          -110
+        ],
+        [
+          12,
+          1404.69,
+          -110
+        ],
+        [
+          12,
+          1375.06,
+          -110
+        ],
+        [
+          12,
+          1345.42,
+          -110
+        ],
+        [
+          12,
+          1315.79,
+          -110
+        ],
+        [
+          12,
+          1286.15,
+          -110
+        ],
+        [
+          12,
+          1256.52,
+          -110
+        ],
+        [
+          12,
+          1226.88,
+          -110
+        ],
+        [
+          12,
+          1197.25,
+          -110
+        ],
+        [
+          12,
+          1167.61,
+          -110
+        ],
+        [
+          12,
+          1137.98,
+          -110
+        ],
+        [
+          12,
+          1108.34,
+          -110
+        ],
+        [
+          12,
+          1078.71,
+          -110
+        ],
+        [
+          12,
+          1049.07,
+          -110
+        ],
+        [
+          12,
+          1019.44,
+          -110
+        ],
+        [
+          12,
+          989.8,
+          -110
+        ],
+        [
+          12,
+          960.16,
+          -110
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Jiaji"
+    },
+    {
+      "name": "胃脘下俞",
+      "code": "EX-B3",
+      "meridian": "EX",
+      "region": "背部",
+      "hint": "背部，膈俞与肝俞之间。",
+      "positions": [
+        [
+          31.81,
+          1222.82,
+          -126.05
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Weiwanxiashu"
+    },
+    {
+      "name": "接脊",
+      "code": "接脊",
+      "meridian": "EX",
+      "region": "背部",
+      "hint": "胸腰交界附近的后正中线。",
+      "positions": [
+        [
+          0.63,
+          1098.29,
+          -87.82
+        ]
+      ],
+      "mirror": false,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Jieji"
+    },
+    {
+      "name": "痞根",
+      "code": "EX-B4",
+      "meridian": "EX",
+      "region": "腰部",
+      "hint": "腰部外侧，肓门的外方。",
+      "positions": [
+        [
+          75.39,
+          1071.2,
+          -94.26
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Pigen"
+    },
+    {
+      "name": "腰宜",
+      "code": "EX-B6",
+      "meridian": "EX",
+      "region": "腰部",
+      "hint": "腰部，第四腰椎水平两侧。",
+      "positions": [
+        [
+          64.14,
+          989.8,
+          -99.23
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Yaoyi"
+    },
+    {
+      "name": "腰眼",
+      "code": "EX-B7",
+      "meridian": "EX",
+      "region": "腰部",
+      "hint": "腰部两侧凹陷，与腰宜分开记忆。",
+      "positions": [
+        [
+          75.14,
+          989.8,
+          -99.23
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Yaoyan"
+    },
+    {
+      "name": "十七椎",
+      "code": "EX-B8",
+      "meridian": "EX",
+      "region": "腰部",
+      "hint": "第五腰椎下方的后正中线。",
+      "positions": [
+        [
+          0.05,
+          967.26,
+          -94.85
+        ]
+      ],
+      "mirror": false,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Shiqizhui"
+    },
+    {
+      "name": "肩前",
+      "code": "肩前",
+      "meridian": "EX",
+      "region": "肩部",
+      "hint": "肩前方，在腋前皱襞上方。",
+      "positions": [
+        [
+          177.65,
+          1387.69,
+          6.63
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Jianqian"
+    },
+    {
+      "name": "肘尖",
+      "code": "EX-UE1",
+      "meridian": "EX",
+      "region": "肘部",
+      "hint": "肘后鹰嘴尖处。",
+      "positions": [
+        [
+          210.57,
+          1105.01,
+          -89.63
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Zhoujian"
+    },
+    {
+      "name": "二白",
+      "code": "EX-UE2",
+      "meridian": "EX",
+      "region": "前臂",
+      "hint": "前臂掌侧，腕上方，每侧两个点。",
+      "positions": [
+        [
+          245.51,
+          945.34,
+          28.7
+        ],
+        [
+          258.51,
+          945.34,
+          28.7
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Erbai"
+    },
+    {
+      "name": "中泉",
+      "code": "EX-UE3",
+      "meridian": "EX",
+      "region": "腕背",
+      "hint": "腕背侧，阳溪与阳池之间。",
+      "positions": [
+        [
+          275.2,
+          854.77,
+          8.38
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Zhongquan"
+    },
+    {
+      "name": "中魁",
+      "code": "EX-UE4",
+      "meridian": "EX",
+      "region": "手指",
+      "hint": "中指背侧近侧指间关节。",
+      "positions": [
+        [
+          283.88,
+          750.4,
+          78.44
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Zhongkui"
+    },
+    {
+      "name": "大骨空",
+      "code": "EX-UE5",
+      "meridian": "EX",
+      "region": "手指",
+      "hint": "拇指背侧掌指关节；不要和指间关节混淆。",
+      "positions": [
+        [
+          335.26,
+          815.27,
+          68.49
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Dagukong"
+    },
+    {
+      "name": "小骨空",
+      "code": "EX-UE6",
+      "meridian": "EX",
+      "region": "手指",
+      "hint": "小指背侧近侧指间关节。",
+      "positions": [
+        [
+          224.9,
+          766.93,
+          61.08
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Xiaogukong"
+    },
+    {
+      "name": "腰痛点",
+      "code": "EX-UE7",
+      "meridian": "EX",
+      "region": "手背",
+      "hint": "手背的两个点；穴名中的腰不是所在部位。",
+      "positions": [
+        [
+          287.22,
+          800.69,
+          24.26
+        ],
+        [
+          261.22,
+          800.69,
+          24.26
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Yaotongdian"
+    },
+    {
+      "name": "外劳宫",
+      "code": "EX-UE8",
+      "meridian": "EX",
+      "region": "手背",
+      "hint": "手背，与掌面的劳宫对照。",
+      "positions": [
+        [
+          274.22,
+          790.69,
+          20.26
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Wailaogong"
+    },
+    {
+      "name": "八邪",
+      "code": "EX-UE9",
+      "meridian": "EX",
+      "region": "手背",
+      "hint": "四个指缝，每手四点；部分穴点与经穴重合。",
+      "positions": [
+        [
+          329.4,
+          789.44,
+          75.5
+        ],
+        [
+          303.72,
+          750.0,
+          84.98
+        ],
+        [
+          267.67,
+          750.88,
+          93.48
+        ],
+        [
+          238.18,
+          768.14,
+          80.3
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Baxie"
+    },
+    {
+      "name": "四缝",
+      "code": "EX-UE10",
+      "meridian": "EX",
+      "region": "手指",
+      "hint": "第二至第五指掌侧关节横纹，每手四点。",
+      "positions": [
+        [
+          323.55,
+          750.61,
+          77.52
+        ],
+        [
+          283.88,
+          735.4,
+          94.44
+        ],
+        [
+          251.46,
+          752.35,
+          94.52
+        ],
+        [
+          224.9,
+          769.93,
+          68.08
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Sifeng"
+    },
+    {
+      "name": "十宣",
+      "code": "EX-UE11",
+      "meridian": "EX",
+      "region": "指尖",
+      "hint": "十指指尖的一组穴；中指点与中冲重合。",
+      "positions": [
+        [
+          335.26,
+          778.27,
+          74.49
+        ],
+        [
+          323.55,
+          714.61,
+          76.52
+        ],
+        [
+          283.88,
+          699.4,
+          93.44
+        ],
+        [
+          251.46,
+          716.35,
+          93.52
+        ],
+        [
+          224.9,
+          733.93,
+          67.08
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Shixuan"
+    },
+    {
+      "name": "髋骨",
+      "code": "EX-LE1",
+      "meridian": "EX",
+      "region": "大腿",
+      "hint": "梁丘两旁，每侧两个点；穴名中的髋不是所在部位。",
+      "positions": [
+        [
+          153.11,
+          506.43,
+          46.33
+        ],
+        [
+          83.11,
+          506.43,
+          46.33
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Kuangu"
+    },
+    {
+      "name": "鹤顶",
+      "code": "EX-LE2",
+      "meridian": "EX",
+      "region": "膝部",
+      "hint": "髌骨上缘中部的上方。",
+      "positions": [
+        [
+          102.65,
+          474.13,
+          28.59
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Heding"
+    },
+    {
+      "name": "百虫窝",
+      "code": "EX-LE3",
+      "meridian": "EX",
+      "region": "大腿",
+      "hint": "大腿内侧，血海上方。",
+      "positions": [
+        [
+          68.69,
+          528.74,
+          48.55
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Baichongwo"
+    },
+    {
+      "name": "内膝眼",
+      "code": "EX-LE4",
+      "meridian": "EX",
+      "region": "膝部",
+      "hint": "髌韧带内侧，与外侧的犊鼻成对比较。",
+      "positions": [
+        [
+          83.65,
+          426.13,
+          28.59
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Neixiyan"
+    },
+    {
+      "name": "胆囊",
+      "code": "EX-LE6",
+      "meridian": "EX",
+      "region": "小腿",
+      "hint": "小腿外侧，阳陵泉下方。",
+      "positions": [
+        [
+          139.28,
+          350.65,
+          -25.3
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Dannang"
+    },
+    {
+      "name": "阑尾",
+      "code": "EX-LE7",
+      "meridian": "EX",
+      "region": "小腿",
+      "hint": "小腿前外侧，足三里下方。",
+      "positions": [
+        [
+          118.3,
+          319.95,
+          11.19
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Lanwei"
+    },
+    {
+      "name": "内踝尖",
+      "code": "EX-LE8",
+      "meridian": "EX",
+      "region": "踝部",
+      "hint": "内踝的最高点。",
+      "positions": [
+        [
+          51.82,
+          100.62,
+          -62.56
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Neihuaijian"
+    },
+    {
+      "name": "外踝尖",
+      "code": "EX-LE9",
+      "meridian": "EX",
+      "region": "踝部",
+      "hint": "外踝的最高点。",
+      "positions": [
+        [
+          91.07,
+          85.27,
+          -68.44
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Waihuaijian"
+    },
+    {
+      "name": "八风",
+      "code": "EX-LE10",
+      "meridian": "EX",
+      "region": "足背",
+      "hint": "四个趾缝，每足四点；部分穴点与经穴重合。",
+      "positions": [
+        [
+          87.79,
+          29.15,
+          95.48
+        ],
+        [
+          105.51,
+          26.12,
+          94.08
+        ],
+        [
+          119.66,
+          25.52,
+          83.89
+        ],
+        [
+          133.8,
+          24.93,
+          73.7
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Bafeng"
+    },
+    {
+      "name": "里内庭",
+      "code": "里内庭",
+      "meridian": "EX",
+      "region": "足底",
+      "hint": "足底，与足背的内庭作上下对照。",
+      "positions": [
+        [
+          105.51,
+          3.12,
+          94.08
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Lineiting"
+    },
+    {
+      "name": "独阴",
+      "code": "EX-LE11",
+      "meridian": "EX",
+      "region": "足趾",
+      "hint": "第二趾足底面的关节横纹。",
+      "positions": [
+        [
+          115.41,
+          8.72,
+          121.68
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Duyin"
+    },
+    {
+      "name": "气端",
+      "code": "EX-LE12",
+      "meridian": "EX",
+      "region": "趾尖",
+      "hint": "十个足趾尖的一组穴。",
+      "positions": [
+        [
+          76.16,
+          19.92,
+          133.12
+        ],
+        [
+          115.41,
+          17.72,
+          131.68
+        ],
+        [
+          128.12,
+          16.99,
+          118.94
+        ],
+        [
+          140.83,
+          16.27,
+          106.2
+        ],
+        [
+          148.98,
+          11.81,
+          85.81
+        ]
+      ],
+      "mirror": true,
+      "internal": false,
+      "estimated": true,
+      "pinyin": "Qiduan"
+    }
+  ],
+  "license": "CC-BY-SA-4.0",
+  "author": "易术堂"
+}

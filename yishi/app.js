@@ -423,7 +423,7 @@
     }
 
     if (activeTcmTab === 'acupoint') {
-      stage.innerHTML = '<div class="acu-grid">' + TCM.ACUPOINTS.map(function (a) {
+      stage.innerHTML = '<a class="acu-3d-entry" href="acupoints/"><span>新 · 3D人体穴位学习</span><strong>经穴立体书 →</strong><small>413个穴名 / 穴位组 · 旋转人体 · 经络筛选 · 遮名自测</small></a><div class="acu-grid">' + TCM.ACUPOINTS.map(function (a) {
         return '<div class="tcm-card atlas-card">' +
           '<div class="tcm-card-top">' +
             atlasImage('acu_' + a.id, a.name + '定位图', 'acu-photo', false) +
@@ -921,7 +921,8 @@
     renderMine();
     bindEvents();
     notifyParent();
-    try { history.replaceState({ view: 'view-body' }, ''); } catch (e) {}
+    if (location.hash === '#tcm') { activeTcmTab = 'acupoint'; renderTcmView(); showView('view-tcm', false); }
+    try { history.replaceState({ view: location.hash === '#tcm' ? 'view-tcm' : 'view-body' }, ''); } catch (e) {}
   }
 
   if (window.YG && window.YG.ready) window.YG.ready.then(boot);

@@ -653,3 +653,5 @@ button, input { font-family: inherit; color: inherit; }
   .main { padding: 18px 24px 28px; }
   .body-hero { grid-template-columns: 310px minmax(0, 1fr); align-items: center; }
 }
+
+.acu-3d-entry{display:flex;flex-direction:column;gap:9px;padding:24px 28px;margin-bottom:22px;background:linear-gradient(120deg,#173d39,#356b5c);border-radius:14px;text-decoration:none;color:#f6eedb;box-shadow:0 6px 20px #173d3912}.acu-3d-entry span{font-size:12px;letter-spacing:2px;opacity:.8}.acu-3d-entry strong{font:26px/1.5 Georgia,"Songti SC",serif;letter-spacing:2px}.acu-3d-entry small{font-size:12px;line-height:1.8;opacity:.8}

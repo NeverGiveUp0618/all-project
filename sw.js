@@ -1,4 +1,4 @@
-const CACHE = 'mingli-home-v78-yishi-expansion';
+const CACHE = 'mingli-home-v79-acupoint-3d';
 const ASSETS = ['./', './index.html', './view.html', './manifest.json',
                 './icon180.png', './icon192.png', './icon512.png',
                 './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js',

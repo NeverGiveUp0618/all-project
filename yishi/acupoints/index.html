@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#174c47" />
+    <title>经穴立体书 · 识症医鉴</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="back" href="../#tcm">← 返回医鉴</a>
+      <div class="brand">
+        <i>穴</i>
+        <div>
+          <h1>经穴立体书</h1>
+          <span>转一转人体，把穴位记在空间里</span>
+        </div>
+      </div>
+      <button id="help" aria-expanded="false">使用与收录说明</button>
+    </header>
+    <section id="instructions" hidden>
+      <h2>这本立体书怎么学</h2>
+      <p>
+        鼠标拖动或单指拖动旋转，滚轮或双指缩放；右键拖动或双指拖动平移。点穴位或目录，会同时突出同名的双侧穴和组内分点。可用正面、背面切换，再点“聚焦选穴”看局部。
+      </p>
+      <p>
+        目录按 GB/T 12346—2021 的362个经穴（含督脉印堂 GV24+）及 GB/T 40997—2021
+        的51个经外奇穴，共413个穴名/穴位组。双侧与组内多个点不重复计为穴名。不包括无固定位置的阿是穴、耳穴、头针及所有历代经验新穴。
+      </p>
+      <p>
+        361个经穴坐标引用 Acu361 / Z-Anatomy
+        开放数据。印堂和经外奇穴为本站补充的近似学习示意，琥珀色点与实线经穴区分；口鼻内部穴只示体表投影。人体姿势与实际取穴姿势有差异。模型、经络连线及分点不能用于临床定位或自行针刺。
+      </p>
+      <p><a href="sources.html">查看标准、模型来源、许可与修改说明 →</a></p>
+    </section>
+    <main>
+      <aside class="catalog">
+        <div class="catalog-top">
+          <div class="eyebrow">ACUPOINT ATLAS · 穴位目录</div>
+          <h2>十四经与经外奇穴 <small>413</small></h2>
+          <label class="search"
+            ><span>⌕</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="穴名 / 拼音 / 编码，如足三里"
+              aria-label="搜索穴位" /></label
+          ><select id="channel" aria-label="选择经络">
+            <option value="">全部经络 · 413</option>
+          </select>
+          <div class="chips">
+            <button id="all" class="active">全部</button
+            ><button id="unlearned">待记忆</button
+            ><button id="mistakes">错题</button>
+          </div>
+          <div class="progress">
+            <div>
+              <span id="progress-text">已记 0 / 413</span
+              ><span id="result-count"></span>
+            </div>
+            <progress id="progress" max="413" value="0"></progress>
+          </div>
+        </div>
+        <div id="point-list" role="list" aria-label="穴位列表"></div>
+      </aside>
+      <section class="studio" aria-label="3D人体穴位模型">
+        <div class="studio-top">
+          <div>
+            <span class="eyebrow">立体观察 · 空间记忆</span>
+            <h2 id="scene-title">全身经穴</h2>
+          </div>
+          <button id="browse">查找穴位</button
+          ><button id="reset">↺ 全身</button>
+        </div>
+        <div id="viewport">
+          <div id="loading" role="status">正在载入立体人体…</div>
+          <div id="point-label" hidden></div>
+          <div class="orientation">人体左侧 / 右侧按本人方向</div>
+        </div>
+        <div class="views">
+          <button data-view="front" class="active">正面</button
+          ><button data-view="back">背面</button
+          ><button data-view="left">左侧</button
+          ><button data-view="right">右侧</button
+          ><button id="focus">⊕ 聚焦选穴</button>
+        </div>
+        <div class="legend">
+          <span><b class="dot standard"></b>经穴</span
+          ><span><b class="dot estimated"></b>补充示意</span
+          ><span><b class="dot selected"></b>当前选穴</span
+          ><label><input type="checkbox" id="lines" checked />经络连线</label>
+        </div>
+        <p class="scene-note">
+          拖动旋转 · 双指 / 滚轮缩放 · 点击选穴<br />位置为学习示意，实际定位须核对标准与教材。
+        </p>
+        <div id="webgl-error" hidden>
+          <p>
+            当前浏览器未能开启3D。穴位目录与自测仍可使用，可换支持WebGL的浏览器查看人体。
+          </p>
+          <button onclick="location.reload()">重新载入</button>
+        </div>
+      </section>
+      <aside class="learning">
+        <div class="learning-head">
+          <span class="eyebrow">LEARN & RECALL · 学而时习</span>
+          <div class="mode-tabs">
+            <button id="learn-mode" class="active">看图记忆</button
+            ><button id="quiz-mode">遮名自测</button>
+          </div>
+        </div>
+        <section id="detail" aria-live="polite"></section>
+        <section id="quiz" hidden aria-live="polite"></section>
+        <div class="learning-foot">
+          <span class="seal">温故</span>
+          <p>先记所属经络，再看相邻穴位。<br />切到背面，换个方向再回忆。</p>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      识症医鉴 · 经穴立体书 <a href="sources.html">收录与资料来源</a
+      ><span>学习记录保存在当前浏览器</span>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
