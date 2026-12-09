@@ -1036,21 +1036,234 @@
     }
   ];
 
-  /* 最容易搞混的经典对照速查（首页直达入口 · 12 组高频防坑） */
+  /* 最容易搞混的经典对照速查（16 组双列 PK 对照，逐项直击辨别核心） */
   var CONFUSION_PAIRS = [
-    { id: 'urticaria', title: '荨麻疹 vs 蚊子叮咬', tag: '皮肤高频误判', brief: '看有无中心针眼、24小时内是否消退「搬家」' },
-    { id: 'herpes_zoster', title: '带状疱疹 vs 岔气/腰肌劳损', tag: '72h黄金窗口', brief: '皮肤表面针刺火烧痛＋严格单侧不过中线水疱' },
-    { id: 'tinea_corporis', title: '体癣/股癣 vs 湿疹', tag: '乱涂激素越长越大', brief: '环状清晰边界向四周扩散，涂激素药膏会喂大真菌' },
-    { id: 'melanoma_abcde', title: '恶变黑素瘤 vs 普通黑痣/血泡', tag: '切忌激光乱点', brief: '手掌脚底摩擦处、短期变大变色边界不齐破溃' },
-    { id: 'retinal_detachment', title: '视网膜脱离 vs 老花/用眼疲劳', tag: '拖久致盲', brief: '突然大量飞蚊＋闪光感＋视野像拉黑窗帘缺一块' },
-    { id: 'sudden_deafness', title: '突发性耳聋 vs 上火/耳屎堵', tag: '72h黄金窗口', brief: '单耳突然听不清或持续闷堵耳鸣，切勿等自愈' },
-    { id: 'epiglottitis', title: '急性会厌炎 vs 普通咽喉痛', tag: '致命红牌', brief: '吞咽困难＋喉咙发堵憋气，绝不能扛着睡觉' },
-    { id: 'heart_attack', title: '急性心梗 vs 老胃病/肩痛', tag: '致命红牌', brief: '胸闷或上腹痛＋冒冷汗乏力，先做心电图' },
-    { id: 'myocarditis', title: '病毒性心肌炎 vs 感冒没好透', tag: '感冒禁剧烈运动', brief: '感冒后1–3周突发胸闷心慌气短乏力，立刻查肌钙蛋白' },
-    { id: 'appendicitis', title: '急性阑尾炎 vs 吃坏肚子', tag: '外科急症', brief: '先上腹/脐周痛，数小时转移固定右下腹反跳痛' },
-    { id: 'rotator_cuff', title: '肩袖撕裂 vs 肩周炎', tag: '禁盲目甩胳膊', brief: '自己抬不起但别人能帮着抬高，甩臂会越撕越大' },
-    { id: 'dvt', title: '深静脉血栓 vs 腿累水肿', tag: '严禁按摩', brief: '单侧小腿突然肿粗胀痛，揉按可致肺栓塞' }
+    {
+      id: 'urticaria', title: '荨麻疹 vs 蚊子叮咬', leftName: '荨麻疹（风团）', rightName: '普通蚊子叮咬',
+      tag: '皮肤高频误判', brief: '看有无中心针眼、24小时内是否消退「搬家」',
+      rows: [
+        { k: '外观形态', l: '地图状或橘皮样不规则隆起风团，无针眼', r: '孤立圆形小红肿包，中心常可见针眼小红点' },
+        { k: '消退规律', l: '单个风团 24h 内完全消退不留印，但别处新起', r: '位置固定不动，一般需要 3–7 天慢慢消退' },
+        { k: '越抓越怎样', l: '越抓越起一大片（皮肤划痕征），遇热加重', r: '只在原位变红变硬，不会成片蔓延全身' },
+        { k: '高危警示', l: '伴嘴唇肿、喉咙发紧喘气难须立刻急诊', r: '极少引起全身过敏，防抓破继发感染即可' }
+      ]
+    },
+    {
+      id: 'herpes_zoster', rightId: 'stiff_neck', title: '带状疱疹 vs 岔气/腰肌劳损', leftName: '带状疱疹（缠腰龙）', rightName: '岔气 / 腰肌劳损',
+      tag: '72h黄金窗口', brief: '皮肤表面针刺火烧痛＋严格单侧不过中线水疱',
+      rows: [
+        { k: '疼痛层次', l: '轻轻摸皮肤表层就像针扎、电击、火烧痛', r: '深层肌肉酸胀痛，弯腰或按压肌肉深处才痛' },
+        { k: '皮疹特征', l: '1–5 天后长出成簇透明水疱，严格不过中线', r: '皮肤表面完全正常，无红斑和水疱' },
+        { k: '黄金处理', l: '出疹 72 小时内抗病毒，防长期后遗神经痛', r: '休息、48h后热敷、适度理疗即可缓解' },
+        { k: '千万别做', l: '别当扭伤去贴膏药、拔罐或挑破水疱', r: '别在急性剧痛期强行大重量负重拉伸' }
+      ]
+    },
+    {
+      id: 'tinea_corporis', rightId: 'eczema', title: '体癣/股癣 vs 湿疹', leftName: '体癣 / 股癣（真菌）', rightName: '湿疹 / 特应性皮炎',
+      tag: '乱涂激素越长越大', brief: '环状清晰边界向四周扩散，涂激素药膏会喂大真菌',
+      rows: [
+        { k: '边界形态', l: '铜钱/圆环状，边缘清晰隆起起皮、中间变淡', r: '边界模糊不清，常左右对称，多形态丘疹并存' },
+        { k: '传染与诱因', l: '真菌感染，常合并脚气或接触宠物传染', r: '非传染性免疫炎症，与屏障受损、过敏体质有关' },
+        { k: '涂激素后果', l: '前两天止痒，随后疯长扩散变怪（大坑！）', r: '医生指导下规范外用激素药膏可有效控制' },
+        { k: '确诊方式', l: '皮肤科刮皮屑真菌镜检，5 分钟一锤定音', r: '专科面诊结合病史即可判断' }
+      ]
+    },
+    {
+      id: 'melanoma_abcde', title: '恶变黑素瘤 vs 普通黑痣/血泡', leftName: '可疑恶变色素痣', rightName: '普通良性黑痣',
+      tag: '切忌激光乱点', brief: '手掌脚底摩擦处、短期变大变色边界不齐破溃',
+      rows: [
+        { k: '形状边界', l: '左右不对称，边缘呈锯齿状或地图状模糊', r: '圆润规则，边界清晰光滑' },
+        { k: '颜色直径', l: '混杂黑/棕/灰/红/白多种颜色，直径常 >6mm', r: '颜色均匀一致（纯棕或纯黑），大小稳定' },
+        { k: '动态变化', l: '短期明显变大、隆起、发痒、破溃出血不愈', r: '多年几乎无变化，不痛不痒不破溃' },
+        { k: '千万别做', l: '严禁美容院激光/药水点痣，须做皮肤镜+手术', r: '日常减少摩擦观察即可，无需过度焦虑' }
+      ]
+    },
+    {
+      id: 'stroke', rightId: 'bells_palsy', title: '急性脑中风 vs 周围性面瘫', leftName: '急性脑卒中（中风）', rightName: '周围性面瘫（面神经炎）',
+      tag: '致命红牌鉴别', brief: '中风常伴手臂无力/说话含糊且额纹仍在；面瘫抬不起眉',
+      rows: [
+        { k: '抬头纹与闭眼', l: '能皱眉、能闭眼（仅下半边脸嘴角歪斜为主）', r: '一侧额纹彻底消失、抬不起眉、眼睛闭不严' },
+        { k: '肢体与语言', l: '常伴一侧手臂无力下垂、腿软或口齿不清', r: '手脚力气完全正常，思维和说话逻辑清晰' },
+        { k: '紧急程度', l: '立刻拨打 120！4.5 小时溶栓窗分秒必争', r: '尽快（72h内）看神经内科，属黄牌专科门诊' },
+        { k: '千万别做', l: '绝不自行喂降压药、阿司匹林或喝水', r: '别只顾着贴偏方膏药而错过激素消肿黄金期' }
+      ]
+    },
+    {
+      id: 'retinal_detachment', title: '视网膜脱离 vs 老花/用眼疲劳', leftName: '视网膜脱离', rightName: '生理性飞蚊 / 视疲劳',
+      tag: '拖久致盲', brief: '突然大量飞蚊＋闪光感＋视野像拉黑窗帘缺一块',
+      rows: [
+        { k: '飞蚊变化', l: '短时间内突然暴增成片黑影、烟雾或黑点', r: '少量透明小点多年不变，看白墙时偶见' },
+        { k: '伴随信号', l: '暗处或闭眼见闪电样闪光，视野缺一块黑幕', r: '仅眼干酸胀，无闪光感、无固定黑幕遮挡' },
+        { k: '眼球痛感', l: '往往不红不痛，极易被误以为没事拖延', r: '休息热敷后酸胀感明显缓解' },
+        { k: '就诊时限', l: '当天立刻眼科急诊散瞳查眼底保视力！', r: '合理用眼，择期常规眼科体检即可' }
+      ]
+    },
+    {
+      id: 'sudden_deafness', title: '突发性耳聋 vs 上火/耳屎堵', leftName: '突发性耳聋', rightName: '耵聍栓塞（耳屎堵）',
+      tag: '72h黄金窗口', brief: '单耳突然听不清或持续闷堵耳鸣，切勿等自愈',
+      rows: [
+        { k: '起病方式', l: '几分钟到数小时内单耳听力骤降，常伴耳鸣', r: '多在洗头洗澡进水后突然发闷，平时渐进加重' },
+        { k: '伴随症状', l: '部分人伴眩晕、耳内饱满感、听声音失真', r: '无眩晕，掏出或冲洗耵聍后听力立刻恢复' },
+        { k: '黄金窗口', l: '发病 72 小时内规范治疗恢复率最高，拖久不可逆', r: '耳鼻喉科门诊安全取出即可，无时间危象' },
+        { k: '千万别做', l: '别吃点去火药硬扛着等「自己通气」', r: '别用硬耳勺盲目深挖戳伤鼓膜' }
+      ]
+    },
+    {
+      id: 'epiglottitis', rightId: 'tonsillitis', title: '急性会厌炎 vs 普通扁桃体炎', leftName: '急性会厌炎', rightName: '急性扁桃体炎',
+      tag: '致命红牌', brief: '吞咽困难＋喉咙发堵憋气，绝不能扛着睡觉',
+      rows: [
+        { k: '咽痛特点', l: '吞咽剧痛、像含着热土豆说话含糊、流口水', r: '咽痛明显，但张嘴可见扁桃体红肿化脓点' },
+        { k: '呼吸风险', l: '极易数小时内喉头肿胀窒息！吸气发堵喘鸣', r: '一般不引起急性喉梗阻窒息' },
+        { k: '紧急程度', l: '立刻去耳鼻喉急诊！绝不能吃消炎药睡觉扛', r: '24–48 小时内看门诊规范抗感染处理' },
+        { k: '就诊体位', l: '坐位前倾保持呼吸通畅，勿强行平躺', r: '多饮温水、清淡饮食、注意退热休息' }
+      ]
+    },
+    {
+      id: 'heart_attack', rightId: 'gerd', title: '急性心梗 vs 老胃病/烧心', leftName: '急性心肌梗死', rightName: '胃食管反流 / 老胃病',
+      tag: '致命红牌', brief: '胸闷或上腹痛＋冒冷汗乏力，先做心电图排雷',
+      rows: [
+        { k: '痛感性质', l: '胸口压榨紧缩感或上腹闷痛，可放射至左肩/下巴', r: '胸骨后烧灼反酸，多在饱餐、平躺后加重' },
+        { k: '伴随信号', l: '大汗淋漓、濒死感、恶心乏力、面色苍白', r: '反酸嗳气、嘴里发苦，吃抑酸药多能缓解' },
+        { k: '持续时间', l: '持续超过 15–20 分钟不缓解，含硝酸甘油无效', r: '与进食姿势密切相关，很少伴全身大汗虚脱' },
+        { k: '铁律底线', l: '中老年/三高者突发上腹痛冒冷汗，先查心电图！', r: '调整饮食睡眠习惯，消化内科规范抑酸护胃' }
+      ]
+    },
+    {
+      id: 'aortic_dissection', rightId: 'heart_attack', title: '主动脉夹层 vs 急性心梗', leftName: '急性主动脉夹层', rightName: '急性心肌梗死',
+      tag: '极危用药差异', brief: '夹层是瞬间达极点的撕裂痛直穿后背，绝对禁吃阿司匹林',
+      rows: [
+        { k: '疼痛巅峰', l: '一发作瞬间即达 10 分极点，刀劈/撕裂样剧痛', r: '多在几分钟内逐渐加重的压榨闷痛' },
+        { k: '走向特征', l: '常前胸直穿肩胛间正后背，甚至向腰腹移动', r: '多局限心前区，或向左肩、左臂、下颌放射' },
+        { k: '血压表现', l: '高血压居多，且左右双臂血压明显不对称', r: '血压可偏低或波动，双臂压差不显著' },
+        { k: '致命禁忌', l: '绝对不能吃阿司匹林抗凝（会加速大出血！）', r: '经医生确诊后需尽快溶栓/支架开通血管' }
+      ]
+    },
+    {
+      id: 'myocarditis', rightId: 'flu_vs_cold', title: '病毒性心肌炎 vs 感冒没好透', leftName: '病毒性心肌炎', rightName: '普通感冒 / 流感恢复期',
+      tag: '感冒禁剧烈运动', brief: '感冒后1–3周突发胸闷心慌气短乏力，立刻查肌钙蛋白',
+      rows: [
+        { k: '核心信号', l: '轻微活动就气短、胸闷、心跳漏拍或过快、极度乏力', r: '以鼻塞咳嗽流涕为主，心率平稳、无明显胸闷' },
+        { k: '高危诱因', l: '感冒发烧期间或刚退烧就熬夜、健身跑步、蒸桑拿', r: '充分休息后精力逐日好转' },
+        { k: '关键检查', l: '立刻查心电图 + 心肌酶/肌钙蛋白，防暴发性心衰', r: '对症支持休息即可' },
+        { k: '绝对禁止', l: '严禁「出汗排毒」硬扛去跑步打球！', r: '症状加重或超一周不愈需复诊排肺炎' }
+      ]
+    },
+    {
+      id: 'appendicitis', rightId: 'gastroenteritis', title: '急性阑尾炎 vs 急性胃肠炎', leftName: '急性阑尾炎', rightName: '急性胃肠炎',
+      tag: '外科急症', brief: '先上腹/脐周痛，数小时转移固定右下腹反跳痛',
+      rows: [
+        { k: '疼痛位置', l: '先上腹/脐周隐痛，数小时后固定到右下腹（麦氏点）', r: '全腹或脐周阵发性绞痛，排便后常暂时减轻' },
+        { k: '按压反应', l: '右下腹按下去痛，突然松手那一瞬更痛（反跳痛）', r: '腹部较软，无固定单点剧烈压痛和反跳痛' },
+        { k: '排便表现', l: '腹泻不明显，常伴低热、食欲骤降、轻度恶心', r: '以频繁水样腹泻、恶心呕吐为主要表现' },
+        { k: '千万别做', l: '确诊前绝不吃强效止痛药、不热敷肚子、暂禁食水', r: '重点防脱水，少量多次喝口服补液盐' }
+      ]
+    },
+    {
+      id: 'pancreatitis', rightId: 'cholecystitis', title: '急性胰腺炎 vs 急性胆囊炎', leftName: '急性胰腺炎', rightName: '急性胆囊炎',
+      tag: '暴饮暴食后高发', brief: '胰腺炎中上腹束带样剧痛向左腰背放射，弯腰抱膝略轻',
+      rows: [
+        { k: '疼痛部位', l: '中上腹持续剧痛，呈「束带状」向左侧腰背部放射', r: '右上腹阵发性绞痛，常向右肩背部放射' },
+        { k: '典型姿势', l: '平躺更痛，身体前倾弯腰抱膝时稍感减轻', r: '深吸气按压右上腹会突然痛到屏住呼吸（墨菲征）' },
+        { k: '常见诱因', l: '暴饮暴食、大量饮酒、高血脂或胆结石诱发', r: '饱餐油腻食物（红烧肉/煎蛋）后夜间发作' },
+        { k: '急救原则', l: '立刻彻底禁食禁水去急诊，重症可危及生命', r: '禁食油腻尽快外科/急诊抗炎解痉评估' }
+      ]
+    },
+    {
+      id: 'rotator_cuff', title: '肩袖撕裂 vs 肩周炎', leftName: '肩袖肌腱撕裂', rightName: '肩周炎（冻结肩）',
+      tag: '禁盲目甩胳膊', brief: '自己抬不起但别人能帮着抬高，甩臂会越撕越大',
+      rows: [
+        { k: '被动抬手', l: '自己抬不起胳膊，但别人托着能轻松抬高！', r: '自己抬不起，别人用力帮着也硬邦邦抬不上去' },
+        { k: '疼痛角度', l: '外展到 60°–120° 区间剧痛，夜间侧卧压到痛醒', r: '各个方向活动均明显受限僵硬' },
+        { k: '检查方式', l: '拍肩关节核磁共振（MRI）可清晰看到肌腱撕裂', r: '结合体格检查与影像排除撕裂后确诊' },
+        { k: '千万别做', l: '严禁公园甩胳膊、拉单杠吊环（会把裂缝拉断！）', r: '在康复师指导下温和循序渐进松解' }
+      ]
+    },
+    {
+      id: 'dvt', rightId: 'pad_claudication', title: '深静脉血栓 vs 下肢动脉闭塞', leftName: '深静脉血栓（DVT）', rightName: '下肢动脉闭塞（PAD）',
+      tag: '严禁按摩热敷', brief: '静脉血栓是单腿突然肿粗发胀；动脉缺血是脚凉发白走几步痛',
+      rows: [
+        { k: '腿部外观', l: '单侧小腿突然明显肿粗、皮肤发紧暗红、胀痛', r: '患肢偏瘦发凉、脚趾苍白或发紫、摸不到足背脉' },
+        { k: '典型诱因', l: '久坐飞机/打麻将、术后卧床、肿瘤或孕产期', r: '长期吸烟、糖尿病、高血压、动脉硬化中老年' },
+        { k: '致命风险', l: '按摩揉搓会把血栓捏脱落，随血流堵肺引发肺栓塞！', r: '拖久足部缺血溃烂坏疽，甚至面临截肢风险' },
+        { k: '千万别做', l: '严禁按摩、泡脚热敷、剧烈走动，立刻血管超声！', r: '严禁高温热水烫脚或烤电（感觉迟钝极易烫烂不愈）' }
+      ]
+    },
+    {
+      id: 'gout', rightId: 'erysipelas', title: '急性痛风 vs 丹毒（流火）', leftName: '急性痛风性关节炎', rightName: '丹毒 / 蜂窝织炎',
+      tag: '别把感染当痛风扛', brief: '痛风局限在关节（尤其大脚趾）；丹毒是小腿大片鲜红高烧',
+      rows: [
+        { k: '红肿位置', l: '精准局限在单个关节（最常见大脚趾根部、脚踝）', r: '单侧小腿或足背大片弥漫鲜红肿胀，不限关节' },
+        { k: '全身反应', l: '半夜突发刀割剧痛，通常无高烧寒战', r: '常伴突发高热寒战，且同侧脚趾缝常有脚气破口' },
+        { k: '饮食诱因', l: '发作前常有海鲜、啤酒、浓肉汤、动物内脏史', r: '与吃喝无关，细菌经皮肤微小破口侵入引起' },
+        { k: '治疗方向', l: '急性期抗炎止痛、冰敷，缓解期规范降尿酸', r: '必须尽快用抗生素控制感染，拖延可致败血症' }
+      ]
+    }
   ];
+
+  /* 50 症唯一专属图谱 key 修正（彻底消除借用错配，实现 50 症一症一图） */
+  var VISUAL_OVERRIDES = {
+    contact_dermatitis: 'skin_contact',
+    sudden_deafness: 'head_sudden_deafness',
+    bppv_vertigo: 'head_bppv',
+    myocarditis: 'chest_myocarditis',
+    pulmonary_embolism: 'chest_pe',
+    ectopic_pregnancy: 'abd_ectopic',
+    bowel_obstruction: 'abd_obstruction',
+    testicular_torsion: 'limb_torsion',
+    pad_claudication: 'limb_pad',
+    dka_crisis: 'sys_dka',
+    heatstroke: 'sys_heatstroke'
+  };
+
+  /* 关联易混病症直跳映射（详情页一键切换对照） */
+  var RELATED_MAP = {
+    urticaria: ['anaphylaxis', 'eczema', 'contact_dermatitis'],
+    herpes_zoster: ['stiff_neck', 'heart_attack', 'contact_dermatitis'],
+    eczema: ['tinea_corporis', 'urticaria', 'contact_dermatitis'],
+    erysipelas: ['gout', 'dvt'],
+    folliculitis: ['erysipelas'],
+    tinea_corporis: ['eczema', 'contact_dermatitis'],
+    contact_dermatitis: ['eczema', 'herpes_zoster', 'urticaria'],
+    stroke: ['bells_palsy', 'hypoglycemia', 'hypertensive_crisis', 'bppv_vertigo'],
+    glaucoma_acute: ['migraine', 'conjunctivitis', 'gastroenteritis'],
+    migraine: ['glaucoma_acute', 'stroke', 'hypertensive_crisis'],
+    bells_palsy: ['stroke'],
+    conjunctivitis: ['glaucoma_acute'],
+    retinal_detachment: ['glaucoma_acute'],
+    sudden_deafness: ['bppv_vertigo', 'stroke'],
+    bppv_vertigo: ['stroke', 'sudden_deafness', 'cervical_spondylosis'],
+    epiglottitis: ['tonsillitis', 'anaphylaxis'],
+    tonsillitis: ['epiglottitis', 'flu_vs_cold'],
+    heart_attack: ['aortic_dissection', 'gerd', 'myocarditis', 'pulmonary_embolism'],
+    pneumothorax: ['pulmonary_embolism', 'heart_attack', 'aortic_dissection'],
+    pneumonia: ['flu_vs_cold', 'pulmonary_embolism'],
+    gerd: ['heart_attack', 'cholecystitis'],
+    aortic_dissection: ['heart_attack', 'pneumothorax', 'hypertensive_crisis'],
+    myocarditis: ['heart_attack', 'flu_vs_cold', 'pneumonia'],
+    pulmonary_embolism: ['dvt', 'heart_attack', 'pneumothorax'],
+    appendicitis: ['gastroenteritis', 'ectopic_pregnancy', 'kidney_stone'],
+    cholecystitis: ['pancreatitis', 'gerd', 'heart_attack'],
+    pancreatitis: ['cholecystitis', 'gastroenteritis', 'bowel_obstruction'],
+    kidney_stone: ['appendicitis', 'lumbar_disc', 'testicular_torsion'],
+    gastroenteritis: ['appendicitis', 'pancreatitis', 'dka_crisis'],
+    gi_bleeding: ['gastroenteritis'],
+    ectopic_pregnancy: ['appendicitis', 'bowel_obstruction'],
+    bowel_obstruction: ['gastroenteritis', 'pancreatitis', 'appendicitis'],
+    lumbar_disc: ['stiff_neck', 'kidney_stone', 'pad_claudication'],
+    cervical_spondylosis: ['bppv_vertigo', 'rotator_cuff', 'stroke'],
+    stiff_neck: ['herpes_zoster', 'lumbar_disc', 'cervical_spondylosis'],
+    rotator_cuff: ['cervical_spondylosis', 'heart_attack'],
+    gout: ['erysipelas', 'dvt'],
+    dvt: ['pulmonary_embolism', 'pad_claudication', 'erysipelas'],
+    testicular_torsion: ['kidney_stone', 'appendicitis'],
+    pad_claudication: ['dvt', 'lumbar_disc'],
+    anaphylaxis: ['urticaria', 'epiglottitis'],
+    hypoglycemia: ['stroke', 'dka_crisis'],
+    flu_vs_cold: ['pneumonia', 'myocarditis', 'tonsillitis'],
+    hypertensive_crisis: ['stroke', 'aortic_dissection'],
+    dka_crisis: ['gastroenteritis', 'hypoglycemia'],
+    heatstroke: ['stroke', 'hypoglycemia']
+  };
 
   /* 西医标准病名 + 中医传统病名对照表（按病症 id 精确映射，统一自动注入每条病症） */
   var MED_NAMES = {
@@ -1107,11 +1320,14 @@
   };
 
   for (var i = 0; i < DISEASES.length; i++) {
-    var m = MED_NAMES[DISEASES[i].id];
+    var d = DISEASES[i];
+    var m = MED_NAMES[d.id];
     if (m) {
-      DISEASES[i].western = m.western;
-      DISEASES[i].tcm = m.tcm;
+      d.western = m.western;
+      d.tcm = m.tcm;
     }
+    if (VISUAL_OVERRIDES[d.id]) d.visual = VISUAL_OVERRIDES[d.id];
+    d.relatedIds = RELATED_MAP[d.id] || [];
   }
 
   root.YISHI_DATA = {

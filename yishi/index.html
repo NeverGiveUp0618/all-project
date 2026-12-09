@@ -23,7 +23,7 @@
         <span class="brand-seal">医</span>
         <div class="brand-txt">
           <strong>识症医鉴</strong>
-          <small>按部位识病 · 易混淆鉴别 · 就医分诊图鉴</small>
+          <small>中西医识病 · 症状分诊 · 舌诊穴位 · 防坑快测</small>
         </div>
       </div>
       <button type="button" class="icon-btn" id="btn-theme" aria-label="切换玄青与素纸主题">
@@ -33,13 +33,14 @@
   </header>
 
   <main class="main">
-    <!-- 视图一：分块分区首页（搜索 + 人体交互图 + 8大身体分块卡片，不再一股脑摊开50条） -->
+    <!-- 视图一：分块分区首页（多词搜索 + 热门快搜 + 人体交互图 + 三大捷径 + 8大身体分区） -->
     <section class="view active" id="view-body" aria-label="按部位分块识病">
       <div class="search-box">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input type="search" id="search-input" placeholder="搜症状、西医名或中医名：如 蚊子咬、起包、右下腹、肠痈..." autocomplete="off">
+        <input type="search" id="search-input" placeholder="搜症状/西医/中医名（支持空格多词，如：腹痛 呕吐、肠痈）" autocomplete="off">
         <button type="button" id="search-clear" hidden>清除</button>
       </div>
+      <div class="hot-chips" id="hot-chips" aria-label="热门症状快搜"></div>
 
       <!-- 搜索结果区（仅输入关键词时显示） -->
       <div id="search-results-wrap" hidden>
@@ -59,18 +60,23 @@
           </div>
           <div class="region-side">
             <div class="hero-note">
-              <strong>不会看病，但要「认得出病、别扛错急症」</strong>
-              <p>已按 8 大身体部位分块归类（共 50 种高危与易混病症）。先选你哪里不舒服进入对应分区，不再一屏堆满看花眼。</p>
+              <strong>不会看病，但要「认得出病、别扛错急症、懂日常调护」</strong>
+              <p>收录 50 种高危与易混病症（50 套一症一图专属图谱 + 中西医病名辨证与穴位调护），急诊抢救绝不耽误，慢病调养有章可循。</p>
             </div>
             <div class="quick-blocks">
+              <button type="button" class="qblock jade" data-jump-tab="triage">
+                <span class="qb-tag">2步排雷</span>
+                <strong>突发症状 · 智能分诊树</strong>
+                <small>突然肚子痛 · 胸闷胸痛 · 头晕头痛 · 起包起疹 · 喉堵 · 腿肿</small>
+              </button>
               <button type="button" class="qblock amber" data-jump-tab="confuse">
                 <span class="qb-tag">防坑必看</span>
-                <strong>12 组最易搞混对照</strong>
-                <small>荨麻疹 vs 蚊子包 · 带状疱疹 vs 岔气 · 心梗 vs 胃病</small>
+                <strong>16 组双列易混 PK 对照</strong>
+                <small>中风 vs 面瘫 · 夹层 vs 心梗 · 痛风 vs 丹毒 · 体癣 vs 湿疹</small>
               </button>
               <button type="button" class="qblock red" data-jump-tab="urgent">
                 <span class="qb-tag">急诊红牌</span>
-                <strong>致命急症速查墙</strong>
+                <strong>致命急症速查墙（21 项）</strong>
                 <small>中风 · 心梗 · 夹层 · 会厌炎 · 血栓 · 宫外孕 · 热射病</small>
               </button>
             </div>
@@ -82,7 +88,7 @@
           <span class="list-count" id="zone-total-count"></span>
         </div>
         <div class="zone-grid" id="zone-grid"></div>
-        <div class="disclaimer">提示：本图鉴仅作日常健康科普、常见混淆症状识别与医院挂号分诊参考，不构成临床诊断或治疗处方。身体不适请及时前往正规医院由医生面诊。</div>
+        <div class="disclaimer">提示：本图鉴仅作日常健康科普、常见混淆症状识别、中医日常调护参考与医院挂号分诊，不构成临床诊断或治疗处方。急症请立刻拨打 120 或前往正规医院急诊科。</div>
       </div>
     </section>
 
@@ -105,7 +111,26 @@
       <div class="disease-grid" id="zone-disease-grid"></div>
     </section>
 
-    <!-- 视图二：病症详情页（直观图谱 + 五维救命卡片） -->
+    <!-- 视图一之三：交互式症状分诊树 -->
+    <section class="view" id="view-triage" aria-label="突发症状智能分诊">
+      <div class="detail-nav">
+        <button type="button" class="dnav-btn" id="btn-triage-home">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          返回首页
+        </button>
+        <button type="button" class="dnav-btn" id="btn-triage-reset" hidden>重选症状</button>
+      </div>
+      <div class="sec-head">
+        <span class="sec-seal">诊</span>
+        <div>
+          <h2>突发症状 · 交互分诊排雷</h2>
+          <p>按你此刻最明显的不适点选，2 步筛出最需警惕的急症与挂号科室</p>
+        </div>
+      </div>
+      <div id="triage-stage"></div>
+    </section>
+
+    <!-- 视图二：病症详情页（专属图谱 + 中西医五维卡片 + 易混直跳 + 中医辨证调护） -->
     <section class="view" id="view-detail" aria-label="病症详情">
       <div class="detail-nav">
         <button type="button" class="dnav-btn" id="btn-back-list">
@@ -117,20 +142,56 @@
       <article class="detail-card" id="detail-content"></article>
     </section>
 
-    <!-- 视图三：极易搞混对照专区 -->
-    <section class="view" id="view-confuse" aria-label="极易混淆对照">
+    <!-- 视图三：中医实用速查专区（舌诊图鉴 / 家庭穴位 / 九体质自测） -->
+    <section class="view" id="view-tcm" aria-label="中医实用速查">
+      <div class="sec-head">
+        <span class="sec-seal">中</span>
+        <div>
+          <h2>中医实用速查专区</h2>
+          <p>望舌辨虚实 · 家用保健穴 · 九种体质快测（急症仍以西医抢救为先）</p>
+        </div>
+      </div>
+      <div class="seg-tabs" id="tcm-seg">
+        <button type="button" class="seg-btn active" data-tcm-tab="tongue">舌诊图鉴（8）</button>
+        <button type="button" class="seg-btn" data-tcm-tab="acupoint">家庭穴位（12）</button>
+        <button type="button" class="seg-btn" data-tcm-tab="const">九体质快测</button>
+      </div>
+      <div id="tcm-stage"></div>
+    </section>
+
+    <!-- 视图四：极易搞混双列 PK 对照专区 -->
+    <section class="view" id="view-confuse" aria-label="极易混淆双列对照">
       <div class="sec-head">
         <span class="sec-seal">辨</span>
         <div>
-          <h2>最易搞混的症状对照</h2>
-          <p>别把大病当小毛病扛着，点开看直观鉴别图谱</p>
+          <h2>16 组最易搞混症状 · 双列 PK</h2>
+          <p>点开任意一组查看左右逐行对比，一键直达对应病症图谱</p>
         </div>
       </div>
       <div class="confuse-grid" id="confuse-grid"></div>
     </section>
 
-    <!-- 视图四：急诊红牌墙 -->
+    <!-- 视图五：识症防坑情景快测 -->
+    <section class="view" id="view-quiz" aria-label="识症防坑快测">
+      <div class="sec-head">
+        <span class="sec-seal">测</span>
+        <div>
+          <h2>识症防坑 · 情景演练快测</h2>
+          <p>24 道真实家庭突发情景题，专练「认红牌、挂对科、避致命误区」</p>
+        </div>
+      </div>
+      <div id="quiz-stage"></div>
+    </section>
+
+    <!-- 视图六：急诊红牌墙 -->
     <section class="view" id="view-urgent" aria-label="急诊红牌墙">
+      <div class="detail-nav">
+        <button type="button" class="dnav-btn" data-jump-tab="body">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          返回首页
+        </button>
+        <span class="list-count" id="urgent-count"></span>
+      </div>
       <div class="urgent-banner">
         <strong>遇到以下高危信号，别等、别扛、别搜偏方——立刻去急诊科或拨打 120</strong>
         <p>黄金抢救窗口以分钟计，提前认识这些致命症状，关键时刻能救自己和家人一命。</p>
@@ -138,7 +199,7 @@
       <div class="disease-grid" id="urgent-grid"></div>
     </section>
 
-    <!-- 视图五：我的识症清单 -->
+    <!-- 视图七：我的识症清单 -->
     <section class="view" id="view-mine" aria-label="我的识症清单">
       <div class="mine-summary" id="mine-summary"></div>
       <div class="sec-head" style="margin-top:18px">
@@ -159,17 +220,23 @@
       </span>
       <span class="tab-tx">部位</span>
     </button>
+    <button type="button" class="tab" data-tab="tcm">
+      <span class="tab-ic">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a4.25 4.25 0 0 1 0 8.5 4.25 4.25 0 0 0 0 8.5"/><circle cx="12" cy="7.75" r="1" fill="currentColor"/><circle cx="12" cy="16.25" r="1" fill="currentColor"/></svg>
+      </span>
+      <span class="tab-tx">中医</span>
+    </button>
     <button type="button" class="tab" data-tab="confuse">
       <span class="tab-ic">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M10.5 12h3"/></svg>
       </span>
       <span class="tab-tx">易混</span>
     </button>
-    <button type="button" class="tab" data-tab="urgent">
+    <button type="button" class="tab" data-tab="quiz">
       <span class="tab-ic">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-7"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
       </span>
-      <span class="tab-tx">红牌</span>
+      <span class="tab-tx">快测</span>
     </button>
     <button type="button" class="tab" data-tab="mine">
       <span class="tab-ic">
@@ -181,6 +248,8 @@
 
   <script src="../guard.js"></script>
   <script src="data.js"></script>
+  <script src="tcm_data.js"></script>
+  <script src="tools_data.js"></script>
   <script src="visuals.js"></script>
   <script src="app.js"></script>
 </body>

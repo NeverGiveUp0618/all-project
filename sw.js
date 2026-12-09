@@ -1,10 +1,10 @@
-const CACHE = 'mingli-home-v72-natural-voice';
+const CACHE = 'mingli-home-v73-yishi-upgrade';
 const ASSETS = ['./', './index.html', './view.html', './manifest.json',
                 './icon180.png', './icon192.png', './icon512.png',
                 './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js',
                 './luopan/', './luopan/index.html', './luopan/style.css', './luopan/data.js', './luopan/plate-data.js', './luopan/dial.js', './luopan/model.js', './luopan/degree-memory.js', './luopan/guides.js', './luopan/app.js',
                 './jingang/', './jingang/index.html', './jingang/style.css', './jingang/data.js', './jingang/diagrams.js', './jingang/app.js',
-                './yishi/', './yishi/index.html', './yishi/style.css', './yishi/data.js', './yishi/visuals.js', './yishi/app.js'];
+                './yishi/', './yishi/index.html', './yishi/style.css', './yishi/data.js', './yishi/tcm_data.js', './yishi/tools_data.js', './yishi/visuals.js', './yishi/app.js'];
 
 self.addEventListener('install', e => {
   // ⚠️ addAll 必须兜底：任何一个资源取不到都会让 install 失败，

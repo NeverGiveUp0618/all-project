@@ -387,7 +387,366 @@
           '<text x="267" y="116" text-anchor="middle" class="vis-small">别人帮也硬邦邦抬不起</text>' +
           '<text x="267" y="144" text-anchor="middle" class="vis-tiny">先拍肩关节 MRI 区分</text>', '');
 
-      /* 22. 通用临床特征聚焦图（其余病症均有清晰定位与要点图） */
+      /* 22. 急性接触性皮炎 */
+      case 'skin_contact':
+        return frame('特征图谱：急性接触性皮炎（形状贴合接触物 · 边界如尺画）',
+          '<rect x="34" y="54" width="118" height="106" rx="10" class="vis-skin-box"/>' +
+          '<rect x="58" y="76" width="70" height="62" rx="4" fill="#e05252" fill-opacity=".32" stroke="#e05252" stroke-width="2.2" stroke-dasharray="4 2"/>' +
+          '<circle cx="76" cy="94" r="3" fill="#fff3c4" stroke="#e05252"/><circle cx="106" cy="116" r="3.5" fill="#fff3c4" stroke="#e05252"/><circle cx="88" cy="122" r="2.6" fill="#fff3c4" stroke="#e05252"/>' +
+          '<text x="93" y="176" text-anchor="middle" class="vis-tiny">方正膏药印 / 表带印</text>' +
+          '<text x="172" y="84" class="vis-sub-red">边界清晰如尺子画出来</text>' +
+          '<text x="172" y="106" class="vis-small">· 形状完全对应膏药/金属/染发处</text>' +
+          '<text x="172" y="126" class="vis-small">· 接触数小时至48h内爆发红肿水疱</text>' +
+          '<text x="172" y="148" class="vis-sub-jade">关键：立刻清水冲净并脱离致敏物</text>', '');
+
+      /* 23. 偏头痛 */
+      case 'head_migraine':
+        return frame('特征图谱：偏头痛（单侧太阳穴跳痛 · 怕光怕吵）',
+          '<circle cx="104" cy="112" r="46" fill="none" stroke="var(--ink)" stroke-width="2"/>' +
+          '<path d="M104 66 A46 46 0 0 1 150 112 A46 46 0 0 1 104 158 Z" fill="#e05252" fill-opacity=".28"/>' +
+          '<path d="M120 96 L132 88 L126 104 L138 100 L124 118" fill="none" stroke="#ff5c5c" stroke-width="2.2"/>' +
+          '<circle cx="128" cy="102" r="14" fill="none" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+          '<text x="172" y="84" class="vis-sub-red">一跳一跳搏动性疼痛</text>' +
+          '<text x="172" y="106" class="vis-small">· 多偏于一侧太阳穴，活动后加重</text>' +
+          '<text x="172" y="126" class="vis-small">· 怕光、怕吵、恶心，想关灯静卧</text>' +
+          '<text x="172" y="148" class="vis-sub-jade">警报：突发炸裂痛须排除脑出血！</text>', '');
+
+      /* 24. 周围性面瘫 vs 中风 */
+      case 'head_facial_palsy':
+        return frame('特征鉴别：周围性面瘫（抬头纹消失 · 闭眼不严）',
+          '<circle cx="104" cy="110" r="46" fill="none" stroke="var(--ink)" stroke-width="2"/>' +
+          '<line x1="104" y1="60" x2="104" y2="160" stroke="var(--line)" stroke-dasharray="3 3"/>' +
+          /* 健侧：有额纹、闭眼 */
+          '<path d="M72 82 Q84 78 96 82 M74 88 Q84 85 95 88" fill="none" stroke="var(--jade)" stroke-width="1.6"/>' +
+          '<path d="M76 102 Q86 108 96 102" fill="none" stroke="var(--jade)" stroke-width="2"/>' +
+          /* 患侧：无额纹、眼闭不严、口角下垂 */
+          '<ellipse cx="124" cy="102" rx="10" ry="6" fill="#e05252" fill-opacity=".22" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<path d="M84 132 Q104 128 128 140" fill="none" stroke="#ff5c5c" stroke-width="2.4"/>' +
+          '<text x="168" y="84" class="vis-sub-red">患侧三大标志</text>' +
+          '<text x="168" y="106" class="vis-small">1. 抬不起眉、额头皱纹彻底消失</text>' +
+          '<text x="168" y="126" class="vis-small">2. 眼睛闭不严实、流泪、漱口漏水</text>' +
+          '<text x="168" y="148" class="vis-sub-jade">3. 手脚力气正常（若无力＝中风！）</text>',
+          '72 小时内规范神经内科用药恢复最佳，切勿只靠偏方拖延');
+
+      /* 25. 急性结膜炎 */
+      case 'head_eye_red':
+        return frame('特征图谱：急性结膜炎（眼白弥漫充血 · 分泌物多 · 视力正常）',
+          '<ellipse cx="104" cy="112" rx="54" ry="28" fill="#e05252" fill-opacity=".18" stroke="#e05252" stroke-width="2"/>' +
+          '<path d="M58 106 Q74 102 82 110 M62 120 Q76 118 84 114 M130 104 Q142 106 150 112 M128 120 Q140 122 148 116" fill="none" stroke="#ef5b5b" stroke-width="1.6"/>' +
+          '<circle cx="104" cy="112" r="14" fill="#3a4c56"/><circle cx="104" cy="112" r="6" fill="#0c1418"/>' +
+          '<circle cx="62" cy="114" r="5" fill="#f7e28b" stroke="#d9a63a" stroke-width="1.2"/>' +
+          '<text x="174" y="84" class="vis-sub-jade">与青光眼的关键区别</text>' +
+          '<text x="174" y="106" class="vis-small">· 眼白发红、眼屎多糊眼、异物感</text>' +
+          '<text x="174" y="126" class="vis-small">· 视力不骤降、眼球不硬、不头痛呕吐</text>' +
+          '<text x="174" y="148" class="vis-sub-red">强传染：毛巾枕套独立，禁揉眼</text>', '');
+
+      /* 26. 突发性耳聋 */
+      case 'head_sudden_deafness':
+        return frame('72h 黄金抢救窗：突发性耳聋（单耳骤然听不清）',
+          '<path d="M88 70 Q124 62 126 106 Q126 146 98 156 Q80 154 84 134 Q96 124 94 108 Q92 94 82 96" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M44 96 Q54 110 44 124 M58 88 Q72 110 58 132" fill="none" stroke="var(--jade)" stroke-width="2"/>' +
+          '<line x1="68" y1="90" x2="94" y2="130" stroke="#ff5c5c" stroke-width="3" stroke-linecap="round"/>' +
+          '<line x1="94" y1="90" x2="68" y2="130" stroke="#ff5c5c" stroke-width="3" stroke-linecap="round"/>' +
+          '<text x="154" y="82" class="vis-sub-red">单耳突然闷堵 / 听力骤降</text>' +
+          '<text x="154" y="104" class="vis-small">· 接电话突然听不清，常伴持续耳鸣</text>' +
+          '<text x="154" y="124" class="vis-small">· 绝不是「上火」或「耳屎堵了」</text>' +
+          '<text x="154" y="148" class="vis-sub-jade">72 小时内耳鼻喉科治疗恢复率最高</text>', '');
+
+      /* 27. 耳石症 */
+      case 'head_bppv':
+        return frame('特征图谱：耳石症（翻身/低头触发 · 天旋地转几十秒）',
+          '<circle cx="104" cy="112" r="42" fill="none" stroke="var(--jade)" stroke-width="2" stroke-dasharray="8 4"/>' +
+          '<path d="M138 92 L148 104 L134 106" fill="none" stroke="var(--jade)" stroke-width="2"/>' +
+          '<circle cx="104" cy="112" r="18" fill="var(--jade-bg)" stroke="var(--jade)" stroke-width="1.8"/>' +
+          '<circle cx="96" cy="118" r="3.2" fill="var(--gold)"/><circle cx="106" cy="122" r="3" fill="var(--gold)"/><circle cx="114" cy="116" r="2.8" fill="var(--gold)"/>' +
+          '<text x="168" y="84" class="vis-sub-jade">内耳小耳石脱落滚动</text>' +
+          '<text x="168" y="106" class="vis-small">· 仅在躺下、起床、翻身时诱发眩晕</text>' +
+          '<text x="168" y="126" class="vis-small">· 每次剧烈旋转仅持续数秒至1分钟</text>' +
+          '<text x="168" y="148" class="vis-sub-red">伴语糊/重影/手脚麻须排脑中风！</text>',
+          '耳鼻喉科手法复位几分钟见效，多数无需打针输液');
+
+      /* 28. 急性化脓性扁桃体炎 */
+      case 'throat_tonsillitis':
+        return frame('特征图谱：急性化脓性扁桃体炎（双侧红肿 · 见黄白脓点）',
+          '<path d="M52 106 Q104 60 156 106 Q104 164 52 106 Z" fill="#e06c6c" fill-opacity=".18" stroke="var(--ink)" stroke-width="2"/>' +
+          '<path d="M98 84 Q104 108 110 84" fill="#e06c6c" stroke="#e05252" stroke-width="1.4"/>' +
+          '<ellipse cx="76" cy="112" rx="14" ry="18" fill="#e04848" fill-opacity=".55" stroke="#e04848" stroke-width="1.8"/>' +
+          '<ellipse cx="132" cy="112" rx="14" ry="18" fill="#e04848" fill-opacity=".55" stroke="#e04848" stroke-width="1.8"/>' +
+          '<circle cx="74" cy="108" r="3.2" fill="#fff7d6"/><circle cx="80" cy="118" r="2.8" fill="#fff7d6"/>' +
+          '<circle cx="130" cy="106" r="3.2" fill="#fff7d6"/><circle cx="136" cy="118" r="3" fill="#fff7d6"/>' +
+          '<text x="176" y="84" class="vis-sub-red">张嘴可见扁桃体肿大化脓</text>' +
+          '<text x="176" y="106" class="vis-small">· 高热39℃+、吞咽痛、下颌淋巴结肿</text>' +
+          '<text x="176" y="126" class="vis-small">· 与会厌炎区别：一般不引起吸气窒息</text>' +
+          '<text x="176" y="148" class="vis-sub-jade">若出现憋气喘鸣/流口水立刻急诊！</text>', '');
+
+      /* 29. 急性牙髓炎 */
+      case 'throat_tooth':
+        return frame('特征图谱：急性牙髓炎（夜间躺下痛翻倍 · 冷热刺激剧痛）',
+          '<path d="M74 72 Q104 62 134 72 L130 120 L118 164 L104 134 L90 164 L78 120 Z" fill="var(--card-hi)" stroke="var(--ink)" stroke-width="2"/>' +
+          '<path d="M94 94 Q104 88 114 94 L112 138 L104 120 L96 138 Z" fill="#e04848" fill-opacity=".6" stroke="#ff5c5c" stroke-width="1.5"/>' +
+          '<circle cx="86" cy="76" r="7" fill="#3a2c24"/>' +
+          '<text x="162" y="84" class="vis-sub-red">四大经典痛感标志</text>' +
+          '<text x="162" y="106" class="vis-small">1. 夜间平躺痛得翻来覆去睡不着</text>' +
+          '<text x="162" y="126" class="vis-small">2. 冷热刺激引发持续放射痛</text>' +
+          '<text x="162" y="146" class="vis-small">3. 自己常分不清具体哪颗牙痛</text>' +
+          '<text x="162" y="168" class="vis-sub-jade">消炎药治标不治本，须口腔科开髓</text>', '');
+
+      /* 30. 经久不愈口腔溃疡 */
+      case 'throat_ulcer':
+        return frame('高危警报：普通口疮 vs 超过 2 周不愈溃疡（排癌查）',
+          '<rect x="18" y="42" width="148" height="132" rx="8" class="vis-skin-box"/>' +
+          '<circle cx="92" cy="96" r="16" fill="#fff5cc" stroke="#e05252" stroke-width="2"/>' +
+          '<text x="92" y="136" text-anchor="middle" class="vis-sub-jade">普通复发性溃疡</text>' +
+          '<text x="92" y="156" text-anchor="middle" class="vis-tiny">痛感明显 · 7–14天自愈</text>' +
+          '<rect x="194" y="42" width="148" height="132" rx="8" class="vis-skin-box"/>' +
+          '<path d="M246 92 Q264 74 288 86 Q296 106 276 116 Q250 118 246 92 Z" fill="#8b2c2c" fill-opacity=".45" stroke="#ff5c5c" stroke-width="2.5"/>' +
+          '<text x="268" y="136" text-anchor="middle" class="vis-sub-red">超过 2 周不愈警报</text>' +
+          '<text x="268" y="156" text-anchor="middle" class="vis-tiny">边缘隆起发硬 · 易出血</text>',
+          '同一位置溃疡超过 14 天不愈合，必须到口腔颌面外科活检排查！');
+
+      /* 31. 自发性气胸 */
+      case 'chest_pneumothorax':
+        return frame('急症图谱：自发性气胸（单侧肺破漏气被压瘪）',
+          '<path d="M62 72 Q90 66 94 114 Q92 154 62 156 Q48 136 52 96 Z" fill="var(--jade-bg)" stroke="var(--jade)" stroke-width="2"/>' +
+          '<path d="M116 72 Q144 66 154 96 Q158 136 144 156 Q114 154 112 114 Z" fill="#e05252" fill-opacity=".14" stroke="#ff5c5c" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+          '<path d="M118 94 Q130 98 130 124 Q122 138 114 128 Z" fill="#e05252" fill-opacity=".55" stroke="#ff5c5c" stroke-width="1.8"/>' +
+          '<text x="72" y="172" text-anchor="middle" class="vis-tiny">正常肺</text>' +
+          '<text x="134" y="172" text-anchor="middle" class="vis-sub-red">漏气压瘪</text>' +
+          '<text x="176" y="84" class="vis-sub-red">突发单侧针刺胸痛 + 憋气</text>' +
+          '<text x="176" y="106" class="vis-small">· 瘦高年轻男性或老慢支高发</text>' +
+          '<text x="176" y="126" class="vis-small">· 搬重物、剧咳、甚至静坐时突发</text>' +
+          '<text x="176" y="148" class="vis-sub-jade">静坐少动立刻急诊拍胸片！</text>', '');
+
+      /* 32. 肺炎 */
+      case 'chest_pneumonia':
+        return frame('特征图谱：肺炎（持续高热不退 · 脓痰 · 气促胸痛）',
+          '<path d="M66 72 Q94 66 98 114 Q96 154 66 156 Q52 136 56 96 Z" fill="var(--jade-bg)" stroke="var(--jade)" stroke-width="2"/>' +
+          '<path d="M114 72 Q142 66 152 96 Q156 136 142 156 Q112 154 110 114 Z" fill="var(--jade-bg)" stroke="var(--jade)" stroke-width="2"/>' +
+          '<ellipse cx="132" cy="134" rx="16" ry="14" fill="#e05252" fill-opacity=".48" stroke="#ff5c5c" stroke-width="1.8"/>' +
+          '<text x="174" y="84" class="vis-sub-red">别把肺炎当普通感冒硬扛</text>' +
+          '<text x="174" y="106" class="vis-small">· 发热超 3 天不退或退而复升</text>' +
+          '<text x="174" y="126" class="vis-small">· 咳嗽加重、咳黄绿浓痰或铁锈痰</text>' +
+          '<text x="174" y="148" class="vis-sub-jade">血氧 &lt;93% 或老人精神差立刻急诊</text>', '');
+
+      /* 33. 胃食管反流病 */
+      case 'chest_gerd':
+        return frame('特征图谱：胃食管反流（胸骨后烧心 · 饭后平躺加重）',
+          torsoBase(108) +
+          '<line x1="108" y1="78" x2="108" y2="132" stroke="#f0b44c" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M108 124 L108 88 M102 96 L108 86 L114 96" fill="none" stroke="#ff5c5c" stroke-width="2.2"/>' +
+          '<ellipse cx="114" cy="140" rx="16" ry="12" fill="#f0b44c" fill-opacity=".35" stroke="#f0b44c" stroke-width="1.8"/>' +
+          '<text x="164" y="84" class="vis-sub-jade">胃酸逆流灼烧食管</text>' +
+          '<text x="164" y="106" class="vis-small">· 胸骨后烧灼感、反酸水、嘴发苦</text>' +
+          '<text x="164" y="126" class="vis-small">· 饱餐后弯腰或睡前平躺明显加重</text>' +
+          '<text x="164" y="148" class="vis-sub-red">若伴大汗压榨痛先做心电图排心梗</text>', '');
+
+      /* 34. 病毒性心肌炎 */
+      case 'chest_myocarditis':
+        return frame('致命警示：病毒性心肌炎（感冒后 1–3 周 · 禁运动）',
+          '<path d="M104 148 C62 120 56 84 82 74 C96 68 104 82 104 86 C104 82 112 68 126 74 C152 84 146 120 104 148 Z" fill="#e04848" fill-opacity=".32" stroke="#ff5c5c" stroke-width="2.2"/>' +
+          '<path d="M72 110 L90 110 L96 92 L106 128 L114 102 L120 110 L138 110" fill="none" stroke="#fff3c4" stroke-width="2.2"/>' +
+          '<text x="168" y="80" class="vis-sub-red">感冒没好透切忌跑步健身！</text>' +
+          '<text x="168" y="104" class="vis-small">· 感冒/腹泻后 1–3 周突发胸闷心慌</text>' +
+          '<text x="168" y="124" class="vis-small">· 轻微走动就气短、极度乏力、早搏</text>' +
+          '<text x="168" y="146" class="vis-sub-jade">立刻静卧查：心电图 + 肌钙蛋白</text>',
+          '暴发性心肌炎进展极快，感冒期绝对禁止剧烈运动与熬夜');
+
+      /* 35. 急性肺栓塞 */
+      case 'chest_pe':
+        return frame('极危血栓链：下肢血栓脱落 → 堵塞肺动脉（急性肺栓塞）',
+          '<path d="M62 72 Q90 66 94 114 Q92 152 62 154 Q48 134 52 96 Z" fill="var(--jade-bg)" stroke="var(--jade)" stroke-width="2"/>' +
+          '<path d="M114 72 Q142 66 150 96 Q154 134 140 154 Q110 152 108 114 Z" fill="#e05252" fill-opacity=".22" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<path d="M102 164 L102 108 L126 108" fill="none" stroke="#ff5c5c" stroke-width="3.5"/>' +
+          '<circle cx="122" cy="108" r="7" fill="#c92a2a" stroke="#fff3c4" stroke-width="1.5"/>' +
+          '<text x="172" y="82" class="vis-sub-red">久坐/术后突发喘不上气！</text>' +
+          '<text x="172" y="104" class="vis-small">· 突发不明原因呼吸困难、胸痛咯血</text>' +
+          '<text x="172" y="124" class="vis-small">· 常合并单侧小腿肿胀（深静脉血栓）</text>' +
+          '<text x="172" y="148" class="vis-sub-red">立刻静卧打 120 · 严禁揉腿走动</text>', '');
+
+      /* 36. 急性胃肠炎 */
+      case 'abd_gastro':
+        return frame('特征图谱：急性胃肠炎（全腹/脐周阵痛 · 上吐下泻）',
+          torsoBase(108) +
+          '<circle cx="108" cy="144" r="22" fill="#f0b44c" fill-opacity=".28" stroke="#f0b44c" stroke-width="2" stroke-dasharray="4 3"/>' +
+          '<path d="M98 144 Q108 134 118 144 Q108 154 98 144" fill="none" stroke="#e05252" stroke-width="1.8"/>' +
+          '<text x="164" y="84" class="vis-sub-jade">与阑尾炎的关键区分</text>' +
+          '<text x="164" y="106" class="vis-small">· 脐周/全腹阵发性绞痛，排便后略轻</text>' +
+          '<text x="164" y="126" class="vis-small">· 重点防脱水：少量多次喝口服补液盐</text>' +
+          '<text x="164" y="148" class="vis-sub-red">若疼痛固定右下腹/便血/高烧立刻急诊</text>', '');
+
+      /* 37. 宫外孕破裂 */
+      case 'abd_ectopic':
+        return frame('妇科极危红牌：宫外孕破裂（停经 + 单侧下腹撕裂痛）',
+          torsoBase(108) +
+          '<ellipse cx="94" cy="160" rx="14" ry="11" fill="#e04848" fill-opacity=".6" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<path d="M94 160 L82 146 M94 160 L108 172" stroke="#ff5c5c" stroke-width="1.8" stroke-dasharray="3 2"/>' +
+          '<text x="164" y="82" class="vis-sub-red">育龄女性下腹剧痛必排宫外孕</text>' +
+          '<text x="164" y="104" class="vis-small">· 停经或异常点滴阴道流血</text>' +
+          '<text x="164" y="124" class="vis-small">· 单侧下腹突发撕裂样痛 + 肛门坠胀</text>' +
+          '<text x="164" y="146" class="vis-sub-red">伴头晕冒冷汗面色惨白＝内出血打120</text>', '');
+
+      /* 38. 急性肠梗阻 */
+      case 'abd_obstruction':
+        return frame('外科急症四字诀：急性肠梗阻（痛 · 吐 · 胀 · 闭）',
+          torsoBase(108) +
+          '<path d="M88 134 Q108 126 128 134 Q108 148 88 154 Q108 164 128 158" fill="none" stroke="#f0b44c" stroke-width="6" stroke-linecap="round"/>' +
+          '<line x1="108" y1="142" x2="122" y2="156" stroke="#ff3b3b" stroke-width="3.2"/>' +
+          '<line x1="122" y1="142" x2="108" y2="156" stroke="#ff3b3b" stroke-width="3.2"/>' +
+          '<text x="164" y="82" class="vis-sub-red">四大经典特征：痛、吐、胀、闭</text>' +
+          '<text x="164" y="104" class="vis-small">· 阵发性腹部绞痛 + 频繁呕吐</text>' +
+          '<text x="164" y="124" class="vis-small">· 肚子明显鼓胀 + 停止放屁和排便</text>' +
+          '<text x="164" y="148" class="vis-sub-red">严禁喝水吃饭与吃泻药，立刻急诊！</text>', '');
+
+      /* 39. 腰椎间盘突出症 */
+      case 'spine_lumbar':
+        return frame('特征图谱：腰椎间盘突出（腰痛伴下肢过电麻痛）',
+          '<path d="M96 58 L96 118 L86 176 M108 58 L108 118 L118 176" fill="none" stroke="var(--ink-dim)" stroke-width="2"/>' +
+          '<circle cx="102" cy="108" r="9" fill="#e04848" fill-opacity=".55" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<path d="M106 112 Q122 126 122 146 L128 176" fill="none" stroke="#ff5c5c" stroke-width="2.8" stroke-dasharray="5 3"/>' +
+          '<text x="158" y="82" class="vis-sub-red">压迫坐骨神经：串痛过电感</text>' +
+          '<text x="158" y="104" class="vis-small">· 腰痛沿臀部→大腿后侧→小腿脚面放散</text>' +
+          '<text x="158" y="124" class="vis-small">· 咳嗽打喷嚏、弯腰久坐时加重</text>' +
+          '<text x="158" y="148" class="vis-sub-red">红线：大小便失禁/脚下垂立刻急诊！</text>', '');
+
+      /* 40. 颈椎病 */
+      case 'spine_cervical':
+        return frame('特征图谱：颈椎病（手麻放射 vs 踩棉花感脊髓警报）',
+          torsoBase(108) +
+          '<rect x="101" y="68" width="14" height="22" rx="4" fill="#e04848" fill-opacity=".55" stroke="#ff5c5c" stroke-width="1.8"/>' +
+          '<path d="M112 80 Q134 94 144 128" fill="none" stroke="#ff5c5c" stroke-width="2.4" stroke-dasharray="4 3"/>' +
+          '<text x="164" y="82" class="vis-sub-jade">区分两大常见类型</text>' +
+          '<text x="164" y="104" class="vis-small">· 神经根型：颈肩痛向单侧手臂手指过电麻</text>' +
+          '<text x="164" y="126" class="vis-sub-red">· 脊髓型（危险）：走路像踩棉花、手系扣笨拙</text>' +
+          '<text x="164" y="148" class="vis-small">严禁去非医疗馆暴力「咔咔」扳脖子！</text>', '');
+
+      /* 41. 急性落枕 / 腰扭伤 */
+      case 'spine_strain':
+        return frame('特征图谱：急性落枕 / 闪腰（深层肌筋拉伤 · 48h内先冰敷）',
+          '<rect x="20" y="44" width="146" height="128" rx="8" class="vis-skin-box"/>' +
+          '<text x="93" y="72" text-anchor="middle" class="vis-sub-jade">48 小时内（急性期）</text>' +
+          '<text x="93" y="100" text-anchor="middle" class="vis-small">冷敷消肿止痛</text>' +
+          '<text x="93" y="122" text-anchor="middle" class="vis-small">制动休息 · 忌大力揉按</text>' +
+          '<text x="93" y="144" text-anchor="middle" class="vis-tiny">热敷会加重出血肿胀</text>' +
+          '<rect x="194" y="44" width="146" height="128" rx="8" class="vis-skin-box"/>' +
+          '<text x="267" y="72" text-anchor="middle" class="vis-sub-red">48 小时后（缓解期）</text>' +
+          '<text x="267" y="100" text-anchor="middle" class="vis-small">温热敷促循环</text>' +
+          '<text x="267" y="122" text-anchor="middle" class="vis-small">温和拉伸恢复活动</text>' +
+          '<text x="267" y="144" text-anchor="middle" class="vis-tiny">若伴腿麻或起水疱须就医</text>', '');
+
+      /* 42. 腱鞘炎 */
+      case 'limb_wrist':
+        return frame('特征图谱：腱鞘炎（握拳尺偏测试 · 拇指根部剧痛）',
+          '<path d="M68 158 L72 108 Q74 86 96 86 Q116 86 122 106 L122 158" fill="none" stroke="var(--ink)" stroke-width="2.2"/>' +
+          '<path d="M78 112 Q96 102 108 116 Q98 128 80 124" fill="var(--card-hi)" stroke="var(--ink)" stroke-width="2"/>' +
+          '<circle cx="72" cy="128" r="12" fill="#e04848" fill-opacity=".42" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<text x="154" y="82" class="vis-sub-jade">一招自查「妈妈手」</text>' +
+          '<text x="154" y="104" class="vis-small">1. 四指包住大拇指握成拳</text>' +
+          '<text x="154" y="124" class="vis-small">2. 手腕向小指侧轻轻下压</text>' +
+          '<text x="154" y="146" class="vis-sub-red">手腕大拇指侧剧痛 ＝ 高度疑似腱鞘炎</text>',
+          '核心治疗是减少抱娃/刷手机制动，勿反复硬掰弹响手指');
+
+      /* 43. 睾丸扭转 */
+      case 'limb_torsion':
+        return frame('6 小时黄金抢救窗：急性睾丸扭转（精索打结缺血）',
+          '<path d="M98 64 L98 106 Q112 114 96 124 Q84 130 98 140" fill="none" stroke="#ff5c5c" stroke-width="4" stroke-linecap="round"/>' +
+          '<ellipse cx="98" cy="154" rx="18" ry="14" fill="#e04848" fill-opacity=".5" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<text x="148" y="80" class="vis-sub-red">青少年半夜突发阴囊剧痛！</text>' +
+          '<text x="148" y="102" class="vis-small">· 常在睡眠中或运动后突发剧痛肿胀</text>' +
+          '<text x="148" y="122" class="vis-small">· 6 小时内复位保睾率 &gt;90%，超 24h 多坏死</text>' +
+          '<text x="148" y="146" class="vis-sub-red">切忌害羞拖到天亮！立刻泌尿外科急诊</text>', '');
+
+      /* 44. 下肢动脉硬化闭塞 */
+      case 'limb_pad':
+        return frame('缺血警报：下肢动脉闭塞（走几百米腿疼 · 脚凉发白）',
+          '<path d="M84 52 L112 52 L106 168 L88 168 Z" class="vis-torso"/>' +
+          '<line x1="98" y1="60" x2="98" y2="112" stroke="#e05252" stroke-width="3.5"/>' +
+          '<circle cx="98" cy="116" r="6" fill="#f0b44c" stroke="#ff5c5c" stroke-width="1.8"/>' +
+          '<line x1="98" y1="122" x2="98" y2="162" stroke="#7c9197" stroke-width="2" stroke-dasharray="3 3"/>' +
+          '<text x="144" y="82" class="vis-sub-red">典型「间歇性跛行」</text>' +
+          '<text x="144" y="104" class="vis-small">· 走几百米小腿酸胀抽痛，歇几分钟又好</text>' +
+          '<text x="144" y="124" class="vis-small">· 脚冰凉苍白发紫、足背脉搏减弱消失</text>' +
+          '<text x="144" y="148" class="vis-sub-red">严禁高温烫脚烤电（极易烫烂截肢！）</text>', '');
+
+      /* 45. 严重过敏反应 */
+      case 'sys_anaphylaxis':
+        return frame('极速致命红牌：严重过敏性休克（多系统同时爆发）',
+          '<circle cx="88" cy="84" r="24" fill="#e05252" fill-opacity=".22" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<text x="88" y="88" text-anchor="middle" class="vis-tiny">皮肤风团/肿</text>' +
+          '<circle cx="136" cy="134" r="24" fill="#e05252" fill-opacity=".35" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<text x="136" y="138" text-anchor="middle" class="vis-tiny">喉紧喘憋</text>' +
+          '<circle cx="64" cy="144" r="24" fill="#e05252" fill-opacity=".28" stroke="#ff5c5c" stroke-width="2"/>' +
+          '<text x="64" y="148" text-anchor="middle" class="vis-tiny">头晕晕厥</text>' +
+          '<text x="176" y="84" class="vis-sub-red">数分钟内可致窒息休克！</text>' +
+          '<text x="176" y="106" class="vis-small">· 吃食物/用药/蜂蛰后速发风团+憋气</text>' +
+          '<text x="176" y="126" class="vis-small">· 伴声音嘶哑、腹痛呕吐、眼前发黑</text>' +
+          '<text x="176" y="148" class="vis-sub-red">立刻打 120 · 有肾上腺素笔立刻肌注</text>', '');
+
+      /* 46. 急性低血糖 */
+      case 'sys_hypoglycemia':
+        return frame('急救法则：急性低血糖（手抖心慌冒冷汗 · 15g 速效糖）',
+          '<rect x="26" y="54" width="120" height="108" rx="10" class="vis-skin-box"/>' +
+          '<text x="86" y="82" text-anchor="middle" class="vis-sub-red">血糖 &lt; 3.9 mmol/L</text>' +
+          '<text x="86" y="110" text-anchor="middle" class="vis-small">清醒：立刻吃 15g 糖</text>' +
+          '<text x="86" y="132" text-anchor="middle" class="vis-tiny">3–4块方糖 / 半杯甜果汁</text>' +
+          '<text x="86" y="150" text-anchor="middle" class="vis-tiny">15 分钟后再复测</text>' +
+          '<text x="166" y="84" class="vis-sub-jade">识别典型三联征</text>' +
+          '<text x="166" y="106" class="vis-small">· 突发心慌手抖、大汗淋漓、强烈饥饿</text>' +
+          '<text x="166" y="126" class="vis-small">· 进展后反应迟钝、胡言乱语甚至昏迷</text>' +
+          '<text x="166" y="148" class="vis-sub-red">已昏迷严禁往嘴里灌糖水！立刻打120</text>', '');
+
+      /* 47. 流行性感冒 */
+      case 'sys_flu_vs_cold':
+        return frame('防坑对照：流行性感冒（甲/乙流）vs 普通感冒',
+          '<rect x="18" y="42" width="150" height="132" rx="8" class="vis-skin-box"/>' +
+          '<text x="93" y="64" text-anchor="middle" class="vis-sub-red">流感（48h内抗病毒）</text>' +
+          '<text x="93" y="92" text-anchor="middle" class="vis-small">突发高烧 39–40℃</text>' +
+          '<text x="93" y="114" text-anchor="middle" class="vis-small">全身肌肉剧烈酸痛乏力</text>' +
+          '<text x="93" y="138" text-anchor="middle" class="vis-tiny">易并发肺炎/心肌炎</text>' +
+          '<rect x="192" y="42" width="150" height="132" rx="8" class="vis-skin-box"/>' +
+          '<text x="267" y="64" text-anchor="middle" class="vis-sub-jade">普通感冒</text>' +
+          '<text x="267" y="92" text-anchor="middle" class="vis-small">不发烧或仅低烧</text>' +
+          '<text x="267" y="114" text-anchor="middle" class="vis-small">以鼻塞、打喷嚏流涕为主</text>' +
+          '<text x="267" y="138" text-anchor="middle" class="vis-tiny">一般 5–7 天自愈</text>', '');
+
+      /* 48. 高血压急症 */
+      case 'sys_bp_crisis':
+        return frame('极危红牌：高血压急症（≥180/120 + 靶器官警报）',
+          '<rect x="24" y="54" width="124" height="106" rx="10" class="vis-skin-box"/>' +
+          '<text x="86" y="88" text-anchor="middle" class="vis-sub-red">≥ 180 / 120</text>' +
+          '<text x="86" y="108" text-anchor="middle" class="vis-tiny">mmHg 极危红线</text>' +
+          '<line x1="42" y1="122" x2="130" y2="122" stroke="var(--line)"/>' +
+          '<text x="86" y="144" text-anchor="middle" class="vis-small">伴胸痛/头痛/视糊</text>' +
+          '<text x="166" y="82" class="vis-sub-red">千万别自行狂吃加倍降压药！</text>' +
+          '<text x="166" y="104" class="vis-small">· 血压骤降过猛反会诱发脑梗死</text>' +
+          '<text x="166" y="124" class="vis-small">· 伴胸背撕裂痛、嘴歪手麻立刻打120</text>' +
+          '<text x="166" y="146" class="vis-sub-jade">静坐平复情绪，由急诊静脉平稳降压</text>', '');
+
+      /* 49. 糖尿病酮症酸中毒 */
+      case 'sys_dka':
+        return frame('极危急症：糖尿病酮症酸中毒（烂苹果味呼吸 + 腹痛呕吐）',
+          '<rect x="24" y="54" width="126" height="106" rx="10" class="vis-skin-box"/>' +
+          '<text x="87" y="84" text-anchor="middle" class="vis-sub-red">血糖常 &gt; 16.7</text>' +
+          '<text x="87" y="108" text-anchor="middle" class="vis-small">呼吸又深又快</text>' +
+          '<text x="87" y="130" text-anchor="middle" class="vis-sub-red">呼气带烂苹果味</text>' +
+          '<text x="87" y="150" text-anchor="middle" class="vis-tiny">易误当急性胃肠炎</text>' +
+          '<text x="166" y="82" class="vis-sub-red">糖友呕吐腹痛必测指尖血糖！</text>' +
+          '<text x="166" y="104" class="vis-small">· 极度口渴多饮、恶心呕吐、烦躁嗜睡</text>' +
+          '<text x="166" y="124" class="vis-small">· 切勿因生病没胃口就自行停胰岛素</text>' +
+          '<text x="166" y="146" class="vis-sub-jade">立刻急诊补液、降糖、纠酸保命</text>', '');
+
+      /* 50. 热射病 */
+      case 'sys_heatstroke':
+        return frame('致命急症：热射病（体温 &gt;40℃ + 说胡话/抽搐/昏迷）',
+          '<rect x="76" y="56" width="20" height="90" rx="10" fill="none" stroke="var(--ink)" stroke-width="2"/>' +
+          '<rect x="81" y="64" width="10" height="80" rx="5" fill="#e04848"/>' +
+          '<circle cx="86" cy="154" r="15" fill="#e04848" stroke="var(--ink)" stroke-width="2"/>' +
+          '<text x="86" y="158" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">40+</text>' +
+          '<text x="132" y="80" class="vis-sub-red">分水岭：出现神经意识异常！</text>' +
+          '<text x="132" y="102" class="vis-small">· 说胡话、抽搐、站不稳、昏迷 + 高热</text>' +
+          '<text x="132" y="122" class="vis-small">· 黄金 30 分钟：边打 120 边冷水泼身强风吹</text>' +
+          '<text x="132" y="146" class="vis-sub-red">昏迷严禁灌水/灌藿香正气水！退烧药无效</text>', '');
+
+      /* 兜底（50 症均已专属覆盖） */
       default:
         return frame('临床特征与就医要点 · ' + (name || '识症图鉴'),
           torsoBase(108) +
@@ -401,8 +760,89 @@
     }
   }
 
+  /* ===== 中医舌诊 8 大舌象高辨识度 SVG 图谱 ===== */
+  function renderTongueSVG(id) {
+    var basePath = 'M46 22 Q90 14 134 22 Q142 86 124 128 Q90 156 56 128 Q38 86 46 22 Z';
+    var bodyFill = '#e2888b';
+    var extra = '';
+    switch (id) {
+      case 'pale':
+        bodyFill = '#f0c4c7';
+        extra = '<ellipse cx="90" cy="84" rx="28" ry="42" fill="#ffffff" fill-opacity=".35"/>';
+        break;
+      case 'crimson':
+        bodyFill = '#c93842';
+        extra = '<g fill="#8f141e" opacity=".75"><circle cx="72" cy="114" r="2.2"/><circle cx="84" cy="126" r="2.4"/><circle cx="96" cy="126" r="2.2"/><circle cx="108" cy="114" r="2.2"/><circle cx="90" cy="134" r="2.5"/></g>';
+        break;
+      case 'cracked':
+        bodyFill = '#d96b70';
+        extra = '<path d="M90 36 L90 122 M90 62 L74 74 M90 76 L108 88 M90 96 L76 106" fill="none" stroke="#8b222a" stroke-width="2.4" stroke-linecap="round"/>';
+        break;
+      case 'teeth':
+        bodyFill = '#ebb4b8';
+        basePath = 'M42 22 Q90 14 138 22 Q144 46 135 58 Q144 72 132 86 Q140 100 126 116 Q116 146 90 152 Q64 146 54 116 Q40 100 48 86 Q36 72 45 58 Q36 46 42 22 Z';
+        extra = '<ellipse cx="90" cy="78" rx="34" ry="44" fill="#ffffff" fill-opacity=".42"/>';
+        break;
+      case 'thin_white':
+        bodyFill = '#e38c91';
+        extra = '<ellipse cx="90" cy="78" rx="30" ry="42" fill="#ffffff" fill-opacity=".28"/>';
+        break;
+      case 'yellow_greasy':
+        bodyFill = '#d46368';
+        extra = '<ellipse cx="90" cy="76" rx="35" ry="48" fill="#dfc458" fill-opacity=".78"/><ellipse cx="90" cy="72" rx="24" ry="34" fill="#c9a52c" fill-opacity=".45"/>';
+        break;
+      case 'white_greasy':
+        bodyFill = '#e2a3a7';
+        extra = '<ellipse cx="90" cy="76" rx="36" ry="50" fill="#f3f2e8" fill-opacity=".88"/><ellipse cx="90" cy="74" rx="24" ry="34" fill="#e2e0d0" fill-opacity=".6"/>';
+        break;
+      case 'purple_stasis':
+        bodyFill = '#9a6884';
+        extra = '<g fill="#4f2242" opacity=".78"><circle cx="66" cy="96" r="4"/><circle cx="112" cy="106" r="4.5"/><circle cx="78" cy="122" r="3.2"/><circle cx="104" cy="82" r="3"/></g>';
+        break;
+    }
+    return '<svg class="tongue-svg" viewBox="0 0 180 166" role="img" aria-label="舌象示意图">' +
+      '<rect x="4" y="4" width="172" height="158" rx="12" class="vis-bg"/>' +
+      '<path d="' + basePath + '" fill="' + bodyFill + '" stroke="#a84c54" stroke-width="2"/>' +
+      '<line x1="90" y1="30" x2="90" y2="128" stroke="#000" stroke-opacity=".08" stroke-width="1.5"/>' +
+      extra +
+    '</svg>';
+  }
+
+  /* ===== 家庭常用穴位部位定位示意 SVG ===== */
+  function renderAcupointSVG(zone) {
+    var inner = '';
+    if (zone === 'hand') {
+      inner = '<path d="M52 108 L52 54 Q52 44 60 44 Q68 44 68 54 L68 78 L72 40 Q72 32 80 32 Q88 32 88 40 L88 76 L94 42 Q94 34 102 34 Q110 34 110 42 L110 80 L118 56 Q118 48 126 48 Q132 48 132 58 L128 108 Z" fill="var(--card-hi)" stroke="var(--ink-dim)" stroke-width="1.8"/>' +
+        '<path d="M52 94 L32 76 Q26 70 32 64 Q38 60 46 68 L54 78" fill="var(--card-hi)" stroke="var(--ink-dim)" stroke-width="1.8"/>' +
+        '<circle cx="52" cy="82" r="7" fill="#e05252" fill-opacity=".35" stroke="#e05252" stroke-width="2"/><circle cx="52" cy="82" r="2.8" fill="#e05252"/>';
+    } else if (zone === 'arm') {
+      inner = '<path d="M36 48 L144 48 L144 86 L36 86 Z" fill="var(--card-hi)" stroke="var(--ink-dim)" stroke-width="1.8"/>' +
+        '<line x1="120" y1="48" x2="120" y2="86" stroke="var(--line)" stroke-dasharray="3 3"/>' +
+        '<circle cx="96" cy="67" r="7" fill="#e05252" fill-opacity=".35" stroke="#e05252" stroke-width="2"/><circle cx="96" cy="67" r="2.8" fill="#e05252"/>' +
+        '<text x="120" y="102" text-anchor="middle" class="vis-tiny">腕横纹上2寸</text>';
+    } else if (zone === 'head') {
+      inner = '<circle cx="90" cy="64" r="34" fill="var(--card-hi)" stroke="var(--ink-dim)" stroke-width="1.8"/>' +
+        '<circle cx="64" cy="58" r="6" fill="#e05252" fill-opacity=".35" stroke="#e05252" stroke-width="1.8"/>' +
+        '<circle cx="116" cy="58" r="6" fill="#e05252" fill-opacity=".35" stroke="#e05252" stroke-width="1.8"/>' +
+        '<circle cx="90" cy="70" r="4" fill="var(--jade)"/>';
+    } else if (zone === 'torso') {
+      inner = '<path d="M56 26 Q90 18 124 26 L120 108 Q90 116 60 108 Z" fill="var(--card-hi)" stroke="var(--ink-dim)" stroke-width="1.8"/>' +
+        '<line x1="90" y1="22" x2="90" y2="112" stroke="var(--line)" stroke-dasharray="3 3"/>' +
+        '<circle cx="90" cy="56" r="7" fill="#e05252" fill-opacity=".35" stroke="#e05252" stroke-width="2"/><circle cx="90" cy="56" r="2.8" fill="#e05252"/>';
+    } else {
+      inner = '<path d="M74 18 L106 18 L102 108 L78 108 Z" fill="var(--card-hi)" stroke="var(--ink-dim)" stroke-width="1.8"/>' +
+        '<circle cx="90" cy="62" r="7" fill="#e05252" fill-opacity=".35" stroke="#e05252" stroke-width="2"/><circle cx="90" cy="62" r="2.8" fill="#e05252"/>';
+    }
+    return '<svg class="acu-svg" viewBox="0 0 180 120" role="img" aria-label="穴位部位示意图">' +
+      '<rect x="3" y="3" width="174" height="114" rx="10" class="vis-bg"/>' +
+      inner +
+    '</svg>';
+  }
+
   root.YISHI_VISUALS = {
     renderBodyMapSVG: renderBodyMapSVG,
-    renderDiseaseVisual: renderDiseaseVisual
+    renderDiseaseVisual: renderDiseaseVisual,
+    renderTongueSVG: renderTongueSVG,
+    renderAcupointSVG: renderAcupointSVG
   };
 })(window);
