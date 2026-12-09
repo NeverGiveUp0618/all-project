@@ -369,7 +369,8 @@ button { font-family: inherit; color: inherit; }
   border: 1.5px solid var(--gold); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
   background: #f3e8d2;
 }
-.wuxia-plate img { width: 100%; height: auto; display: block; }
+.wuxia-plate img,
+.wuxia-plate video { width: 100%; height: auto; display: block; }
 .wuxia-plate .wp-seal {
   position: absolute; left: 10px; top: 10px;
   padding: 4px 6px; border-radius: 4px;

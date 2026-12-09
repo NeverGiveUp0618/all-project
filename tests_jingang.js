@@ -44,7 +44,9 @@ setTimeout(() => {
     return svg.includes('<svg') && svg.includes('dg-qi-flow') && svg.includes('dg-figure');
   });
   const allArtExist = w.JINGANG_DATA.allMoves.every(m => fs.existsSync(path.join(dir, 'art', m.id + '.webp')));
-  ok(allArtExist, '全部18式 A100 古代武侠漫画风 WebP 图谱文件齐备');
+  const allVidExist = w.JINGANG_DATA.allMoves.every(m => fs.existsSync(path.join(dir, 'video', m.id + '.mp4')));
+  ok(allArtExist, '全部18式 A100 古代武侠漫画风 WebP 封面齐备');
+  ok(allVidExist, '全部18式 Wan2.2 I2V 古代武侠漫画动态循环 MP4 齐备');
   ok(allSvgOk, '全部18式均可独立渲染古籍白描+真气轨迹 SVG（切换备用）');
 
   console.log('\n== 封页分块分区、卷册目录与双境主题 ==');

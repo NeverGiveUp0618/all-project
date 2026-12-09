@@ -150,9 +150,12 @@
     showView('view-volume', push !== false, { book: currentBook });
   }
 
-  function renderArtPlate(move) {
+  function renderArtPlate(move, withVideo) {
+    var media = withVideo
+      ? '<video class="wuxia-vid" src="video/' + move.id + '.mp4" poster="art/' + move.id + '.webp" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>'
+      : '<img src="art/' + move.id + '.webp" alt="' + move.name + '武侠漫画招式图" loading="eager">';
     return '<div class="wuxia-plate">' +
-      '<img src="art/' + move.id + '.webp" alt="' + move.name + '武侠漫画招式图" loading="eager">' +
+      media +
       '<span class="wp-seal">' + move.seal + '</span>' +
       '<span class="wp-cap">' + move.badge + ' · ' + move.short + '</span>' +
     '</div>';
@@ -244,10 +247,10 @@
     $('detail-content').innerHTML =
       '<div class="sp-layout">' +
         '<div class="sp-art">' +
-          '<div id="detail-svg-host" style="width:100%;display:grid;place-items:center">' + renderArtPlate(move) + '</div>' +
+          '<div id="detail-svg-host" style="width:100%;display:grid;place-items:center">' + renderArtPlate(move, true) + '</div>' +
           '<div class="sp-art-actions">' +
-            '<button type="button" class="art-btn" id="btn-view-mode">切气脉动态图</button>' +
-            '<button type="button" class="art-btn" id="btn-anim-speed" hidden>慢放 0.65x</button>' +
+            '<button type="button" class="art-btn" id="btn-vid-toggle">暂停演示</button>' +
+            '<button type="button" class="art-btn" id="btn-vid-speed">0.5x 慢放</button>' +
           '</div>' +
           '<div class="sp-art-actions">' +
             '<button type="button" class="art-btn" id="btn-single-prac">单式带练</button>' +
@@ -280,45 +283,39 @@
         '</div>' +
       '</div>';
 
-    var viewMode = 'art';
-    var animCtrl = null;
     var host = $('detail-svg-host');
-    var modeBtn = $('btn-view-mode');
-    var spdBtn = $('btn-anim-speed');
+    var vidEl = host ? host.querySelector('video') : null;
+    var togBtn = $('btn-vid-toggle');
+    var spdBtn = $('btn-vid-speed');
+    var slowMode = false;
 
-    function switchToSvg() {
-      viewMode = 'svg';
-      host.innerHTML = DG.renderMoveSVG(move.id, { uid: 'd' });
-      animCtrl = DG.startMoveAnimation(host, move.id, { speed: 1.0 });
-      modeBtn.textContent = '回武侠漫画图';
-      spdBtn.hidden = false;
-      spdBtn.textContent = '慢放 0.65x';
+    if (vidEl && vidEl.play) {
+      var pp = vidEl.play();
+      if (pp && pp.catch) pp.catch(function () {});
     }
-    function switchToArt() {
-      viewMode = 'art';
-      DG.stopMoveAnimation(host);
-      animCtrl = null;
-      host.innerHTML = renderArtPlate(move);
-      modeBtn.textContent = '切气脉动态图';
-      spdBtn.hidden = true;
-    }
-    modeBtn.addEventListener('click', function () {
-      if (viewMode === 'art') switchToSvg();
-      else switchToArt();
+    togBtn.addEventListener('click', function () {
+      if (!vidEl) return;
+      if (vidEl.paused) {
+        var p = vidEl.play();
+        if (p && p.catch) p.catch(function () {});
+        this.textContent = '暂停演示';
+      } else {
+        vidEl.pause();
+        this.textContent = '播放演示';
+      }
     });
     spdBtn.addEventListener('click', function () {
-      if (!animCtrl) return;
-      animCtrl.speed = animCtrl.speed < 0.9 ? 1.0 : 0.65;
-      this.textContent = animCtrl.speed < 0.9 ? '恢复 1.0x' : '慢放 0.65x';
+      if (!vidEl) return;
+      slowMode = !slowMode;
+      vidEl.playbackRate = slowMode ? 0.5 : 1.0;
+      this.textContent = slowMode ? '恢复 1.0x' : '0.5x 慢放';
     });
     var stepList = $('detail-step-list');
     if (stepList) {
       stepList.addEventListener('click', function (e) {
         var li = e.target.closest ? e.target.closest('.step-item') : null;
         if (!li) return;
-        var sIdx = +li.getAttribute('data-step-idx') || 0;
         stepList.querySelectorAll('.step-item').forEach(function (el) { el.classList.toggle('active', el === li); });
-        if (viewMode === 'svg') DG.setMoveFrame(host, move.id, sIdx);
       });
     }
     $('btn-toggle-master').addEventListener('click', function () {
@@ -490,7 +487,13 @@
     $('st-koujue').textContent = move.koujue;
 
     if (isNewMove) {
-      $('st-svg').innerHTML = renderArtPlate(move);
+      $('st-svg').innerHTML = renderArtPlate(move, true);
+      var sv = $('st-svg').querySelector('video');
+      if (sv) {
+        sv.playbackRate = 1 / getSpeedFactor();
+        var sp = sv.play();
+        if (sp && sp.catch) sp.catch(function () {});
+      }
       playBell('move');
       playVoice(move.id);
     } else {
@@ -821,7 +824,11 @@
     });
     $('btn-st-toggle').addEventListener('click', function () {
       prac.paused = !prac.paused;
-      if (prac.animCtrl) prac.animCtrl.paused = prac.paused;
+      var sv = $('st-svg') ? $('st-svg').querySelector('video') : null;
+      if (sv) {
+        if (prac.paused) sv.pause();
+        else { var p = sv.play(); if (p && p.catch) p.catch(function () {}); }
+      }
       this.textContent = prac.paused ? '继 续' : '暂 停';
     });
     $('btn-st-prev').addEventListener('click', function () {
