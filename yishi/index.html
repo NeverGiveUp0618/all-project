@@ -260,11 +260,25 @@
     </button>
   </nav>
 
+  <dialog id="atlas-viewer" class="atlas-viewer" aria-labelledby="atlas-viewer-title">
+    <div class="atlas-viewer-bar">
+      <strong id="atlas-viewer-title">医学图解</strong>
+      <div class="atlas-viewer-actions">
+        <button type="button" id="atlas-fit">适合宽度</button>
+        <button type="button" id="atlas-zoom">放大细节</button>
+        <button type="button" id="atlas-close" aria-label="关闭图谱">关闭</button>
+      </div>
+    </div>
+    <div class="atlas-viewer-stage" id="atlas-viewer-stage"><img id="atlas-viewer-img" alt=""></div>
+    <p class="atlas-viewer-note">AI医学示意图 · 非真实病例 · 不能仅凭图片诊断</p>
+  </dialog>
+
   <script src="../guard.js"></script>
   <script src="data.js"></script>
   <script src="tcm_data.js"></script>
   <script src="tools_data.js"></script>
   <script src="visuals.js"></script>
+  <script src="atlas-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

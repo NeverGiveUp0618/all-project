@@ -572,7 +572,7 @@ button, input { font-family: inherit; color: inherit; }
   border: 1px solid var(--line); background: var(--card-hi);
 }
 .vis-photo {
-  width: 100%; max-height: 320px; object-fit: cover; display: block;
+  width: 100%; height: auto; display: block;
 }
 .vis-photo-cap {
   position: absolute; right: 8px; bottom: 8px;
@@ -580,12 +580,53 @@ button, input { font-family: inherit; color: inherit; }
   background: rgba(8, 17, 21, 0.72); color: #eef5f3;
 }
 .tongue-photo {
-  width: 106px; height: 106px; object-fit: cover; display: block;
+  width: 100%; height: auto; display: block;
   border-radius: 10px; border: 1px solid var(--line);
 }
 .tcm-subbar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 10px; font-size: 12px; color: var(--ink-dim);
+}
+
+/* 全站图解保留完整比例，手机可点开放大，避免把标注裁成缩略图。 */
+.atlas-open {
+  position: relative; display: block; width: 100%; padding: 0;
+  border: 0; background: #fffaf2; cursor: zoom-in; text-align: left;
+  border-radius: 12px; overflow: hidden; color: #164f4c;
+}
+.atlas-open:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
+.atlas-image { display: block; width: 100%; height: auto; object-fit: contain; }
+.atlas-open-hint {
+  display: block; padding: 9px 12px; border-top: 1px solid #e4e8df;
+  background: #f6f5ec; text-align: center; font-size: 12px; color: #285b56;
+}
+.atlas-card .tcm-card-top { grid-template-columns: minmax(0, 1fr); }
+.atlas-card .atlas-open { width: 100%; }
+.atlas-viewer {
+  width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  margin: 0; padding: 0; border: 0; color: #eaf5ef; background: #132b2a;
+  overflow: hidden;
+}
+.atlas-viewer[open] { display: flex; flex-direction: column; }
+.atlas-viewer::backdrop { background: rgba(5, 16, 15, .85); }
+.atlas-viewer-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 16px; flex-shrink: 0; border-bottom: 1px solid #41605c;
+}
+.atlas-viewer-bar strong { font-size: 15px; overflow-wrap: anywhere; }
+.atlas-viewer-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.atlas-viewer-actions button {
+  border: 1px solid #64827c; border-radius: 8px; color: #f5fbf6;
+  background: #264b46; padding: 8px 10px; cursor: pointer; font-size: 12px;
+}
+.atlas-viewer-stage { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.atlas-viewer-stage img { width: 100%; height: auto; display: block; margin: 0 auto; }
+.atlas-viewer-stage.zoomed img { width: max(180%, 1000px); max-width: none; margin: 0; }
+.atlas-viewer-note { flex-shrink: 0; font-size: 11px; text-align: center; margin: 0; padding: 8px; }
+.atlas-load-error { padding: 18px; color: var(--ink-dim); text-align: center; }
+@media (max-width: 390px) {
+  .atlas-viewer-bar { align-items: flex-start; flex-direction: column; }
+  .atlas-viewer-actions { align-self: flex-end; }
 }
 .detail-nav-actions { display: flex; align-items: center; gap: 7px; }
 #btn-known.known {

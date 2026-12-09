@@ -1,0 +1,779 @@
+{
+  "date": "2026-12-09",
+  "count": 70,
+  "items": [
+    {
+      "id": "urticaria",
+      "name": "荨麻疹（风疹块）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "9dd170d27e08b6540e94e2e2d6096d2ef2dd3b95d84318429a59b5421e784c97",
+      "bytes": 249470
+    },
+    {
+      "id": "herpes_zoster",
+      "name": "带状疱疹（缠腰龙）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "05f4149c26684f886ee8f8fc66b83a87bfe19cc3a2dad48daf52d3398b1fda23",
+      "bytes": 168786
+    },
+    {
+      "id": "eczema",
+      "name": "湿疹 / 特应性皮炎",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "72d068b7d0baf2f710149f0805d3af50ddb08d06a56ddb40845712165436cbde",
+      "bytes": 196558
+    },
+    {
+      "id": "erysipelas",
+      "name": "丹毒 / 蜂窝织炎",
+      "group": "病症图谱",
+      "size": [
+        1216,
+        1293
+      ],
+      "sha256": "ed09bd68fefaa62d93e0b26b8361cbc9308dff4801f2e20246592a6d596d0b29",
+      "bytes": 211100,
+      "correction": "将丹毒累及层次修正为浅层真皮与浅表淋巴管"
+    },
+    {
+      "id": "folliculitis",
+      "name": "毛囊炎 / 疖肿（火疖子）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "3a18f72db4a1dd4d55a3b5a5a564a49edff3b2246f2387ca2c8153b93c5e124a",
+      "bytes": 273978
+    },
+    {
+      "id": "tinea_corporis",
+      "name": "体癣 / 股癣（真菌感染）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "728ebcac2338fc8c530a6545bdc7d63aba11a1b5c687f2ece856788a97ee134b",
+      "bytes": 201022
+    },
+    {
+      "id": "melanoma_abcde",
+      "name": "可疑恶变色素痣 / 黑色素瘤",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "a640783b5513f5586b77923ad45fd4757db47a01dcb389d639f95f60854a8e76",
+      "bytes": 331206
+    },
+    {
+      "id": "contact_dermatitis",
+      "name": "急性接触性皮炎",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "9d0fc9f8d1a6e890abb654bce5e9f90da74b517b809ddd59080a266f6062bc18",
+      "bytes": 248062
+    },
+    {
+      "id": "stroke",
+      "name": "急性脑卒中（中风）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "def525231711778d092fc8a854bad5bbe44571bfe1772a27c7e834f32805464b",
+      "bytes": 266302
+    },
+    {
+      "id": "glaucoma_acute",
+      "name": "急性闭角型青光眼",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "29d188a28b35c5766210bf19eb0d8ed65e7fc6f8d6dfa10525391b1bfac416d2",
+      "bytes": 261132
+    },
+    {
+      "id": "migraine",
+      "name": "偏头痛",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "73df92dc1afb095d44aefa64c3cada0bb3e86fb540d8d326892d266fe10a0e09",
+      "bytes": 231906
+    },
+    {
+      "id": "bells_palsy",
+      "name": "周围性面瘫（面神经炎）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "df7134a425ae1117a4e60dbd3b6fa18744590c6dab89ab5dbe22b1cfd36993b3",
+      "bytes": 226704
+    },
+    {
+      "id": "conjunctivitis",
+      "name": "急性结膜炎（红眼病）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "92edd5cce4c36151c08460de5ba3cdded2aed990b4a17b4e1bf2bf44016812dd",
+      "bytes": 256192
+    },
+    {
+      "id": "retinal_detachment",
+      "name": "视网膜脱离（拖久致盲）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "693be6807213acdc6887fc3a41903a03c2743cf27aedf3dd72780fb6f5ec330d",
+      "bytes": 274084
+    },
+    {
+      "id": "sudden_deafness",
+      "name": "突发性耳聋（72h 黄金窗）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "63d5674f5000d3d6023130b2b78ed90e8a01731894c0689694eee0e7b7897b24",
+      "bytes": 217430
+    },
+    {
+      "id": "bppv_vertigo",
+      "name": "耳石症（良性位置性眩晕）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "704e4f973e61fef0433b129c37ba33d12f32fef18f69cb5ed4052ac6dc460a98",
+      "bytes": 222478,
+      "correction": "删去流程说明，改为复位治疗请由专业人员指导"
+    },
+    {
+      "id": "epiglottitis",
+      "name": "急性会厌炎（致命喉痛）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "9c54ef9c4bebe74b27763106759d536e409315504598f5fde38828773a02f9ab",
+      "bytes": 268572
+    },
+    {
+      "id": "tonsillitis",
+      "name": "急性化脓性扁桃体炎",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "38c273054b9e1a9f6929751cf043f17dbcf7cca9131c2da5210a2204fdb374b4",
+      "bytes": 208578
+    },
+    {
+      "id": "pulpitis",
+      "name": "急性牙髓炎",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "f7b45b68c8c2497c966f4875e9edc021c75c41e034c59c2462c61100d1a2dfa4",
+      "bytes": 278700
+    },
+    {
+      "id": "persistent_ulcer",
+      "name": "经久不愈口腔溃疡（>2 周警报）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "fba198d997e67754808d630ff83ead930cd6cc82b92729d2cc2f9b1745d830ed",
+      "bytes": 201700
+    },
+    {
+      "id": "heart_attack",
+      "name": "急性心肌梗死 / 心绞痛",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "7389a1c39ba369e41ddec936c29a6d407de36fb1c5604b319900503a3770cff9",
+      "bytes": 288376
+    },
+    {
+      "id": "pneumothorax",
+      "name": "自发性气胸（肺破漏气）",
+      "group": "病症图谱",
+      "size": [
+        1216,
+        1293
+      ],
+      "sha256": "b40dbd24b9e938e7878f572d6d2c1581e93758134f77da49689a18424ae73c27",
+      "bytes": 258156
+    },
+    {
+      "id": "pneumonia",
+      "name": "肺炎",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "c0cebb400cb07ab24bb80257d25cb3774c88e68f2b772d69e7a727ef7e6918b5",
+      "bytes": 258102
+    },
+    {
+      "id": "gerd",
+      "name": "胃食管反流病（烧心）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "c6d9b10049d724e4a5eeff675ac8e2bc1625e9ba51f2b2a57386af05fe8464ed",
+      "bytes": 263276
+    },
+    {
+      "id": "aortic_dissection",
+      "name": "急性主动脉夹层（极危撕裂痛）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "71d1c19d2f8d30c46e23480c937e0e41d0c25733af772ba9774e1b34d6315ac8",
+      "bytes": 257744
+    },
+    {
+      "id": "myocarditis",
+      "name": "病毒性心肌炎（感冒后防暴发）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "95453e154052b8e2b74dc845e7ed9d3ddf73b1331f49bf3c6d4f925e615293c0",
+      "bytes": 277370
+    },
+    {
+      "id": "pulmonary_embolism",
+      "name": "急性肺栓塞",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "c9066b88a2b013707873e5d695e3e8fddc39b10339e7f162383294b059a0a289",
+      "bytes": 294316
+    },
+    {
+      "id": "appendicitis",
+      "name": "急性阑尾炎",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "0218dc69767d972c5a9d83d56fd52a6b691e15dbe4282a578ea623dc4d498e25",
+      "bytes": 272248
+    },
+    {
+      "id": "cholecystitis",
+      "name": "急性胆囊炎 / 胆绞痛",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "9d59486736ab06457e1161c57f47f1bb6580e9881beb35fe81135c99f34d96e8",
+      "bytes": 235678
+    },
+    {
+      "id": "pancreatitis",
+      "name": "急性胰腺炎",
+      "group": "病症图谱",
+      "size": [
+        1217,
+        1292
+      ],
+      "sha256": "77fe010b24ff376e08f07e60e52a2b5b3e2dab20ed8df7b3fefc3d4745c27e99",
+      "bytes": 258236
+    },
+    {
+      "id": "kidney_stone",
+      "name": "泌尿系结石（肾绞痛）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "418d257e86c10ab424a0d4ccdb759bc48e09aa7bb6a226418285786b571748c7",
+      "bytes": 178184
+    },
+    {
+      "id": "gastroenteritis",
+      "name": "急性胃肠炎",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "4820571dbbb377aff3f88cd43a501c4112d160d2ec960175096cc79195e38386",
+      "bytes": 227316
+    },
+    {
+      "id": "gi_bleeding",
+      "name": "上消化道出血（柏油黑便）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "df73067f97e61df92d70928c46ed9a422bd61c2f0dc1d967eb4eb2b6e156499e",
+      "bytes": 225512
+    },
+    {
+      "id": "ectopic_pregnancy",
+      "name": "宫外孕破裂 / 妇科急腹症",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "5eabb1fdf8bc899ab1e5e9c39f653cabe3b7a14fa6483b7e4a05e5741a8d54b9",
+      "bytes": 191910
+    },
+    {
+      "id": "bowel_obstruction",
+      "name": "急性肠梗阻（痛、吐、胀、闭）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "d06272f5ac7e8d005c16ff29bb3c161a92ab3875a71a96b6d089359e466ccc09",
+      "bytes": 247226
+    },
+    {
+      "id": "lumbar_disc",
+      "name": "腰椎间盘突出症",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "8177fe14948b5cbf0c8dc38e42a04defbe00882240030f7efee5aecf55b2d3ff",
+      "bytes": 292762
+    },
+    {
+      "id": "cervical_spondylosis",
+      "name": "颈椎病（神经根型 / 脊髓型）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "31f273823f8b885b5522da6adb31e3694581c739cb106a798ebbd9247aad7e7e",
+      "bytes": 277852
+    },
+    {
+      "id": "stiff_neck",
+      "name": "急性落枕 / 腰扭伤",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "0ceb7c245f5390b012b07f20e611faed273bd20de9a89a65e9a4070a16949720",
+      "bytes": 244784
+    },
+    {
+      "id": "rotator_cuff",
+      "name": "肩袖撕裂（极易误当肩周炎）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "e313237eb1cea75e8369a428fe4e728a94acc4493334e0eb0094017ea7059573",
+      "bytes": 271422
+    },
+    {
+      "id": "gout",
+      "name": "急性痛风性关节炎",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "d76d0b88a7cc5af38f061f86f728e551d1444f73a52a8ce2cfe8a27dfe8da90b",
+      "bytes": 231070
+    },
+    {
+      "id": "dvt",
+      "name": "下肢深静脉血栓（DVT）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "232df84159a7e7a2a9266157ad1186018e1d5ec62c8a24c938ed1f3811616287",
+      "bytes": 188164
+    },
+    {
+      "id": "tenosynovitis",
+      "name": "腱鞘炎（妈妈手 / 弹响指）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "24ac27fdb0d35c7a3ef744f4d6cfed99d50b00e307f9224d15baa12a0759355a",
+      "bytes": 249056
+    },
+    {
+      "id": "testicular_torsion",
+      "name": "睾丸扭转（6 小时黄金抢救窗）",
+      "group": "病症图谱",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "80ff3f6d6a0abe83ad4149e6e4db0fcf3d5bd62c91b57c4a757e52523c631dd5",
+      "bytes": 138800,
+      "correction": "抽象血流示意；静脉回流箭头向上、动脉供血箭头向下"
+    },
+    {
+      "id": "pad_claudication",
+      "name": "下肢动脉硬化闭塞（腿脚缺血）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "75301eaac9ef9d25367b6478326fdaa9963228b33096cdd07f73544372517fb5",
+      "bytes": 247752
+    },
+    {
+      "id": "anaphylaxis",
+      "name": "严重过敏反应 / 过敏性休克",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "3ae216887c3dd479c25696b75e3a5848323ee8235d8ce095a47a4c5da3481249",
+      "bytes": 257370
+    },
+    {
+      "id": "hypoglycemia",
+      "name": "急性低血糖",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "4bece1c928ac68ca7168531db5ad1052d580bd9340114bfd5c891da7f169cfc0",
+      "bytes": 265196
+    },
+    {
+      "id": "flu_vs_cold",
+      "name": "流行性感冒（甲流/乙流）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "4c8c9b423d7b051ba5eb635c2f1e3a5a8b011663e0bd45d4030b73df19b7c19e",
+      "bytes": 298042
+    },
+    {
+      "id": "hypertensive_crisis",
+      "name": "高血压急症",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "ca3cf1c13f49995ad2306302a6669f4217b10ae5d2f5e46b720bbfef180448cb",
+      "bytes": 225688
+    },
+    {
+      "id": "dka_crisis",
+      "name": "糖尿病酮症酸中毒（DKA）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "0777449a11c00ee4fa83fe029e6817b3a1265a472f92945be0979290334d387f",
+      "bytes": 254754
+    },
+    {
+      "id": "heatstroke",
+      "name": "热射病（致命重症中暑）",
+      "group": "病症图谱",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "9229ea3a2c80988344a723c59c80256458e68958cec20edd41a29383aa923466",
+      "bytes": 262834
+    },
+    {
+      "id": "tongue_thin_white",
+      "name": "淡红舌 · 薄白苔（健康基准）",
+      "group": "舌象图鉴",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "51158c2ed5e6561374b06e1eee44c868645ae40994d849b0712aca5ea0820fa2",
+      "bytes": 179510
+    },
+    {
+      "id": "tongue_pale",
+      "name": "淡白舌（血虚 / 阳虚）",
+      "group": "舌象图鉴",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "831e141c409f0c0b791005d7abb3ac0c6e82f51e8f856addc84627b716a0ede3",
+      "bytes": 162450
+    },
+    {
+      "id": "tongue_teeth",
+      "name": "胖大齿痕舌（脾虚湿盛）",
+      "group": "舌象图鉴",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "49dacbfae7284b882c70af668bc1f01b7612893d18ed66b3f58a3fc23c3f45b1",
+      "bytes": 155944
+    },
+    {
+      "id": "tongue_crimson",
+      "name": "红绛舌 / 舌尖红刺（内热 / 阴虚火旺）",
+      "group": "舌象图鉴",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "b74b34643261fcfdf4e02d5f9d325c7841629226ed97388f4764ed48a76aa585",
+      "bytes": 181496
+    },
+    {
+      "id": "tongue_cracked",
+      "name": "裂纹舌（阴血亏虚 / 津液不足）",
+      "group": "舌象图鉴",
+      "size": [
+        1216,
+        1293
+      ],
+      "sha256": "1008fea897caf134d62d664d3da249654a7c77fa3ad07cebb61f68e618090eb1",
+      "bytes": 184652
+    },
+    {
+      "id": "tongue_yellow_greasy",
+      "name": "黄腻苔（湿热内蕴 / 积食化热）",
+      "group": "舌象图鉴",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "f7db00b70211ba8549a1574376e14f36d1ebb3a550b560e958f9c2d647007e4e",
+      "bytes": 176356
+    },
+    {
+      "id": "tongue_white_greasy",
+      "name": "白厚腻苔（寒湿困脾 / 痰湿停聚）",
+      "group": "舌象图鉴",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "6f10f1326c7c42c2b12dd925e06b846058b1b85e2203de60a319bd1e54dcc57d",
+      "bytes": 158920
+    },
+    {
+      "id": "tongue_purple_stasis",
+      "name": "紫暗舌 / 瘀斑舌（气滞血瘀）",
+      "group": "舌象图鉴",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "ca260940ed93de57d0198a8f141eb19f703a257d9b22a86edd6ac27a081db7ac",
+      "bytes": 202888
+    },
+    {
+      "id": "acu_hegu",
+      "name": "合谷穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "742057c37dbcf60960f258e3f0c8c6ef44cd7f4f3d6eb1024f823d43619b218c",
+      "bytes": 142576
+    },
+    {
+      "id": "acu_neiguan",
+      "name": "内关穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "78f78dbac71afe513c25c108dd93b27ed6b0888de2086af2f46ab3e2baf065eb",
+      "bytes": 157384
+    },
+    {
+      "id": "acu_zusanli",
+      "name": "足三里",
+      "group": "穴位定位",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "9e208182cb4c797e9b165de9ba910f1f03fae9479b1275da439e2ea7f7c74319",
+      "bytes": 184116
+    },
+    {
+      "id": "acu_taichong",
+      "name": "太冲穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "9d6bc11253c1a39cd1433b38f17dad37f0503b4a76d9ea0fa01add26b7da8ac0",
+      "bytes": 160262
+    },
+    {
+      "id": "acu_fengchi",
+      "name": "风池穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "a0cdeea079d56c31ef9d8fc3be12133834241cf79c90ec660a95f80ca723d981",
+      "bytes": 206162
+    },
+    {
+      "id": "acu_taiyang",
+      "name": "太阳穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "33be0c639f847e1965a3d3a8211f60b90f9f3ecace1cfa05a8fc83e4065442a4",
+      "bytes": 191854
+    },
+    {
+      "id": "acu_yingxiang",
+      "name": "迎香穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "12a800ec655ae1a7f71870ea7859ed4d9af2070a6032beaad8383a63ccfb1bba",
+      "bytes": 155366
+    },
+    {
+      "id": "acu_danzhong",
+      "name": "膻中穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "850f6889a7e51f602af9a35cc774d09781fcdf5a69db179fb66faae7b0a81836",
+      "bytes": 219588
+    },
+    {
+      "id": "acu_zhongwan",
+      "name": "中脘穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "5042eec7c6501ddcdb156a30f298c3f4bc383bc35c121f81575cf214bfd257ec",
+      "bytes": 255108
+    },
+    {
+      "id": "acu_weizhong",
+      "name": "委中穴",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "088e94d283ffc2b462eeac97a659d152b655a6763059d2ddddded15da7784497",
+      "bytes": 194744
+    },
+    {
+      "id": "acu_sanyinjiao",
+      "name": "三阴交",
+      "group": "穴位定位",
+      "size": [
+        1199,
+        1312
+      ],
+      "sha256": "8e375a5fdf8e9fb37ff90d6996460a765dd7eb56d586d3cd8d8801503071dd37",
+      "bytes": 169712
+    },
+    {
+      "id": "acu_yongquan",
+      "name": "涌泉穴",
+      "group": "穴位定位",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "4adc56dd6ff180b96c5d1ce6fbdf5e6015937e5cd35bb8df1371629e57a19478",
+      "bytes": 137668
+    }
+  ]
+}

@@ -12,6 +12,7 @@ const dataJs = fs.readFileSync(path.join(dir, 'data.js'), 'utf8');
 const tcmJs = fs.readFileSync(path.join(dir, 'tcm_data.js'), 'utf8');
 const toolsJs = fs.readFileSync(path.join(dir, 'tools_data.js'), 'utf8');
 const visJs = fs.readFileSync(path.join(dir, 'visuals.js'), 'utf8');
+const atlasJs = fs.readFileSync(path.join(dir, 'atlas-data.js'), 'utf8');
 const appJs = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
 
 let pass = 0, fail = 0;
@@ -26,6 +27,7 @@ const inlined = html
   .replace('<script src="tcm_data.js"></script>', `<script>${tcmJs}</script>`)
   .replace('<script src="tools_data.js"></script>', `<script>${toolsJs}</script>`)
   .replace('<script src="visuals.js"></script>', `<script>${visJs}</script>`)
+  .replace('<script src="atlas-data.js"></script>', `<script>${atlasJs}</script>`)
   .replace('<script src="app.js"></script>', `<script>${appJs}</script>`);
 
 const dom = new JSDOM(inlined, {
@@ -84,9 +86,15 @@ setTimeout(() => {
      '详情页清晰展示挂号科室、西医病名与中医称谓');
   ok(detTxt.includes('中医辨证与日常调护') && detTxt.includes('血海'), '详情页展示中医辨证要点、食疗与穴位调护');
   ok(d.querySelectorAll('#detail-content .rel-pill').length >= 2, '详情页支持易混病症一键直跳对照');
-  ok(d.querySelector('#detail-content .vis-photo') !== null, '体表可见病症默认展示 A100 写实临床科普图');
-  d.querySelector('[data-toggle-vis]').click();
-  ok(d.querySelector('#detail-content .vis-svg') !== null, '详情页可一键切换回简明要点 SVG 图谱');
+  ok(d.querySelector('#detail-content .vis-photo').getAttribute('src').startsWith('atlas/urticaria.webp'), '病症详情展示对应的新版医学图解');
+  d.querySelector('#detail-content .atlas-open').click();
+  ok(d.getElementById('atlas-viewer').open && d.getElementById('atlas-viewer-img').getAttribute('src').startsWith('atlas/urticaria.webp'), '点开图谱弹出当前病症的大图');
+  d.getElementById('atlas-zoom').click();
+  ok(d.getElementById('atlas-viewer-stage').classList.contains('zoomed'), '大图支持放大细节');
+  d.getElementById('atlas-fit').click();
+  ok(!d.getElementById('atlas-viewer-stage').classList.contains('zoomed'), '可恢复适合屏幕显示');
+  w.dispatchEvent(new w.PopStateEvent('popstate', { state: { view: 'view-detail', diseaseId: 'urticaria' } }));
+  ok(!d.getElementById('atlas-viewer').open && d.getElementById('view-detail').classList.contains('active'), '返回关闭大图并留在病症详情');
   let stBefore = JSON.parse(w.localStorage.getItem('yishi_study_v1') || '{}');
   ok(!stBefore.viewed || !stBefore.viewed.urticaria, '仅打开详情页不自动计入已识（须手动标注）');
   d.getElementById('btn-known').click();
@@ -113,13 +121,14 @@ setTimeout(() => {
   // 中医实用速查专区（舌诊8 / 穴位12 / 九体质18题）
   d.querySelector('.tab[data-tab="tcm"]').click();
   ok(d.getElementById('view-tcm').classList.contains('active'), '切入中医实用速查专区');
-  ok(d.querySelectorAll('#tcm-stage .tongue-photo').length === 8, '舌诊图鉴默认展示全部 8 张写实舌象 WebP 图');
-  d.querySelector('[data-toggle-tongue]').click();
-  ok(d.querySelectorAll('#tcm-stage .tongue-svg').length === 8, '舌诊图鉴支持一键切换回 8 种简明 SVG 示意图');
-  const artFiles = fs.readdirSync(path.join(dir, 'art')).filter(f => f.endsWith('.webp'));
-  ok(artFiles.length === 20, `yishi/art/ 目录齐全存在全部 ${artFiles.length} 张审定写实 WebP 图`);
+  ok(d.querySelectorAll('#tcm-stage .tongue-photo').length === 8, '舌诊图鉴展示全部8张新版舌象图解');
+  ok([...d.querySelectorAll('#tcm-stage .tongue-photo')].every(img => img.getAttribute('src').startsWith('atlas/tongue_')), '舌象全部引用新版图解路径');
+  const atlasIds = list.map(x => x.id).concat(w.YISHI_TCM.TONGUE_ATLAS.map(x => 'tongue_' + x.id), w.YISHI_TCM.ACUPOINTS.map(x => 'acu_' + x.id));
+  ok(atlasIds.length === 70 && new Set(atlasIds).size === 70 && atlasIds.every(id => fs.existsSync(path.join(dir, 'atlas', id + '.webp'))), '70张独立图谱文件全部齐全、无重名遗漏');
+  ok(Object.keys(w.YISHI_ATLAS).length === 70 && atlasIds.every(id => w.YISHI_ATLAS[id] && w.YISHI_ATLAS[id].every(n => Number.isInteger(n) && n >= 1000)), '70张图谱有独立原始尺寸，预留正确比例避免加载跳动');
+  ok(!/art\//.test(appJs), '页面不再引用旧版图片');
   d.querySelector('[data-tcm-tab="acupoint"]').click();
-  ok(d.querySelectorAll('#tcm-stage .acu-svg').length === 12, '家庭穴位渲染全部 12 个穴位定位图');
+  ok(d.querySelectorAll('#tcm-stage .acu-photo').length === 12 && w.YISHI_TCM.ACUPOINTS.every(a => d.querySelector('#tcm-stage img[src^="atlas/acu_' + a.id + '.webp"]')), '12个穴位分别展示独立定位图，不再共用部位图');
   d.querySelector('[data-tcm-tab="const"]').click();
   for (let i = 0; i < 18; i++) d.querySelector('[data-const-ans="2"]').click();
   ok(d.getElementById('tcm-stage').textContent.includes('你的主导体质倾向'), '九体质 18 题自测完整走通并出调养建议');
@@ -149,6 +158,17 @@ setTimeout(() => {
   ok(d.getElementById('view-detail').classList.contains('active') && mockY === 0, '进入详情页从顶部 0 开始显示');
   d.getElementById('btn-back-list').click();
   ok(d.getElementById('view-urgent').classList.contains('active') && mockY === 640, '返回列表精准停在进去时的滚动位置 (640px)');
+
+  const openedSources = new Set();
+  list.forEach(item => {
+    const entry = d.createElement('button');
+    entry.setAttribute('data-open-disease', item.id);
+    d.body.appendChild(entry); entry.click(); entry.remove();
+    const img = d.querySelector('#detail-content .atlas-image');
+    if (img && img.getAttribute('src').startsWith('atlas/' + item.id + '.webp')) openedSources.add(item.id);
+  });
+  ok(openedSources.size === 50, '逐项打开50种病症，每页均匹配自己的新版图谱');
+  ok(!/max-height:\s*320px/.test(css) && /\.atlas-image[^}]*height:\s*auto/.test(css), '完整比例显示图谱，避免旧版定高裁图');
 
   dom.window.close();
   console.log(`\n${fail ? '✗' : '✓'} 通过 ${pass} 项，失败 ${fail} 项`);

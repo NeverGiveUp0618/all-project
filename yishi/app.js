@@ -42,17 +42,20 @@
 
   /* 中医专区运行时状态 */
   var activeTcmTab = 'tongue';
-  var tonguePhotoMode = true;
   var constIdx = 0;
   var constScores = {};
 
-  /* 经人工逐张审图过关的 12 种体表病症写实临床科普图（总计 20 张含 8 舌象） */
-  var PHOTO_DISEASES = {
-    urticaria: 1, herpes_zoster: 1, eczema: 1, erysipelas: 1,
-    folliculitis: 1, tinea_corporis: 1, melanoma_abcde: 1, contact_dermatitis: 1,
-    conjunctivitis: 1, gout: 1, dvt: 1, pad_claudication: 1
-  };
-  var detailUseSvg = false;
+  /* 每症独立医学图解；图片与学习记录分别管理。 */
+  var ATLAS_VERSION = 'atlas-v1';
+
+  function atlasImage(id, title, extraClass, eager) {
+    var src = 'atlas/' + id + '.webp?v=' + ATLAS_VERSION;
+    var size = window.YISHI_ATLAS && window.YISHI_ATLAS[id];
+    var dimensions = size ? ' width="' + size[0] + '" height="' + size[1] + '"' : '';
+    return '<button type="button" class="atlas-open" data-atlas-src="' + src + '" data-atlas-title="' + title + '" aria-label="放大查看：' + title + '">' +
+      '<img class="atlas-image ' + (extraClass || '') + '" src="' + src + '"' + dimensions + ' alt="' + title + '医学图解：特征、位置与放大细节" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="' + (eager ? 'sync' : 'async') + '">' +
+      '<span class="atlas-open-hint">点开放大 · 查看细节</span></button>';
+  }
 
   /* 快测运行时状态 */
   var quizSession = null;
@@ -240,9 +243,8 @@
   }
 
   /* ===== 二、病症详情页（含写实临床图切换 + 手动标已识 + 易混直跳 + 中医辨证调护） ===== */
-  function openDisease(id, push, keepVisualMode) {
+  function openDisease(id, push) {
     var d = getDisease(id);
-    if (!keepVisualMode) detailUseSvg = false;
     currentDiseaseId = d.id;
     var lvl = DATA.LEVELS[d.level] || DATA.LEVELS.green;
     var known = !!(state.viewed && state.viewed[d.id]);
@@ -276,22 +278,8 @@
         '</div></div>';
     }
 
-    var hasPhoto = !!PHOTO_DISEASES[d.id];
-    var visHtml = '';
-    if (hasPhoto && !detailUseSvg) {
-      visHtml = '<div class="vis-bar">' +
-          '<span class="vis-mode-note">写实临床参考图（AI 科普示意）</span>' +
-          '<button type="button" class="vis-toggle-btn" data-toggle-vis="1">切简明要点图</button>' +
-        '</div>' +
-        '<div class="vis-photo-box">' +
-          '<img class="vis-photo" src="art/' + d.id + '.webp?v=74" alt="' + d.name + '临床特征写实科普图" loading="eager">' +
-          '<span class="vis-photo-cap">科普示意 · 仅供参考</span>' +
-        '</div>';
-    } else {
-      visHtml = (hasPhoto
-        ? '<div class="vis-bar"><span class="vis-mode-note">临床特征简明要点图</span><button type="button" class="vis-toggle-btn" data-toggle-vis="1">切写实参考图</button></div>'
-        : '') + VIS.renderDiseaseVisual(d.visual, d.name);
-    }
+    var visHtml = '<div class="vis-bar"><span class="vis-mode-note">医学图解 · 特征与细节</span></div>' +
+      '<div class="vis-photo-box">' + atlasImage(d.id, d.name, 'vis-photo', true) + '</div>';
 
     $('detail-content').innerHTML =
       '<div class="det-head">' +
@@ -406,15 +394,10 @@
     });
     var stage = $('tcm-stage');
     if (activeTcmTab === 'tongue') {
-      stage.innerHTML = '<div class="tcm-subbar">' +
-          '<span>' + (tonguePhotoMode ? '当前：写实舌象参考（AI 科普示意）' : '当前：简明舌象示意图') + '</span>' +
-          '<button type="button" class="vis-toggle-btn" data-toggle-tongue="1">' + (tonguePhotoMode ? '切简明示意图' : '切写实舌象图') + '</button>' +
-        '</div>' +
+      stage.innerHTML = '<div class="tcm-subbar"><span>舌象图解 · 分清舌质与舌苔 · 点开放大</span></div>' +
         '<div class="tongue-grid">' + TCM.TONGUE_ATLAS.map(function (t) {
-        var imgPart = tonguePhotoMode
-          ? '<img class="tongue-photo" src="art/tongue_' + t.id + '.webp?v=74" alt="' + t.name + '" loading="lazy">'
-          : VIS.renderTongueSVG(t.id);
-        return '<div class="tcm-card">' +
+        var imgPart = atlasImage('tongue_' + t.id, t.name, 'tongue-photo', false);
+        return '<div class="tcm-card atlas-card">' +
           '<div class="tcm-card-top">' +
             imgPart +
             '<div><span class="tcm-tag">' + t.tag + '</span><h3>' + t.name + '</h3><div class="tcm-meta"><div><b>舌象特征：</b>' + t.look + '</div></div></div>' +
@@ -431,9 +414,9 @@
 
     if (activeTcmTab === 'acupoint') {
       stage.innerHTML = '<div class="acu-grid">' + TCM.ACUPOINTS.map(function (a) {
-        return '<div class="tcm-card">' +
+        return '<div class="tcm-card atlas-card">' +
           '<div class="tcm-card-top">' +
-            VIS.renderAcupointSVG(a.zone) +
+            atlasImage('acu_' + a.id, a.name + '定位图', 'acu-photo', false) +
             '<div><span class="tcm-tag">' + a.region + '</span><h3>' + a.name + '</h3><div class="tcm-meta"><div><b>通俗取穴：</b>' + a.locate + '</div></div></div>' +
           '</div>' +
           '<div class="tcm-meta">' +
@@ -612,6 +595,35 @@
 
   /* ===== 八、事件绑定 ===== */
   function bindEvents() {
+    var viewer = $('atlas-viewer');
+    var viewerImg = $('atlas-viewer-img');
+    var viewerStage = $('atlas-viewer-stage');
+    function closeAtlas() {
+      if (history.state && history.state.atlas) history.back();
+      else if (viewer.open) {
+        if (viewer.close) viewer.close();
+        else viewer.removeAttribute('open');
+      }
+    }
+    function resetAtlasZoom() {
+      viewerStage.classList.remove('zoomed');
+      viewerStage.scrollTop = 0;
+      viewerStage.scrollLeft = 0;
+    }
+    $('atlas-close').addEventListener('click', closeAtlas);
+    $('atlas-fit').addEventListener('click', resetAtlasZoom);
+    $('atlas-zoom').addEventListener('click', function () {
+      viewerStage.classList.add('zoomed');
+    });
+    viewer.addEventListener('cancel', function (e) { e.preventDefault(); closeAtlas(); });
+    document.addEventListener('error', function (e) {
+      if (e.target.classList && e.target.classList.contains('atlas-image')) {
+        var button = e.target.closest('.atlas-open');
+        if (button) {
+          button.innerHTML = '<span class="atlas-load-error">图谱暂未加载成功，点此重试查看大图</span>';
+        }
+      }
+    }, true);
     $('btn-theme').addEventListener('click', function () {
       var cur = document.documentElement.getAttribute('data-theme') || 'light';
       applyTheme(cur === 'dark' ? 'light' : 'dark');
@@ -631,6 +643,19 @@
     });
 
     document.addEventListener('click', function (e) {
+      var atlas = e.target.closest ? e.target.closest('[data-atlas-src]') : null;
+      if (atlas) {
+        viewerImg.src = atlas.getAttribute('data-atlas-src');
+        viewerImg.alt = atlas.getAttribute('data-atlas-title') + '医学图解';
+        $('atlas-viewer-title').textContent = atlas.getAttribute('data-atlas-title');
+        resetAtlasZoom();
+        if (typeof viewer.showModal === 'function') viewer.showModal();
+        else viewer.setAttribute('open', '');
+        try {
+          history.pushState(Object.assign({}, history.state || {}, { atlas: true }), '');
+        } catch (err) {}
+        return;
+      }
       var hq = e.target.closest ? e.target.closest('[data-hot-q]') : null;
       if (hq) {
         searchQuery = hq.getAttribute('data-hot-q') || '';
@@ -702,18 +727,6 @@
         triageTree = null;
         triageStack = [];
         renderTriage();
-        return;
-      }
-
-      if (e.target.closest && e.target.closest('[data-toggle-vis]') && currentDiseaseId) {
-        detailUseSvg = !detailUseSvg;
-        openDisease(currentDiseaseId, false, true);
-        return;
-      }
-
-      if (e.target.closest && e.target.closest('[data-toggle-tongue]')) {
-        tonguePhotoMode = !tonguePhotoMode;
-        renderTcmView();
         return;
       }
 
@@ -854,7 +867,16 @@
     });
 
     window.addEventListener('popstate', function (e) {
+      var wasAtlasOpen = viewer.open;
+      if (viewer.open) {
+        if (viewer.close) viewer.close();
+        else viewer.removeAttribute('open');
+      }
       var st = e.state;
+      // 从大图返回只关闭弹层，保留原页及其滚动位置。
+      var activeView = document.querySelector('.view.active');
+      if (wasAtlasOpen && st && !st.atlas && activeView && activeView.id === st.view &&
+          (st.view !== 'view-detail' || st.diseaseId === currentDiseaseId)) return;
       if (!st || !st.view) {
         showView('view-body', false, null, true);
         return;

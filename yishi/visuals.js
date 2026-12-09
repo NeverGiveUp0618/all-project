@@ -116,7 +116,7 @@
 
       /* 2. 带状疱疹：严格单侧不过中线 */
       case 'skin_zoster':
-        return frame('特征图谱：单侧神经带状水疱（绝不过中线）',
+        return frame('特征图谱：单侧神经带状水疱（通常不过中线）',
           torsoBase(130) +
           '<line x1="130" y1="64" x2="130" y2="184" stroke="var(--jade)" stroke-width="1.6" stroke-dasharray="4 4"/>' +
           '<text x="130" y="194" text-anchor="middle" class="vis-tiny">身体正中线（界限）</text>' +
@@ -131,7 +131,7 @@
           '<text x="196" y="88" class="vis-sub-red">1. 先痛后出疹</text>' +
           '<text x="196" y="106" class="vis-small">轻触表皮像针扎、火烧</text>' +
           '<text x="196" y="132" class="vis-sub-jade">2. 成簇透明小水疱</text>' +
-          '<text x="196" y="150" class="vis-small">只长左或右半边，不过中线</text>' +
+          '<text x="196" y="150" class="vis-small">常见于单侧，通常不过中线</text>' +
           '<text x="196" y="174" class="vis-small">出疹 72h 内抗病毒最关键</text>', '');
 
       /* 3. 湿疹 */
