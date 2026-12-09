@@ -11,6 +11,26 @@
   var currentTab = 'books';
   var currentBook = 'jingang';
   var currentMoveId = null;
+  var prevDetailSource = 'view-volume';
+  var scrollPos = {};
+
+  function getScrollTop() {
+    return window.scrollY || window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || (document.body && document.body.scrollTop) || 0;
+  }
+
+  function viewScrollKey(viewId) {
+    if (viewId === 'view-volume' || viewId === 'view-scroll') return viewId + ':' + currentBook;
+    return viewId;
+  }
+
+  function applyScroll(y) {
+    try { window.scrollTo(0, y); } catch (e) {}
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        try { window.scrollTo(0, y); } catch (e) {}
+      });
+    }
+  }
 
   /* 行功台状态 */
   var prac = {
@@ -117,8 +137,12 @@
     });
   }
 
-  /* ===== 视图与 History 路由（支持全面屏手势逐层返回） ===== */
-  function showView(viewId, push, extra) {
+  /* ===== 视图与 History 路由（支持全面屏手势逐层返回 + 滚动位置记忆恢复） ===== */
+  function showView(viewId, push, extra, restoreScroll) {
+    var curActive = document.querySelector('.view.active');
+    if (curActive && curActive.id && curActive.id !== viewId) {
+      scrollPos[viewScrollKey(curActive.id)] = getScrollTop();
+    }
     /* 铁闸兜底：只要离开行功台（无论按钮、底栏还是手势返回），立刻停表停语音释放常亮 */
     if (viewId !== 'view-practice' && prac.running) {
       endPracticeResources();
@@ -136,7 +160,11 @@
     for (var j = 0; j < tabs.length; j++) {
       tabs[j].classList.toggle('active', tabs[j].getAttribute('data-tab') === tabName);
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    var keepSelfScroll = !!(curActive && curActive.id === viewId);
+    if (!keepSelfScroll) {
+      var targetY = restoreScroll ? (scrollPos[viewScrollKey(viewId)] || 0) : 0;
+      applyScroll(targetY);
+    }
     if (push) {
       try {
         history.pushState(Object.assign({ view: viewId, book: currentBook, moveId: currentMoveId }, extra || {}), '');
@@ -152,9 +180,13 @@
     if (el2) el2.textContent = csM ? ('已精修 ' + csM + ' / 8 式') : '共 8 式秘笈';
   }
 
-  function openBookVolume(bookKey, push) {
+  function openBookVolume(bookKey, push, restoreScroll) {
+    if (!restoreScroll) {
+      var curA = document.querySelector('.view.active');
+      if (curA && curA.id && curA.id !== 'view-volume') scrollPos[viewScrollKey(curA.id)] = getScrollTop();
+    }
     renderBookList(bookKey);
-    showView('view-volume', push !== false, { book: currentBook });
+    showView('view-volume', push !== false, { book: currentBook }, !!restoreScroll);
   }
 
   function renderArtPlate(move, withVideo) {
@@ -168,7 +200,11 @@
     '</div>';
   }
 
-  function openScrollOverview(bookKey, push) {
+  function openScrollOverview(bookKey, push, restoreScroll) {
+    if (!restoreScroll) {
+      var curA = document.querySelector('.view.active');
+      if (curA && curA.id && curA.id !== 'view-scroll') scrollPos[viewScrollKey(curA.id)] = getScrollTop();
+    }
     currentBook = bookKey === 'changshou' ? 'changshou' : 'jingang';
     var book = DATA.books[currentBook];
     $('scroll-title').textContent = book.title + ' · 全卷一屏图谱';
@@ -179,7 +215,7 @@
         '<span class="sc-nm">' + m.short + '</span>' +
       '</button>';
     }).join('');
-    showView('view-scroll', push !== false, { book: currentBook });
+    showView('view-scroll', push !== false, { book: currentBook }, !!restoreScroll);
   }
 
   /* ===== 卷册与招式目录 ===== */
@@ -220,6 +256,11 @@
 
   /* ===== 招式秘笈详情页 ===== */
   function openMoveDetail(moveId, push) {
+    var curA = document.querySelector('.view.active');
+    if (curA && curA.id && curA.id !== 'view-detail') {
+      prevDetailSource = curA.id;
+      scrollPos[viewScrollKey(curA.id)] = getScrollTop();
+    }
     var move = getMoveById(moveId);
     currentMoveId = move.id;
     currentBook = move.book;
@@ -711,13 +752,13 @@
     });
     $('btn-back-cover').addEventListener('click', function () {
       updateCoverStats();
-      showView('view-books', true);
+      showView('view-books', true, null, true);
     });
     $('btn-open-scroll').addEventListener('click', function () {
       openScrollOverview(currentBook, true);
     });
     $('btn-scroll-back').addEventListener('click', function () {
-      openBookVolume(currentBook, true);
+      openBookVolume(currentBook, true, true);
     });
     $('btn-scroll-switch').addEventListener('click', function () {
       openScrollOverview(currentBook === 'jingang' ? 'changshou' : 'jingang', false);
@@ -738,7 +779,13 @@
 
     /* 详情页返回与上下翻页 */
     $('btn-back-books').addEventListener('click', function () {
-      openBookVolume(currentBook, true);
+      if (prevDetailSource === 'view-scroll') openScrollOverview(currentBook, true, true);
+      else if (prevDetailSource === 'view-meridian' || prevDetailSource === 'view-record') {
+        if (prevDetailSource === 'view-record') renderRecord();
+        showView(prevDetailSource, true, null, true);
+      } else {
+        openBookVolume(currentBook, true, true);
+      }
     });
     $('btn-prev-move').addEventListener('click', function () {
       var t = this.dataset.target;
@@ -918,25 +965,26 @@
         $('prac-stage').hidden = true;
         $('prac-setup').hidden = false;
         renderBookList(currentBook);
-        showView('view-books', false);
+        showView('view-books', false, null, true);
         return;
       }
       if (st.view === 'view-detail' && st.moveId) {
         openMoveDetail(st.moveId, false);
       } else if (st.view === 'view-volume') {
-        openBookVolume(st.book || currentBook, false);
+        openBookVolume(st.book || currentBook, false, true);
       } else if (st.view === 'view-scroll') {
-        openScrollOverview(st.book || currentBook, false);
+        openScrollOverview(st.book || currentBook, false, true);
       } else {
         if (st.view === 'view-record') renderRecord();
         if (st.view === 'view-books') updateCoverStats();
-        showView(st.view, false);
+        showView(st.view, false, null, true);
       }
     });
   }
 
   /* ===== 启动 ===== */
   function boot() {
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     initTheme();
     try {
       var sv = localStorage.getItem('jingang_voice_v1');

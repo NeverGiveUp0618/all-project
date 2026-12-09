@@ -35,7 +35,9 @@ const dom = new JSDOM(inlined, {
 });
 const w = dom.window;
 const d = w.document;
-w.scrollTo = () => {};
+let mockY = 0;
+Object.defineProperty(w, 'scrollY', { get: () => mockY, configurable: true });
+w.scrollTo = (x, y) => { mockY = typeof x === 'object' ? (x.top || 0) : (y || 0); };
 
 setTimeout(() => {
   const list = w.YISHI_DATA.DISEASES;
@@ -140,6 +142,13 @@ setTimeout(() => {
   d.querySelector('.tab[data-tab="body"]').click();
   d.querySelector('[data-jump-tab="urgent"]').click();
   ok(d.querySelectorAll('#urgent-grid .dcard').length === 21, '急诊红牌墙汇总全部 21 项致命急症');
+
+  // 滚动位置恢复：列表滚到 640 → 点进详情归 0 → 返回列表精准恢复 640
+  mockY = 640;
+  d.querySelector('#urgent-grid .dcard').click();
+  ok(d.getElementById('view-detail').classList.contains('active') && mockY === 0, '进入详情页从顶部 0 开始显示');
+  d.getElementById('btn-back-list').click();
+  ok(d.getElementById('view-urgent').classList.contains('active') && mockY === 640, '返回列表精准停在进去时的滚动位置 (640px)');
 
   dom.window.close();
   console.log(`\n${fail ? '✗' : '✓'} 通过 ${pass} 项，失败 ${fail} 项`);

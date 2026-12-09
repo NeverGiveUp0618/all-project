@@ -32,7 +32,9 @@ const dom = new JSDOM(inlined, {
 });
 const w = dom.window;
 const d = w.document;
-w.scrollTo = () => {};
+let mockY = 0;
+Object.defineProperty(w, 'scrollY', { get: () => mockY, configurable: true });
+w.scrollTo = (x, y) => { mockY = typeof x === 'object' ? (x.top || 0) : (y || 0); };
 
 setTimeout(() => {
   console.log('\n== 数据与18幅古籍图谱 ==');
@@ -114,6 +116,15 @@ setTimeout(() => {
   d.querySelector('#log-list [data-del-log="0"]').click();
   st = JSON.parse(w.localStorage.getItem('jingang_practice_v1'));
   ok(st.sessions === 0 && st.logs.length === 0, '手动删除撤销行功记录正常');
+
+  // 滚动位置恢复：卷册目录滚到 520 → 点进招式详情归 0 → 返回目录精准恢复 520
+  d.querySelector('.tab[data-tab="books"]').click();
+  d.querySelector('[data-open-book="jingang"]').click();
+  mockY = 520;
+  d.querySelector('#moves-grid .move-card').click();
+  ok(d.getElementById('view-detail').classList.contains('active') && mockY === 0, '金刚长寿进入招式详情页从顶部 0 显示');
+  d.getElementById('btn-back-books').click();
+  ok(d.getElementById('view-volume').classList.contains('active') && mockY === 520, '金刚长寿返回目录精准恢复进去时的滚动位置 (520px)');
 
   dom.window.close();
   console.log(`\n${fail ? '✗' : '✓'} 通过 ${pass} 项，失败 ${fail} 项`);

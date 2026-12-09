@@ -16,6 +16,25 @@
   var currentDiseaseId = null;
   var prevListView = 'view-body';
   var openPkIdx = 0;
+  var scrollPos = {};
+
+  function getScrollTop() {
+    return window.scrollY || window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || (document.body && document.body.scrollTop) || 0;
+  }
+
+  function viewScrollKey(viewId) {
+    if (viewId === 'view-zone') return 'view-zone:' + activeRegion;
+    return viewId;
+  }
+
+  function applyScroll(y) {
+    try { window.scrollTo(0, y); } catch (e) {}
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        try { window.scrollTo(0, y); } catch (e) {}
+      });
+    }
+  }
 
   /* 分诊树运行时状态 */
   var triageTree = null;
@@ -90,7 +109,11 @@
     try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
   }
 
-  function showView(viewId, push, extra) {
+  function showView(viewId, push, extra, restoreScroll) {
+    var curActive = document.querySelector('.view.active');
+    if (curActive && curActive.id && curActive.id !== viewId) {
+      scrollPos[viewScrollKey(curActive.id)] = getScrollTop();
+    }
     document.querySelectorAll('.view').forEach(function (el) {
       el.classList.toggle('active', el.id === viewId);
     });
@@ -109,7 +132,11 @@
     document.querySelectorAll('.tab').forEach(function (t) {
       t.classList.toggle('active', t.getAttribute('data-tab') === tabName);
     });
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    var keepSelfScroll = !!(curActive && curActive.id === viewId);
+    if (!keepSelfScroll) {
+      var targetY = restoreScroll ? (scrollPos[viewScrollKey(viewId)] || 0) : 0;
+      applyScroll(targetY);
+    }
     if (push) {
       try { history.pushState(Object.assign({ view: viewId, region: activeRegion, diseaseId: currentDiseaseId }, extra || {}), ''); } catch (e) {}
     }
@@ -182,15 +209,19 @@
     }).join('');
   }
 
-  function openZone(regionId, push) {
+  function openZone(regionId, push, restoreScroll) {
     var reg = DATA.REGIONS.filter(function (r) { return r.id === regionId; })[0];
     if (!reg) return;
+    if (!restoreScroll) {
+      var curActive = document.querySelector('.view.active');
+      if (curActive && curActive.id === 'view-body') scrollPos['view-body'] = getScrollTop();
+    }
     activeRegion = reg.id;
-    zoneLevelFilter = 'all';
+    if (!restoreScroll) zoneLevelFilter = 'all';
     prevListView = 'view-zone';
     $('zone-banner').innerHTML = '<h2>' + reg.name + '</h2><p>' + reg.desc + '</p>';
     renderZoneList();
-    showView('view-zone', push !== false, { region: reg.id });
+    showView('view-zone', push !== false, { region: reg.id }, !!restoreScroll);
   }
 
   function renderZoneList() {
@@ -757,13 +788,13 @@
     $('btn-back-home').addEventListener('click', function () {
       activeRegion = 'all';
       renderBodyArea();
-      showView('view-body', true);
+      showView('view-body', true, null, true);
     });
 
     $('btn-triage-home').addEventListener('click', function () {
       triageTree = null;
       triageStack = [];
-      showView('view-body', true);
+      showView('view-body', true, null, true);
     });
 
     $('btn-triage-reset').addEventListener('click', function () {
@@ -774,9 +805,9 @@
 
     $('btn-back-list').addEventListener('click', function () {
       if (prevListView === 'view-zone' && activeRegion !== 'all') {
-        showView('view-zone', true);
+        showView('view-zone', true, null, true);
       } else {
-        showView(prevListView || 'view-body', true);
+        showView(prevListView || 'view-body', true, null, true);
       }
     });
 
@@ -825,22 +856,23 @@
     window.addEventListener('popstate', function (e) {
       var st = e.state;
       if (!st || !st.view) {
-        showView('view-body', false);
+        showView('view-body', false, null, true);
         return;
       }
       if (st.view === 'view-detail' && st.diseaseId) openDisease(st.diseaseId, false);
-      else if (st.view === 'view-zone' && st.region) openZone(st.region, false);
+      else if (st.view === 'view-zone' && st.region) openZone(st.region, false, true);
       else {
         if (st.view === 'view-mine') renderMine();
         if (st.view === 'view-tcm') renderTcmView();
         if (st.view === 'view-quiz') renderQuizView();
         if (st.view === 'view-body') { activeRegion = 'all'; renderBodyArea(); }
-        showView(st.view, false);
+        showView(st.view, false, null, true);
       }
     });
   }
 
   function boot() {
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     var savedTheme = 'light';
     try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
     applyTheme(savedTheme);
