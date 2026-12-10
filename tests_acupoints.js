@@ -86,6 +86,8 @@ for (const file of [
   "vendor/GLTFLoader.js",
   "vendor/BufferGeometryUtils.js",
   "vendor/LICENSE",
+  "vendor/mesh-bvh.js",
+  "vendor/mesh-bvh.LICENSE",
   "data/LICENSE",
   "data/ATTRIBUTIONS.md",
   "sources.html",

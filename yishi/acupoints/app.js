@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 import { GLTFLoader } from "./vendor/GLTFLoader.js";
+import { computeBoundsTree, acceleratedRaycast } from "./vendor/mesh-bvh.js";
 const $ = (id) => document.getElementById(id),
   KEY = "yishi_acu_study_v1";
 const colors = [
@@ -354,8 +355,16 @@ $("help").onclick = () => {
   $("help").setAttribute("aria-expanded", String(!$("instructions").hidden));
 };
 let destination = null;
+let requestScene = () => {};
 function moveCamera(position, target) {
-  destination = { position: position.clone(), target: target.clone() };
+  destination = {
+    position: position.clone(),
+    target: target.clone(),
+    fromPosition: camera.position.clone(),
+    fromTarget: controls.target.clone(),
+    started: performance.now(),
+  };
+  requestScene();
 }
 function view(direction) {
   if (!ready) return;
@@ -406,6 +415,7 @@ try {
 } catch {}
 $("show-names").onchange = () => {
   const enabled = $("show-names").checked;
+  requestScene();
   $("name-labels").hidden = !enabled || mode === "quiz";
   if (!enabled) $("point-label").hidden = true;
   try {
@@ -415,6 +425,7 @@ $("show-names").onchange = () => {
 let labelRevision = 0;
 function updateMarkers() {
   labelRevision++;
+  requestScene();
   if (!instanced) return;
   const visible = new Set(visibleRecords().map((p) => p.code));
   const dummy = new THREE.Object3D();
@@ -448,7 +459,11 @@ async function init3D(meridians) {
   try {
     const viewport = $("viewport");
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const restingRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    let currentRatio = restingRatio;
+    let interacting = false,
+      lastMotionTime = -Infinity;
+    renderer.setPixelRatio(restingRatio);
     renderer.setClearColor(0, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     viewport.prepend(renderer.domElement);
@@ -463,11 +478,34 @@ async function init3D(meridians) {
     controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 850, 0);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.1;
+    controls.dampingFactor = 0.18;
     controls.minDistance = 100;
     controls.maxDistance = 5500;
     controls.enablePan = true;
-    controls.addEventListener("start", () => (destination = null));
+    controls.addEventListener("start", () => {
+      destination = null;
+      interacting = true;
+      lastMotionTime = performance.now();
+      requestScene();
+    });
+    const previousPosition = camera.position.clone();
+    const previousRotation = camera.quaternion.clone();
+    controls.addEventListener("change", () => {
+      if (
+        previousPosition.distanceToSquared(camera.position) > 0.25 ||
+        1 - Math.abs(previousRotation.dot(camera.quaternion)) > 1e-8
+      ) {
+        lastMotionTime = performance.now();
+      }
+      previousPosition.copy(camera.position);
+      previousRotation.copy(camera.quaternion);
+      requestScene();
+    });
+    controls.addEventListener("end", () => {
+      interacting = false;
+      lastMotionTime = performance.now();
+      requestScene();
+    });
     scene.add(new THREE.HemisphereLight(0xfff9e8, 0x657164, 2.6));
     const key = new THREE.DirectionalLight(0xffffff, 2.5);
     key.position.set(-800, 1800, 1400);
@@ -488,6 +526,12 @@ async function init3D(meridians) {
           polygonOffsetFactor: 1,
           polygonOffsetUnits: 1,
         });
+    });
+    // Build once: surface picking and label occlusion no longer scan all 50k triangles.
+    skin.traverse((o) => {
+      if (!o.isMesh) return;
+      computeBoundsTree.call(o.geometry, { indirect: true });
+      o.raycast = acceleratedRaycast;
     });
     scene.add(skin);
     skin.updateMatrixWorld(true);
@@ -591,6 +635,7 @@ async function init3D(meridians) {
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      requestScene();
     };
     new ResizeObserver(resize).observe(viewport);
     resize();
@@ -602,20 +647,36 @@ async function init3D(meridians) {
     const projected = new THREE.Vector3();
     const labelPosition = new THREE.Vector3();
     const labelRay = new THREE.Raycaster();
-    let lastLabelCheck = 0,
-      labelVisible = false;
+    labelRay.firstHitOnly = true;
+    let labelVisible = false;
     const nameLayer = $("name-labels");
-    let lastNameCheck = 0,
-      lastNameState = "";
+    let lastNameState = "";
     const nameVector = new THREE.Vector3();
     const nameRay = new THREE.Raycaster();
+    nameRay.firstHitOnly = true;
+    const nameNodes = new Map();
+    function nearestPosition(point, target) {
+      let best = point.positions[0],
+        bestDistance = Infinity;
+      for (const pos of point.positions) {
+        const distance =
+          (pos[0] - camera.position.x) ** 2 +
+          (pos[1] - camera.position.y) ** 2 +
+          (pos[2] - camera.position.z) ** 2;
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = pos;
+        }
+      }
+      return target.set(...best);
+    }
     function renderNames() {
       const enabled = $("show-names").checked && mode !== "quiz";
       nameLayer.hidden = !enabled;
       if (!enabled) return;
       const state = [
-        camera.position.toArray().map(n => n.toFixed(1)),
-        camera.quaternion.toArray().map(n => n.toFixed(4)),
+        camera.position.toArray().map((n) => n.toFixed(1)),
+        camera.quaternion.toArray().map((n) => n.toFixed(4)),
         labelRevision,
         viewport.clientWidth,
         viewport.clientHeight,
@@ -624,16 +685,18 @@ async function init3D(meridians) {
         $("search").value,
         selected?.code,
       ].join("|");
-      if (state === lastNameState || performance.now() - lastNameCheck < 220)
-        return;
+      if (state === lastNameState) return;
       lastNameState = state;
-      lastNameCheck = performance.now();
-      nameLayer.replaceChildren();
+      for (const node of nameNodes.values()) node.hidden = true;
       const boxes = [];
       if (selected) {
         nameVector.set(...selected.positions[0]).project(camera);
-        boxes.push({x:(nameVector.x * .5 + .5) * viewport.clientWidth - 72,
-          y:(-nameVector.y * .5 + .5) * viewport.clientHeight - 42,w:144,h:32});
+        boxes.push({
+          x: (nameVector.x * 0.5 + 0.5) * viewport.clientWidth - 72,
+          y: (-nameVector.y * 0.5 + 0.5) * viewport.clientHeight - 42,
+          w: 144,
+          h: 32,
+        });
       }
       const available = visibleRecords();
       // Give the selected channel priority without piling names on top of each other.
@@ -644,13 +707,9 @@ async function init3D(meridians) {
       );
       for (const point of available) {
         if (point.code === selected?.code) continue;
-        const nearest = point.positions.reduce((best, pos) =>
-          camera.position.distanceToSquared(new THREE.Vector3(...pos)) <
-          camera.position.distanceToSquared(new THREE.Vector3(...best))
-            ? pos
-            : best,
-        );
-        nameVector.set(...nearest).project(camera);
+        nearestPosition(point, nameVector);
+        const nearest = nameVector.clone();
+        nameVector.project(camera);
         if (
           nameVector.z > 1 ||
           Math.abs(nameVector.x) > 0.97 ||
@@ -676,7 +735,7 @@ async function init3D(meridians) {
           )
         )
           continue;
-        const position = new THREE.Vector3(...nearest);
+        const position = nearest;
         const direction = position.clone().sub(camera.position);
         const distance = direction.length();
         nameRay.set(camera.position, direction.normalize());
@@ -684,60 +743,90 @@ async function init3D(meridians) {
         if (hit && hit.distance < distance - 5) continue;
         boxes.push(box);
         if (point.code === selected?.code) continue;
-        const span = document.createElement("span");
-        span.className = "acu-name-label";
-        span.dataset.code = point.code;
-        span.textContent = point.name;
+        let span = nameNodes.get(point.code);
+        if (!span) {
+          span = document.createElement("span");
+          span.className = "acu-name-label";
+          span.dataset.code = point.code;
+          span.textContent = point.name;
+          nameNodes.set(point.code, span);
+          nameLayer.append(span);
+        }
+        span.hidden = false;
         span.style.left = x + "px";
         span.style.top = y + "px";
-        nameLayer.append(span);
       }
     }
-    let frame;
+    let frame = null;
     function render() {
-      frame = requestAnimationFrame(render);
+      frame = null;
       if (document.hidden) return;
       if (destination) {
-        camera.position.lerp(destination.position, 0.12);
-        controls.target.lerp(destination.target, 0.12);
-        if (camera.position.distanceTo(destination.position) < 0.4)
-          destination = null;
+        const progress = Math.min(
+          1,
+          (performance.now() - destination.started) / 420,
+        );
+        const eased = 1 - (1 - progress) ** 3;
+        camera.position.lerpVectors(
+          destination.fromPosition,
+          destination.position,
+          eased,
+        );
+        controls.target.lerpVectors(
+          destination.fromTarget,
+          destination.target,
+          eased,
+        );
+        if (progress === 1) destination = null;
       }
-      controls.update();
+      const changed = controls.update();
+      const moving =
+        interacting ||
+        !!destination ||
+        performance.now() - lastMotionTime < 180;
+      const ratio = moving ? Math.min(restingRatio, 1) : restingRatio;
+      if (ratio !== currentRatio) {
+        currentRatio = ratio;
+        renderer.setPixelRatio(ratio);
+      }
       renderer.render(scene, camera);
-      renderNames();
-      if (selected && mode !== "quiz" && $("show-names").checked) {
-        // Label the nearest side, and never project a front-surface label through the back.
-        if (performance.now() - lastLabelCheck > 160) {
-          const nearest = selected.positions.reduce((best, p) =>
-            camera.position.distanceToSquared(new THREE.Vector3(...p)) <
-            camera.position.distanceToSquared(new THREE.Vector3(...best))
-              ? p
-              : best,
-          );
-          labelPosition.set(...nearest);
-          const direction = labelPosition.clone().sub(camera.position);
+      if (moving) {
+        // Keep the gesture path free of label layout and occlusion work.
+        nameLayer.hidden = true;
+        label.hidden = true;
+      } else {
+        renderNames();
+        if (selected && mode !== "quiz" && $("show-names").checked) {
+          nearestPosition(selected, labelPosition);
+          const direction = projected.copy(labelPosition).sub(camera.position);
           const distance = direction.length();
           labelRay.set(camera.position, direction.normalize());
           const obstruction = labelRay.intersectObject(skin, true)[0];
           labelVisible = !obstruction || obstruction.distance >= distance - 8;
-          lastLabelCheck = performance.now();
-        }
-        projected.copy(labelPosition).project(camera);
-        const show =
-          labelVisible &&
-          projected.z < 1 &&
-          Math.abs(projected.x) < 1 &&
-          Math.abs(projected.y) < 1;
-        label.hidden = !show;
-        label.textContent = selected.name + " · " + selected.code;
-        label.style.left =
-          (projected.x * 0.5 + 0.5) * viewport.clientWidth + "px";
-        label.style.top =
-          (-projected.y * 0.5 + 0.5) * viewport.clientHeight + "px";
-      } else label.hidden = true;
+          projected.copy(labelPosition).project(camera);
+          label.hidden = !(
+            labelVisible &&
+            projected.z < 1 &&
+            Math.abs(projected.x) < 1 &&
+            Math.abs(projected.y) < 1
+          );
+          label.textContent = selected.name + " · " + selected.code;
+          label.style.left =
+            (projected.x * 0.5 + 0.5) * viewport.clientWidth + "px";
+          label.style.top =
+            (-projected.y * 0.5 + 0.5) * viewport.clientHeight + "px";
+        } else label.hidden = true;
+      }
+      if (changed || moving) requestScene();
     }
-    render();
+    requestScene = () => {
+      if (frame === null) frame = requestAnimationFrame(render);
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) requestScene();
+    });
+    window.addEventListener("pageshow", requestScene);
+    requestScene();
     renderer.domElement.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
       cancelAnimationFrame(frame);
