@@ -1,4 +1,4 @@
-const CACHE = 'mingli-home-v83-mangpai-detail';
+const CACHE = 'mingli-home-v84-mangpai-cases';
 const ASSETS = ['./', './index.html', './view.html', './manifest.json',
                 './icon180.png', './icon192.png', './icon512.png',
                 './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js',
