@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { applyHumanAppearance, browDetail } from "./appearance.js?v=86";
+import { applyHumanAppearance, browDetail } from "./appearance.js?v=87";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 import { GLTFLoader } from "./vendor/GLTFLoader.js";
 import { computeBoundsTree, acceleratedRaycast } from "./vendor/mesh-bvh.js";
@@ -754,6 +754,17 @@ async function init3D(meridians) {
         span.style.top = y + "px";
       }
     }
+    // Warm both skin variants before interaction, so the first gesture does not compile a shader.
+    skin.traverse((o) => {
+      if (o.isMesh && o.userData.motionMaterial)
+        o.material = o.userData.motionMaterial;
+    });
+    renderer.compile(scene, camera);
+    skin.traverse((o) => {
+      if (o.isMesh && o.userData.restingMaterial)
+        o.material = o.userData.restingMaterial;
+    });
+    renderer.compile(scene, camera);
     let frame = null;
     function render() {
       frame = null;
@@ -786,6 +797,13 @@ async function init3D(meridians) {
         currentRatio = ratio;
         renderer.setPixelRatio(ratio);
       }
+      skin.traverse((o) => {
+        if (o.isMesh && o.userData.restingMaterial) {
+          o.material = moving
+            ? o.userData.motionMaterial
+            : o.userData.restingMaterial;
+        }
+      });
       renderer.render(scene, camera);
       if (moving) {
         // Keep the gesture path free of label layout and occlusion work.

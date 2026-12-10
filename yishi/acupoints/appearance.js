@@ -153,6 +153,9 @@ export async function applyHumanAppearance(skin) {
       polygonOffsetFactor: 1,
       polygonOffsetUnits: 1,
     });
+    o.userData.restingMaterial = o.material;
+    o.userData.motionMaterial = o.material.clone();
+    o.userData.motionMaterial.bumpMap = null;
   });
   try {
     return await anatomicalEyes();
