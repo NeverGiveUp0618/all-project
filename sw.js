@@ -1,4 +1,4 @@
-const CACHE = 'mingli-home-v82-acupoint-performance';
+const CACHE = 'mingli-home-v83-mangpai-detail';
 const ASSETS = ['./', './index.html', './view.html', './manifest.json',
                 './icon180.png', './icon192.png', './icon512.png',
                 './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js',
