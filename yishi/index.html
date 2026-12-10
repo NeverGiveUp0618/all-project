@@ -51,45 +51,45 @@
         <div class="disease-grid" id="search-grid"></div>
       </div>
 
-      <!-- 默认首页：分块分区总览 -->
+      <!-- 默认首页：紧凑清爽分区总览 -->
       <div id="home-zones-wrap">
-        <a class="acu-3d-entry" href="acupoints/"><span>3D</span><strong>经穴立体书 →</strong><small>413个穴名 / 穴位组 · 旋转人体 · 经络筛选 · 遮名自测</small></a>
-        <div class="body-hero">
+        <a class="acu-3d-entry acu-compact" href="acupoints/">
+          <span class="acu-badge">3D</span>
+          <span class="acu-txt"><strong>经穴立体书</strong><small>413穴 · 旋转人体 · 经络筛选 · 遮名自测</small></span>
+          <span class="acu-arr">›</span>
+        </a>
+
+        <div class="quick-blocks quick-strip">
+          <button type="button" class="qblock jade" data-jump-tab="triage">
+            <span class="qb-tag">2步排雷</span>
+            <strong>智能分诊</strong>
+            <small>6大突发症状</small>
+          </button>
+          <button type="button" class="qblock red" data-jump-tab="urgent">
+            <span class="qb-tag">急诊红牌</span>
+            <strong>急症速查(<span id="urgent-total">24</span>)</strong>
+            <small>高危急救信号</small>
+          </button>
+          <button type="button" class="qblock amber" data-jump-tab="confuse">
+            <span class="qb-tag">防坑必看</span>
+            <strong>易混PK(<span id="confusion-total">17</span>)</strong>
+            <small>左右逐行对照</small>
+          </button>
+        </div>
+
+        <div class="body-hero body-hero-clean">
           <div class="bodymap-panel">
-            <div class="panel-cap">点击人体部位 · 直入对应分区</div>
+            <div class="panel-cap">点人体部位或下方卡片直入（收录 <span id="disease-total">63</span> 症 · <span id="disease-atlas-total">63</span> 图谱）</div>
             <div id="bodymap-wrap"></div>
-          </div>
-          <div class="region-side">
-            <div class="hero-note">
-              <strong>不会看病，但要「认得出病、别扛错急症、懂日常调护」</strong>
-              <p>收录 <span id="disease-total">63</span> 种高危与易混病症（<span id="disease-atlas-total">63</span> 套独立病症图谱），提供易混对照、就医提示与日常调护参考。</p>
-            </div>
-            <div class="quick-blocks">
-              <button type="button" class="qblock jade" data-jump-tab="triage">
-                <span class="qb-tag">2步排雷</span>
-                <strong>突发症状 · 智能分诊树</strong>
-                <small>突然肚子痛 · 胸闷胸痛 · 头晕头痛 · 起包起疹 · 喉堵 · 腿肿</small>
-              </button>
-              <button type="button" class="qblock amber" data-jump-tab="confuse">
-                <span class="qb-tag">防坑必看</span>
-                <strong><span id="confusion-total">17</span> 组双列易混 PK 对照</strong>
-                <small>中风 vs 面瘫 · 夹层 vs 心梗 · 痛风 vs 丹毒 · 体癣 vs 湿疹</small>
-              </button>
-              <button type="button" class="qblock red" data-jump-tab="urgent">
-                <span class="qb-tag">急诊红牌</span>
-                <strong>急症速查墙（<span id="urgent-total">24</span> 项）</strong>
-                <small>中风 · 心梗 · 夹层 · 会厌炎 · 血栓 · 宫外孕 · 热射病</small>
-              </button>
-            </div>
           </div>
         </div>
 
         <div class="list-head">
-          <h2>八大身体部位 · 分区进入</h2>
+          <h2>八大身体部位</h2>
           <span class="list-count" id="zone-total-count"></span>
         </div>
-        <div class="zone-grid" id="zone-grid"></div>
-        <div class="disclaimer">提示：本图鉴仅作日常健康科普、常见混淆症状识别、中医日常调护参考与医院挂号分诊，不构成临床诊断或治疗处方。急症请立刻拨打 120 或前往正规医院急诊科。</div>
+        <div class="zone-grid zone-grid-clean" id="zone-grid"></div>
+        <div class="disclaimer">提示：本图鉴仅作日常科普、易混识别、中医调护参考与挂号分诊，不构成临床诊断；急症请立即拨打 120。</div>
       </div>
     </section>
 

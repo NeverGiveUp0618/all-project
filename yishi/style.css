@@ -654,3 +654,38 @@ button, input { font-family: inherit; color: inherit; }
 }
 
 .acu-3d-entry{display:flex;flex-direction:column;gap:9px;padding:24px 28px;margin-bottom:22px;background:linear-gradient(120deg,#173d39,#356b5c);border-radius:14px;text-decoration:none;color:#f6eedb;box-shadow:0 6px 20px #173d3912}.acu-3d-entry span{font-size:12px;letter-spacing:2px;opacity:.8}.acu-3d-entry strong{font:26px/1.5 Georgia,"Songti SC",serif;letter-spacing:2px}.acu-3d-entry small{font-size:12px;line-height:1.8;opacity:.8}
+
+/* ===== 2026-12-10 极简清爽重构样式 ===== */
+.hot-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:10px}
+.hot-chips::-webkit-scrollbar{display:none}
+.hot-chips>*{flex:none}
+
+.acu-3d-entry.acu-compact{
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+  gap:10px;padding:11px 14px;border-radius:14px;margin-bottom:10px;min-height:0;
+}
+.acu-compact .acu-badge{
+  flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;
+}
+.acu-compact .acu-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.acu-compact .acu-txt strong{font-size:15px;line-height:1.25;margin:0}
+.acu-compact .acu-txt small{font-size:11.5px;opacity:.86;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acu-compact .acu-arr{font-size:20px;opacity:.85;flex:none}
+
+.quick-blocks.quick-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px;
+}
+.quick-strip .qblock{padding:10px 8px;border-radius:12px;gap:3px}
+.quick-strip .qb-tag{font-size:10px;padding:1px 6px}
+.quick-strip .qblock strong{font-size:13px;line-height:1.3}
+.quick-strip .qblock small{font-size:10.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.body-hero.body-hero-clean{display:block;margin-bottom:12px}
+.body-hero-clean .bodymap-panel{padding:10px 10px 6px;border-radius:14px}
+.body-hero-clean #bodymap-wrap svg{max-height:245px;width:100%}
+
+.zone-grid.zone-grid-clean{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.zone-grid-clean .zcard{padding:10px 11px;border-radius:12px}
+.zone-grid-clean .zcard h3{font-size:14px;margin:2px 0}
+.zone-grid-clean .zcard p{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:0}
