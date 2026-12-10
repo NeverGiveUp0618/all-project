@@ -89,7 +89,7 @@
 </head>
 <body>
   <div class="bar">
-    <a class="back" href="./" aria-label="返回首页"><span class="chev">&#8249;</span>返回首页</a>
+    <a class="back" id="home-back" href="./" aria-label="返回首页"><span class="chev">&#8249;</span>返回首页</a>
     <div class="title" id="title"><span id="tname">易术堂</span><small id="clk"></small></div>
     <button class="sw" id="sw" aria-label="切换模块">切换<span class="car">&#9660;</span></button>
   </div>
@@ -198,6 +198,18 @@
     }
     html += '<a href="notebook.html" style="border-top:1px solid rgba(217,184,119,.2);margin-top:4px"><span class="g">笔</span>全科笔记本</a>';
     menu.innerHTML = html;
+    menu.addEventListener('click', function(e){
+      var a = e.target.closest('a');
+      if (a && a.getAttribute('href') && a.getAttribute('href').indexOf('view.html?') === 0) {
+        e.preventDefault();
+        location.replace(a.href);
+      }
+    });
+    var hb = document.getElementById('home-back');
+    if (hb) hb.addEventListener('click', function(e){
+      e.preventDefault();
+      location.replace('./');
+    });
     function toggle(on){
       menu.classList.toggle('on', on); mask.classList.toggle('on', on); sw.classList.toggle('open', on);
     }

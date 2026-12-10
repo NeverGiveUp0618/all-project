@@ -165,9 +165,13 @@
       var targetY = restoreScroll ? (scrollPos[viewScrollKey(viewId)] || 0) : 0;
       applyScroll(targetY);
     }
-    if (push) {
+    if (push === 'replace') {
       try {
-        history.pushState(Object.assign({ view: viewId, book: currentBook, moveId: currentMoveId }, extra || {}), '');
+        history.replaceState(Object.assign({ view: viewId, book: currentBook, moveId: currentMoveId }, extra || {}), '');
+      } catch (e) {}
+    } else if (push) {
+      try {
+        history.pushState(Object.assign({ view: viewId, book: currentBook, moveId: currentMoveId, sub: true }, extra || {}), '');
       } catch (e) {}
     }
   }
@@ -747,18 +751,22 @@
       btn.addEventListener('click', function () {
         var name = btn.getAttribute('data-jump-tab');
         if (name === 'record') renderRecord();
-        showView('view-' + name, true);
+        showView('view-' + name, 'replace');
       });
     });
     $('btn-back-cover').addEventListener('click', function () {
+      var pop = !!(history.state && history.state.sub);
       updateCoverStats();
-      showView('view-books', true, null, true);
+      showView('view-books', pop ? false : 'replace', null, true);
+      if (pop) try { history.back(); } catch (e) {}
     });
     $('btn-open-scroll').addEventListener('click', function () {
       openScrollOverview(currentBook, true);
     });
     $('btn-scroll-back').addEventListener('click', function () {
-      openBookVolume(currentBook, true, true);
+      var pop = !!(history.state && history.state.sub);
+      openBookVolume(currentBook, false, true);
+      if (pop) try { history.back(); } catch (e) {}
     });
     $('btn-scroll-switch').addEventListener('click', function () {
       openScrollOverview(currentBook === 'jingang' ? 'changshou' : 'jingang', false);
@@ -779,13 +787,15 @@
 
     /* 详情页返回与上下翻页 */
     $('btn-back-books').addEventListener('click', function () {
-      if (prevDetailSource === 'view-scroll') openScrollOverview(currentBook, true, true);
+      var pop = !!(history.state && history.state.sub);
+      if (prevDetailSource === 'view-scroll') openScrollOverview(currentBook, false, true);
       else if (prevDetailSource === 'view-meridian' || prevDetailSource === 'view-record') {
         if (prevDetailSource === 'view-record') renderRecord();
-        showView(prevDetailSource, true, null, true);
+        showView(prevDetailSource, pop ? false : 'replace', null, true);
       } else {
-        openBookVolume(currentBook, true, true);
+        openBookVolume(currentBook, false, true);
       }
+      if (pop) try { history.back(); } catch (e) {}
     });
     $('btn-prev-move').addEventListener('click', function () {
       var t = this.dataset.target;
@@ -814,7 +824,7 @@
         }
         if (name === 'books') updateCoverStats();
         if (name === 'record') renderRecord();
-        showView('view-' + name, true);
+        showView('view-' + name, 'replace');
       });
     });
 

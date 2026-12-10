@@ -140,8 +140,10 @@
       var targetY = restoreScroll ? (scrollPos[viewScrollKey(viewId)] || 0) : 0;
       applyScroll(targetY);
     }
-    if (push) {
-      try { history.pushState(Object.assign({ view: viewId, region: activeRegion, diseaseId: currentDiseaseId }, extra || {}), ''); } catch (e) {}
+    if (push === 'replace') {
+      try { history.replaceState(Object.assign({ view: viewId, region: activeRegion, diseaseId: currentDiseaseId }, extra || {}), ''); } catch (e) {}
+    } else if (push) {
+      try { history.pushState(Object.assign({ view: viewId, region: activeRegion, diseaseId: currentDiseaseId, sub: true }, extra || {}), ''); } catch (e) {}
     }
   }
 
@@ -807,15 +809,19 @@
     });
 
     $('btn-back-home').addEventListener('click', function () {
+      var pop = !!(history.state && history.state.sub);
       activeRegion = 'all';
       renderBodyArea();
-      showView('view-body', true, null, true);
+      showView('view-body', pop ? false : 'replace', null, true);
+      if (pop) try { history.back(); } catch (e) {}
     });
 
     $('btn-triage-home').addEventListener('click', function () {
+      var pop = !!(history.state && history.state.sub);
       triageTree = null;
       triageStack = [];
-      showView('view-body', true, null, true);
+      showView('view-body', pop ? false : 'replace', null, true);
+      if (pop) try { history.back(); } catch (e) {}
     });
 
     $('btn-triage-reset').addEventListener('click', function () {
@@ -825,11 +831,13 @@
     });
 
     $('btn-back-list').addEventListener('click', function () {
+      var pop = !!(history.state && history.state.sub);
       if (prevListView === 'view-zone' && activeRegion !== 'all') {
-        showView('view-zone', true, null, true);
+        showView('view-zone', pop ? false : 'replace', null, true);
       } else {
-        showView(prevListView || 'view-body', true, null, true);
+        showView(prevListView || 'view-body', pop ? false : 'replace', null, true);
       }
+      if (pop) try { history.back(); } catch (e) {}
     });
 
     $('btn-known').addEventListener('click', function () {
@@ -870,7 +878,7 @@
         if (name === 'tcm') renderTcmView();
         if (name === 'confuse') renderConfuse();
         if (name === 'quiz') renderQuizView();
-        showView('view-' + name, true);
+        showView('view-' + name, 'replace');
       });
     });
 
