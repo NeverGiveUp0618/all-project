@@ -1,0 +1,8 @@
+{
+  "license": "CC-BY-SA-4.0",
+  "vertices": 28271,
+  "format": "uint32LE count; float32LE smoothed normals[3*n]; uint8 linear RGB[3*n]",
+  "note": "Derived appearance only: smoothed normals, original procedural skin coloring and baked eight-ray ambient occlusion. Original positions and indices unchanged. Source: Acu361 / Z-Anatomy / BodyParts3D.",
+  "sourceSkinSHA256": "80957317899b2ba9c037ca42eb5cb6a09a0629599f49f1e1773e893400c8e517",
+  "sourceEyes": "Acu361/data/body/nerve.glb, Sclera/Iris/Cornea only, original coordinates unchanged"
+}

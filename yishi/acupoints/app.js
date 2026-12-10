@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { applyHumanAppearance, browDetail } from "./appearance.js?v=86";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 import { GLTFLoader } from "./vendor/GLTFLoader.js";
 import { computeBoundsTree, acceleratedRaycast } from "./vendor/mesh-bvh.js";
@@ -466,6 +467,8 @@ async function init3D(meridians) {
     renderer.setPixelRatio(restingRatio);
     renderer.setClearColor(0, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
     viewport.prepend(renderer.domElement);
     renderer.domElement.setAttribute(
       "aria-label",
@@ -506,27 +509,20 @@ async function init3D(meridians) {
       lastMotionTime = performance.now();
       requestScene();
     });
-    scene.add(new THREE.HemisphereLight(0xfff9e8, 0x657164, 2.6));
-    const key = new THREE.DirectionalLight(0xffffff, 2.5);
+    scene.add(new THREE.HemisphereLight(0xfff2e0, 0x6b7a79, 1.15));
+    const key = new THREE.DirectionalLight(0xfff3e5, 2.2);
     key.position.set(-800, 1800, 1400);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xc3d6d0, 1.7);
+    const fill = new THREE.DirectionalLight(0xdce8ff, 1.2);
     fill.position.set(800, 800, -1000);
     scene.add(fill);
+    const frontFill = new THREE.DirectionalLight(0xffe9dc, 0.4);
+    frontFill.position.set(200, 1300, 1800);
+    scene.add(frontFill);
     const gltf = await new GLTFLoader().loadAsync("./data/skin.glb");
     skin = gltf.scene;
-    skin.traverse((o) => {
-      if (o.isMesh)
-        o.material = new THREE.MeshStandardMaterial({
-          color: 0xd3c4a5,
-          roughness: 0.79,
-          metalness: 0.04,
-          side: THREE.DoubleSide,
-          polygonOffset: true,
-          polygonOffsetFactor: 1,
-          polygonOffsetUnits: 1,
-        });
-    });
+    const eyes = await applyHumanAppearance(skin);
+    if (eyes) scene.add(eyes);
     // Build once: surface picking and label occlusion no longer scan all 50k triangles.
     skin.traverse((o) => {
       if (!o.isMesh) return;
@@ -535,6 +531,7 @@ async function init3D(meridians) {
     });
     scene.add(skin);
     skin.updateMatrixWorld(true);
+    scene.add(browDetail(skin));
     // Supplemental points are visibly approximate; snap to nearest mesh vertex so markers remain on this body's exterior.
     let vertexArray;
     skin.traverse((o) => {

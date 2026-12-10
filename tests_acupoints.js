@@ -85,6 +85,10 @@ for (const file of [
   "vendor/OrbitControls.js",
   "vendor/GLTFLoader.js",
   "vendor/BufferGeometryUtils.js",
+  "appearance.js",
+  "data/eyes.glb",
+  "data/skin-appearance.bin",
+  "data/skin-appearance.json",
   "vendor/LICENSE",
   "vendor/mesh-bvh.js",
   "vendor/mesh-bvh.LICENSE",
@@ -100,4 +104,29 @@ assert.ok(
 );
 console.log(
   "PASS: 413 unique entries, all standard counts and 51 extra names, group multiplicity, internal projections, valid GLB and local licenses/assets.",
+);
+
+const appearance = read("skin-appearance");
+const bytes = fs.readFileSync(path.join(root, "data/skin-appearance.bin"));
+const crypto = require("crypto");
+assert.equal(
+  appearance.sourceSkinSHA256,
+  crypto.createHash("sha256").update(glb).digest("hex"),
+);
+assert.equal(bytes.readUInt32LE(0), 28271);
+assert.equal(bytes.length, 4 + 28271 * 15);
+for (let offset = 4; offset < 4 + 28271 * 12; offset += 4)
+  assert.ok(Number.isFinite(bytes.readFloatLE(offset)));
+const eyes = fs.readFileSync(path.join(root, "data/eyes.glb"));
+assert.equal(eyes.readUInt32LE(8), eyes.length);
+const eyeJSON = JSON.parse(
+  eyes.toString("utf8", 20, 20 + eyes.readUInt32LE(12)),
+);
+assert.equal(eyeJSON.nodes.length, 6);
+assert.deepEqual(
+  new Set(eyeJSON.nodes.map((n) => n.name.split(".")[0])),
+  new Set(["Sclera", "Iris", "Cornea"]),
+);
+console.log(
+  "PASS: appearance matches original geometry, finite baked normals, six original eye meshes and complete local assets.",
 );
