@@ -51,8 +51,9 @@ setTimeout(() => {
   ok(allVidExist, '全部18式 Wan2.2 I2V 古代武侠漫画动态循环 MP4 齐备');
   ok(allSvgOk, '全部18式均可独立渲染古籍白描+真气轨迹 SVG（切换备用）');
 
-  console.log('\n== 封页分块分区、卷册目录与双境主题 ==');
-  ok(d.querySelectorAll('.zone-blocks .zblk').length === 4, '封页采用4大分块分区入口（不直接堆满招式）');
+  console.log('\n== 极简首页、卷册目录与双境主题 ==');
+  ok(d.querySelectorAll('.vol-pair .zblk').length === 2 && !!d.getElementById('btn-quick-start'), '首页极简布局：时辰一键开练 + 两卷并排卡片');
+  ok(d.querySelectorAll('.tabbar .tab').length === 3, '底栏精简为 3 格（功法/行功/修为）');
   d.querySelector('[data-open-book="jingang"]').click();
   ok(d.getElementById('view-volume').classList.contains('active'), '点启卷进入卷上金刚功专属目录页');
   ok(d.querySelectorAll('#moves-grid .move-card').length === 10, '卷上八部金刚功展示10张招式卡');
@@ -79,9 +80,11 @@ setTimeout(() => {
   ok(d.getElementById('view-scroll').classList.contains('active') && d.querySelectorAll('#scroll-sheet .sc-tile').length === 8, '一卷全览古籍长卷正常展示');
 
   console.log('\n== 经络速查、心法总纲与修为录 ==');
-  d.querySelector('.tab[data-tab="meridian"]').click();
+  d.querySelector('.tab[data-tab="books"]').click();
+  d.querySelector('[data-jump-tab="meridian"]').click();
   ok(d.querySelectorAll('#meridian-grid .mer-card').length === 6, '经络速查6大脏腑方向完整');
   ok(d.querySelectorAll('#doctrine-list .doc-card').length === 5, '道长心法总纲5篇完整');
+  d.getElementById('btn-mer-back').click();
   d.querySelector('.tab[data-tab="record"]').click();
   ok(d.querySelectorAll('#stamp-wall .sw-item').length === 18, '修为录展示全部18式印记墙');
   ok(d.getElementById('realm-card').textContent.includes('1/18'), '精修印记计数准确');

@@ -102,19 +102,38 @@
     return DATA.allMoves[0];
   }
 
-  /* ===== 时辰智慧提示（朝练金刚，夜练长寿） ===== */
+  var quickSuite = 'jingang';
+  var PRAC_PREF_KEY = 'jingang_prac_pref_v1';
+
+  /* ===== 时辰智慧提示（朝练金刚，夜练长寿 + 首页一键开练） ===== */
   function renderShichenTip() {
     var hr = new Date().getHours();
     var el = $('shichen-tip');
-    if (!el) return;
+    var qt = $('qh-title'), qs = $('qh-sub'), qm = $('qh-meta');
     if (hr >= 5 && hr < 11) {
-      el.textContent = '晨阳初升 · 正宜修习《八部金刚功》';
+      quickSuite = 'jingang';
+      if (el) el.textContent = '晨阳初升 · 宜晨练';
+      if (qt) qt.textContent = '今日晨练 · 八部金刚功';
+      if (qs) qs.textContent = '外八部刚猛疏通十二经脉，点一下直接开练。';
     } else if (hr >= 11 && hr < 17) {
-      el.textContent = '昼阳当令 · 金刚舒筋 · 长寿调息皆可';
+      quickSuite = 'jingang';
+      if (el) el.textContent = '昼阳当令 · 舒筋活络';
+      if (qt) qt.textContent = '随时起练 · 八部金刚功';
+      if (qs) qs.textContent = '舒展筋骨、调理三焦，点一下直接进入带练。';
     } else if (hr >= 17 && hr < 23) {
-      el.textContent = '暮色渐沉 · 正宜静修《八部长寿功》';
+      quickSuite = 'changshou5';
+      if (el) el.textContent = '暮色渐沉 · 宜夜修';
+      if (qt) qt.textContent = '今晚静修 · 长寿功五部';
+      if (qs) qs.textContent = '内八部柔缓养命、涵养元炁，点一下直接开练。';
     } else {
-      el.textContent = '子夜养阴 · 宜轻修长寿功窃吃长生酒';
+      quickSuite = 'changshou5';
+      if (el) el.textContent = '子夜养阴 · 轻修调息';
+      if (qt) qt.textContent = '睡前调息 · 长寿功五部';
+      if (qs) qs.textContent = '轻缓导引不耗阳气，点一下直接进入带练。';
+    }
+    if (qm) {
+      var cnt = quickSuite === 'jingang' ? 10 : 5;
+      qm.textContent = cnt + ' 式 · ' + prac.reps + ' 遍';
     }
   }
 
@@ -326,12 +345,12 @@
           '<div class="sp-koujue">' + move.koujue + '</div>' +
           '<div class="sp-block"><h4>身法步骤（建议 ' + move.defaultReps + ' / 7 / 9 遍）<span class="step-hint">点步骤定格看动作</span></h4><ol class="step-list" id="detail-step-list">' + stepsHtml + '</ol></div>' +
           pitfallHtml +
-          '<div class="sp-block"><h4>内功心法与呼吸</h4><div class="sp-box"><b>心法：</b>' + move.mind + '<br><br><b>呼吸：</b>' + move.breath + '</div></div>' +
-          '<div class="sp-block"><h4>主调经络与功效</h4>' +
+          '<details class="sp-fold"><summary>内功心法与呼吸（展开查看）</summary><div class="sp-box"><b>心法：</b>' + move.mind + '<br><br><b>呼吸：</b>' + move.breath + '</div></details>' +
+          '<details class="sp-fold"><summary>主调经络、功效与练功忌讳（展开查看）</summary>' +
             '<div class="sp-chips">' + move.meridians.concat(move.organs).map(function (c) { return '<span class="sp-chip">' + c + '</span>'; }).join('') + '</div>' +
             '<div class="sp-box">' + move.benefit + '</div>' +
-          '</div>' +
-          '<div class="sp-block"><h4>练功忌讳</h4><div class="sp-box warn">' + move.caution + '</div></div>' +
+            '<div class="sp-box warn" style="margin-top:8px"><b>练功忌讳：</b>' + move.caution + '</div>' +
+          '</details>' +
         '</div>' +
       '</div>';
 
@@ -443,6 +462,11 @@
     }
     var min = Math.max(1, Math.round(totalSec / 60));
     $('prac-est').textContent = '共 ' + q.length + ' 式 · 预计约 ' + min + ' 分钟';
+    var spNames = { slow: '舒缓绵长', normal: '标准道韵', brisk: '明快轻练' };
+    var psum = $('prac-pref-sum');
+    if (psum) psum.textContent = prac.reps + ' 遍 · ' + (spNames[prac.speed] || '标准道韵') + ' · ' + (prac.voice ? '语音开' : '语音关');
+    try { localStorage.setItem(PRAC_PREF_KEY, JSON.stringify({ suite: prac.suite, reps: prac.reps, speed: prac.speed })); } catch (e) {}
+    renderShichenTip();
   }
 
   /* ===== 离线语音指令播报（带独立开关） + 防熄屏 Wake Lock ===== */
@@ -747,11 +771,30 @@
         openBookVolume(btn.getAttribute('data-open-book'), true);
       });
     });
+    var qBtn = $('btn-quick-start');
+    if (qBtn) {
+      qBtn.addEventListener('click', function () {
+        var titles = {
+          jingang: '八部金刚功 · 全套',
+          changshou5: '长寿功 · 原传五部',
+          changshou8: '八部长寿功 · 全套'
+        };
+        startPracticeSession(getSuiteQueue(quickSuite), prac.reps, titles[quickSuite]);
+      });
+    }
+    var merBack = $('btn-mer-back');
+    if (merBack) {
+      merBack.addEventListener('click', function () {
+        var pop = !!(history.state && history.state.sub);
+        showView('view-books', pop ? false : 'replace', null, true);
+        if (pop) try { history.back(); } catch (e) {}
+      });
+    }
     document.querySelectorAll('[data-jump-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var name = btn.getAttribute('data-jump-tab');
         if (name === 'record') renderRecord();
-        showView('view-' + name, 'replace');
+        showView('view-' + name, name === 'meridian' ? true : 'replace');
       });
     });
     $('btn-back-cover').addEventListener('click', function () {
@@ -999,6 +1042,19 @@
     try {
       var sv = localStorage.getItem('jingang_voice_v1');
       if (sv === '0') { prac.voice = false; $('prac-voice').checked = false; }
+      var pf = JSON.parse(localStorage.getItem(PRAC_PREF_KEY) || '{}');
+      if (pf.suite && $('prac-suite-grid')) {
+        prac.suite = pf.suite;
+        document.querySelectorAll('#prac-suite-grid .choice-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-suite') === prac.suite); });
+      }
+      if (pf.reps && $('prac-reps-row')) {
+        prac.reps = +pf.reps || 5;
+        document.querySelectorAll('#prac-reps-row .pill-btn').forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-reps') === prac.reps); });
+      }
+      if (pf.speed && $('prac-speed-row')) {
+        prac.speed = pf.speed;
+        document.querySelectorAll('#prac-speed-row .pill-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-speed') === prac.speed); });
+      }
     } catch (e) {}
     renderShichenTip();
     updateCoverStats();
