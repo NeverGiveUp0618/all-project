@@ -47,6 +47,21 @@ setTimeout(() => {
   ok(!/appendChild\(c\)/.test(html) || !/sort\(function\(a,b\)/.test(html),
      '源码里没有按频率重排的逻辑');
 
+  console.log('\n== 子网站切换顺序 ==');
+  for (const current of keys.concat('liuren')) {
+    const v = new JSDOM(view, { runScripts: 'dangerously', url: 'https://nevergiveup0618.github.io/all-project/view.html?app=' + current,
+      beforeParse(w) { w.localStorage.setItem('wst_usage', JSON.stringify({ lrcourse: 999, bazi: 100 })); } });
+    const vd = v.window.document, links = [...vd.querySelectorAll('#menu a[href^="view.html?app="]')];
+    ok(links.map(a => new URL(a.href).searchParams.get('app')).join() === keys.join(), current + '：切换菜单与首页11站同序，使用次数不影响顺序');
+    const selected = vd.querySelectorAll('#menu a.cur');
+    ok(selected.length === 1 && new URL(selected[0].href).searchParams.get('app') === (current === 'liuren' ? 'lrcourse' : current), current + '：当前网站高亮正确，旧六壬书签兼容');
+    vd.getElementById('sw').click();
+    ok(vd.getElementById('menu').classList.contains('on'), current + '：右上角菜单能打开');
+    vd.getElementById('mask').click();
+    ok(!vd.getElementById('menu').classList.contains('on') && vd.querySelector('#menu a:last-child').getAttribute('href') === 'notebook.html', current + '：遮罩关闭菜单，笔记入口仍在末尾');
+    setTimeout(() => v.window.close(), 0); // 等进度守护的微任务先完成，再关闭测试窗口
+  }
+
   console.log('\n== 看板 ==');
   const on = cards.filter(c => c.querySelector('.badge').className.includes('on'));
   ok(on.length >= 1, `有 ${on.length} 张卡片显示了学习进度`);

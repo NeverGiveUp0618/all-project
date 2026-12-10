@@ -103,18 +103,19 @@
 
 <script src="guard.js"></script>
 <script>
+  // 与首页卡片顺序一致；tests_nav.js 会对照首页检查全部入口。
   var APPS = {
+    mangpai: {u:'https://nevergiveup0618.github.io/mangpai-course/',  n:'盲派八字',  g:'盲'},
     bazi:    {u:'https://nevergiveup0618.github.io/bazi-game/',       n:'八字日练',  g:'卦'},
+    jingang: {u:'https://nevergiveup0618.github.io/all-project/jingang/', n:'金刚长寿', g:'功'},
+    yishi:   {u:'https://nevergiveup0618.github.io/all-project/yishi/',   n:'识症医鉴', g:'医'},
     xiangfa: {u:'https://nevergiveup0618.github.io/bazi-xiangfa/',    n:'象义随身',  g:'象'},
     zeri:    {u:'https://nevergiveup0618.github.io/zeri/',            n:'择日学习',  g:'日'},
     luopan:  {u:'https://nevergiveup0618.github.io/all-project/luopan/', n:'罗盘学习', g:'盘'},
     yangong: {u:'https://nevergiveup0618.github.io/yangong-beisong/', n:'杨公背诵',  g:'山'},
     fengshui:{u:'https://nevergiveup0618.github.io/fengshui/',        n:'风水识形',  g:'峦'},
     jingjiang:{u:'https://nevergiveup0618.github.io/bazi-course/',    n:'命理精讲',  g:'讲'},
-    lrcourse:{u:'https://nevergiveup0618.github.io/liuren-course/',   n:'六壬神课',  g:'壬'},
-    mangpai: {u:'https://nevergiveup0618.github.io/mangpai-course/',  n:'盲派八字',  g:'盲'},
-    jingang: {u:'https://nevergiveup0618.github.io/all-project/jingang/', n:'金刚长寿', g:'功'},
-    yishi:   {u:'https://nevergiveup0618.github.io/all-project/yishi/',   n:'识症医鉴', g:'医'}
+    lrcourse:{u:'https://nevergiveup0618.github.io/liuren-course/',   n:'六壬神课',  g:'壬'}
   };
   function getParam(k){
     var m = new RegExp('[?&]'+k+'=([^&#]+)').exec(location.search);
