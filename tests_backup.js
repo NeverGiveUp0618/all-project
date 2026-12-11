@@ -13,7 +13,7 @@ for(let i=1;i<=126;i++)q[i]=1;
 for(let i=1;i<=25;i++)lr['L'+String(i).padStart(2,'0')]=100;
 for(let i=1;i<=200;i++)gs['A#'+i]=1;
 for(let i=1;i<=421;i++)srs['k'+i]={reviews:3,next:1756000000000};
-const store={mianyang_map_v1:JSON.stringify({known:{'city:zitong':1},quizDone:4,quizRight:3,quizWrong:{'urban:xianhai':true}}),bazi_cat_stats:JSON.stringify({财:{a:200,e:40},官:{a:150,e:22}}),
+const store={mianyang_scope_v1:'area:north',mianyang_map_v1:JSON.stringify({known:{'city:zitong':1},placeKnown:{sch_swust:1},quizDone:4,quizRight:3,quizWrong:{'urban:xianhai':true,'place:hosp_sanjiang':true}}),bazi_cat_stats:JSON.stringify({财:{a:200,e:40},官:{a:150,e:22}}),
  bazi_course_seen:JSON.stringify(seen),bazi_course_read:JSON.stringify(read),
  liuren_course_read:JSON.stringify(lr),liuren_course_qseen:JSON.stringify(q),
  guanshan_read:JSON.stringify(gs),guanshan_srs:JSON.stringify(srs)};
@@ -54,6 +54,7 @@ setTimeout(()=>{const dA=A.window.document;
         const gsv=JSON.parse(w.localStorage.getItem('guanshan_srs')||'{}');
         ok(Object.keys(gsv).length===421,'风水 421 个知识点一条不少');
         ok(JSON.parse(w.localStorage.getItem('bazi_cat_stats')||'{}')['财'].a===200,'中文键无损');
+        ok(w.localStorage.getItem('mianyang_map_v1')===store.mianyang_map_v1 && w.localStorage.getItem('mianyang_scope_v1')==='area:north','地图地标、错题与涪城范围偏好完整恢复');
         ok(w.localStorage.getItem('_yst_frag')===null,'拼好后碎片自动清理，不占地方');
         console.log(`\n${fail?'✗':'✓'} 通过 ${pass} 项，失败 ${fail} 项`);
         process.exit(fail?1:0);

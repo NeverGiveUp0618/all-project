@@ -944,3 +944,112 @@ a:focus-visible,
 .ic-acts {
   max-width: 100%;
 }
+
+.scope-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.scope-bar select {
+  max-width: 100%;
+  padding: 9px 30px 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--card);
+  font: inherit;
+}
+.scope-bar span {
+  font-size: 11px;
+}
+.local-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.guide-layout {
+  display: block !important;
+}
+.local-guide-intro {
+  padding: 12px 0 18px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.local-seg {
+  grid-template-columns: repeat(3, 1fr);
+}
+.anchor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.anchor-list .act-btn {
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: left;
+}
+.local-section-title {
+  margin: 25px 0 14px;
+}
+.place-context {
+  margin: 14px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+@media (max-width: 650px) {
+  .local-guides {
+    grid-template-columns: 1fr;
+  }
+  .scope-bar span {
+    flex-basis: 100%;
+  }
+  .scope-bar select {
+    flex: 1;
+    min-width: 0;
+  }
+  .scope-bar {
+    gap: 7px;
+  }
+  .scope-bar label {
+    flex: 0 0 auto;
+  }
+}
+
+.local-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+.local-answers button {
+  border-radius: 9px;
+  text-align: left;
+  line-height: 1.6;
+  min-height: 54px;
+}
+.answer-right {
+  background: var(--green-bg) !important;
+  border-color: var(--green) !important;
+}
+.answer-wrong {
+  background: var(--red-bg) !important;
+  border-color: var(--red) !important;
+}
+.local-quiz-intro h3 {
+  margin: 8px 0;
+  font-size: 21px;
+}
+.local-quiz-intro p {
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+@media (max-width: 600px) {
+  .local-answers {
+    grid-template-columns: 1fr;
+  }
+}

@@ -10,7 +10,7 @@
     <title>绵阳图鉴 · 易术堂</title>
     <link rel="icon" href="../icon192.png" />
     <link rel="apple-touch-icon" href="../icon180.png" />
-    <link rel="stylesheet" href="style.css?v=92" />
+    <link rel="stylesheet" href="style.css?v=94" />
   </head>
   <body>
     <a
@@ -50,7 +50,7 @@
           <span class="brand-seal">绵</span>
           <div class="brand-txt">
             <strong>绵阳图鉴</strong>
-            <small>全域九区县 · 主城三江八板块 · 认路生活地图</small>
+            <small>整个涪城生活圈 · 学校医院地标 · 分片区认路</small>
           </div>
         </div>
         <button
@@ -70,7 +70,7 @@
         <div class="mode-bar">
           <div class="seg-tabs" id="map-mode-seg">
             <button type="button" class="seg-btn active" data-map-mode="urban">
-              主城三江图（8板块）
+              生活地图（涪城优先）
             </button>
             <button type="button" class="seg-btn" data-map-mode="city">
               绵阳全域图（9区县）
@@ -87,6 +87,11 @@
         </div>
 
         <!-- 主城地标图层开关（主城模式显示） -->
+        <div class="scope-bar" id="scope-bar">
+          <label for="map-scope">生活范围</label
+          ><select id="map-scope" aria-label="选择生活地图范围"></select
+          ><span id="scope-caption"></span>
+        </div>
         <div class="cat-bar" id="cat-bar"></div>
 
         <!-- 交互地图舞台 -->
@@ -150,13 +155,20 @@
         <div class="sec-head">
           <span class="sec-seal">域</span>
           <div>
-            <h2>绵阳版图与主城板块</h2>
+            <h2>先认地标，再串片区</h2>
             <p id="zones-progress-txt">
               9 区县 + 8 主城板块 · 手动标注已熟进度
             </p>
           </div>
         </div>
-        <div class="seg-tabs" id="zones-seg" style="margin-bottom: 12px">
+        <div
+          class="seg-tabs local-seg"
+          id="zones-seg"
+          style="margin-bottom: 12px"
+        >
+          <button type="button" class="seg-btn active" data-zones-tab="local">
+            涪城生活认路
+          </button>
           <button type="button" class="seg-btn active" data-zones-tab="urban">
             主城 8 大板块
           </button>
@@ -173,7 +185,7 @@
           <span class="sec-seal">标</span>
           <div>
             <h2>高频生活地标速查</h2>
-            <p>名胜公园 · 美食街区 · 核心商圈 · 高铁机场 · 医院地标</p>
+            <p>学校校区 · 医院院区 · 公园地标 · 商圈与交通</p>
           </div>
         </div>
         <div class="search-box">
@@ -193,10 +205,14 @@
           <input
             type="search"
             id="place-search"
-            placeholder="搜地标、美食、医院或商圈：如 越王楼、马家巷、机场..."
+            placeholder="搜校名/简称/院区/地标，如 绵中、南山实验、西科大"
             autocomplete="off"
           />
           <button type="button" id="place-clear" hidden>清除</button>
+        </div>
+        <div class="scope-bar">
+          <label for="place-scope">查找范围</label
+          ><select id="place-scope" aria-label="选择地标列表范围"></select>
         </div>
         <div class="cat-bar" id="place-cat-bar"></div>
         <div class="cards-grid" id="places-grid"></div>
@@ -253,7 +269,7 @@
             <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
           </svg>
         </span>
-        <span class="tab-tx">板块</span>
+        <span class="tab-tx">认涪城</span>
       </button>
       <button type="button" class="tab" data-tab="places">
         <span class="tab-ic">
@@ -298,8 +314,8 @@
     <div class="toast" id="toast" hidden></div>
 
     <script src="../guard.js"></script>
-    <script src="geo_data.js?v=92"></script>
-    <script src="data.js?v=92"></script>
-    <script src="app.js?v=93"></script>
+    <script src="geo_data.js?v=94"></script>
+    <script src="data.js?v=94"></script>
+    <script src="app.js?v=94"></script>
   </body>
 </html>

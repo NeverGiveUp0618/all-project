@@ -301,7 +301,7 @@
       </a>
       <a class="card" data-app="mianyang" href="view.html?app=mianyang">
         <div class="ic">绵</div>
-        <div class="txt"><div class="t-main">绵阳图鉴</div><div class="t-sub"><span class="summary-item">全域9区县版图</span> · <span class="summary-item">主城三江8板块</span> · <span class="summary-item">地标与指图认路</span></div>
+        <div class="txt"><div class="t-main">绵阳图鉴</div><div class="t-sub"><span class="summary-item">涪城生活认路</span> · <span class="summary-item">学校医院地标</span> · <span class="summary-item">地标与指图认路</span></div>
           <div class="badge"></div></div>
         <span class="no">伍</span><span class="arrow">&#8250;</span>
       </a>
@@ -537,6 +537,8 @@ window.YST_COUNTS={"mangpai":{"plain":78,"qna":11,"selftest":2924,"course":78,"r
       var s=J('mianyang_map_v1',null); if(!s) return null;
       var k=Object.keys(s.known||{}).filter(function(x){return s.known[x];}).length, qd=+s.quizDone||0, p=[];
       if(k) p.push('已熟 <b>'+k+'</b>/17 域');
+      var pk=Object.keys(s.placeKnown||{}).filter(function(x){return s.placeKnown[x];}).length;
+      if(pk) p.push('熟悉地标 <b>'+pk+'</b> 处');
       if(qd) p.push('认路 <b>'+qd+'</b> 题');
       return p.length ? p.join(' · ') : '已熟 <b>0</b>/17 域';
     }

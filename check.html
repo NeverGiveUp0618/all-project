@@ -129,7 +129,8 @@ if (!ls) {
       var s = J('mianyang_map_v1', null);
       if (!s) return '';
       var k = Object.keys(s.known || {}).filter(function (x) { return s.known[x]; }).length, qd = +s.quizDone || 0;
-      return (k || qd) ? ('已熟 ' + k + '/17 域 · 认路 ' + qd + ' 题') : '';
+      var pk=Object.keys(s.placeKnown||{}).filter(function(k){return s.placeKnown[k];}).length;
+      return (k || qd || pk) ? ('已熟 ' + k + '/17 域 · 地标 '+pk+' 处 · 认路 ' + qd + ' 题') : '';
     }]
   ];
   var t = document.getElementById('apps'), any = false;

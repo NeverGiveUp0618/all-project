@@ -7,6 +7,21 @@
   var STORE_KEY = "mianyang_map_v1";
   var THEME_KEY = "mianyang_theme_v1";
 
+  var scopeKey = "mianyang_scope_v1";
+  var focusScope = "fucheng";
+  try {
+    focusScope = localStorage.getItem(scopeKey) || "fucheng";
+  } catch (e) {}
+  if (
+    ["fucheng", "all"]
+      .concat(
+        DATA.LIFE_AREAS.map(function (a) {
+          return "area:" + a.id;
+        }),
+      )
+      .indexOf(focusScope) < 0
+  )
+    focusScope = "fucheng";
   var state = loadState();
   var mapMode = "urban"; // 'urban' 主城三江图 | 'city' 绵阳全域9区县
   var showFengshui = false;
@@ -15,11 +30,12 @@
     food: false,
     mall: false,
     hub: true,
-    hosp: false,
+    hosp: true,
+    school: true,
   };
   var selectedType = "urban"; // 'urban' | 'city' | 'landmark'
   var selectedId = "oldtown";
-  var zonesTab = "urban";
+  var zonesTab = "local";
   var placeQuery = "";
   var placeCatFilter = "all";
 
@@ -36,6 +52,176 @@
   function $(id) {
     return document.getElementById(id);
   }
+  function areaName(id) {
+    var a = DATA.LIFE_AREAS.find(function (a) {
+      return a.id === id;
+    });
+    return a ? a.name : "外区参照";
+  }
+  function scopedPlaces(scope) {
+    scope = scope || focusScope;
+    return DATA.LANDMARKS.filter(function (l) {
+      return (
+        scope === "all" ||
+        (scope === "fucheng"
+          ? l.focusFucheng
+          : l.focusFucheng && l.localArea === scope.replace("area:", ""))
+      );
+    });
+  }
+  function scopeBox() {
+    var p = scopedPlaces();
+    if (!p.length) return GEO.urban.viewBox;
+    var xs = p.map(function (l) {
+        return l.x;
+      }),
+      ys = p.map(function (l) {
+        return l.y;
+      }),
+      minX = Math.min.apply(null, xs),
+      maxX = Math.max.apply(null, xs),
+      minY = Math.min.apply(null, ys),
+      maxY = Math.max.apply(null, ys);
+    var w = Math.max(340, maxX - minX + 150),
+      h = Math.max(260, maxY - minY + 160),
+      cx = (maxX + minX) / 2,
+      cy = (maxY + minY) / 2;
+    return [cx - w / 2, cy - h / 2, w, h].join(" ");
+  }
+  function renderScopes() {
+    var html =
+      '<option value="fucheng">整个涪城生活圈（重点）</option><option value="all">全部已收录地点</option>' +
+      DATA.LIFE_AREAS.map(function (a) {
+        return '<option value="area:' + a.id + '">' + a.name + "</option>";
+      }).join("");
+    ["map-scope", "place-scope"].forEach(function (id) {
+      var el = $(id);
+      el.innerHTML = html;
+      el.value = focusScope;
+    });
+    $("scope-bar").hidden = mapMode === "city";
+    $("scope-caption").textContent =
+      "当前范围 " + scopedPlaces().length + " 处 · 学校、医院按校区/院区核对";
+  }
+  function setScope(value) {
+    mapMode = "urban";
+    focusScope = value;
+    try {
+      localStorage.setItem(scopeKey, value);
+    } catch (e) {}
+    resetZoom();
+    if (value.indexOf("area:") === 0) {
+      var first = scopedPlaces()[0];
+      selectedType = "landmark";
+      selectedId = first.id;
+      activeCats[first.cat] = true;
+    } else {
+      selectedType = "urban";
+      selectedId = "oldtown";
+    }
+    renderMapView();
+    renderPlacesView();
+  }
+  function focusPlace(lm) {
+    requestAnimationFrame(function () {
+      var vp = $("map-viewport"),
+        svg = $("map-canvas").querySelector("svg"),
+        b = svg.viewBox.baseVal,
+        u = Math.min(vp.clientWidth / b.width, vp.clientHeight / b.height);
+      scale = 3.2;
+      panX = -(lm.x - b.x - b.width / 2) * u * scale;
+      panY = -(lm.y - b.y - b.height / 2) * u * scale;
+      updateTransform();
+    });
+  }
+  function localGuideHTML() {
+    var anchors = {
+      core: [
+        "lm_linyuan",
+        "lm_renmin",
+        "lm_tieniu",
+        "lm_hosp_zx",
+        "hosp_tumor",
+      ],
+      west: [
+        "lm_train",
+        "lm_fcwanda",
+        "sch_mianzhong",
+        "sch_mnu",
+        "hosp_women",
+      ],
+      garden: ["sch_dongchen", "sch_mzsy", "sch_nssy", "sch_med_s", "lm_yydh"],
+      north: ["sch_swust", "place_shengshui", "place_luohan", "bridge_qingyi"],
+      south: [
+        "sch_nanshan",
+        "bridge_nanhe",
+        "lm_126",
+        "lm_airport",
+        "hosp_sanjiang",
+        "lm_jkwanda",
+      ],
+      rural: ["town_wujia", "town_yangjia", "town_fenggu", "hub_yuhuang"],
+    };
+    return (
+      '<div class="local-guide-intro">先记这六组方位，再用学校、医院和桥梁把它们串起来。这里是记忆顺序，不是规划好的出行线路。</div><div class="local-guides">' +
+      DATA.LIFE_AREAS.map(function (a, i) {
+        return (
+          '<article class="zitem"><span class="ic-tag">' +
+          (i + 1) +
+          " / 6 · " +
+          scopedPlaces("area:" + a.id).length +
+          " 处</span><h3>" +
+          a.name +
+          "</h3><p>" +
+          a.hint +
+          '</p><div class="anchor-list">' +
+          anchors[a.id]
+            .map(function (id, j) {
+              var l = DATA.LANDMARKS.find(function (l) {
+                return l.id === id;
+              });
+              return (
+                '<button class="act-btn" type="button" data-locate-lm="' +
+                id +
+                '">' +
+                (j + 1) +
+                " " +
+                l.name +
+                "</button>"
+              );
+            })
+            .join("") +
+          "</div></article>"
+        );
+      }).join("") +
+      '</div><h3 class="local-section-title">容易叫混的名字</h3><div class="local-guides">' +
+      DATA.QUICK_CONFUSIONS.map(function (c) {
+        return (
+          '<article class="zitem"><h3>' +
+          c.title +
+          "</h3><p>" +
+          c.text +
+          '</p><div class="ic-acts">' +
+          c.ids
+            .map(function (id) {
+              return (
+                '<button class="act-btn" type="button" data-locate-lm="' +
+                id +
+                '">看 ' +
+                DATA.LANDMARKS.find(function (l) {
+                  return l.id === id;
+                }).name +
+                "</button>"
+              );
+            })
+            .join("") +
+          "</div></article>"
+        );
+      }).join("") +
+      "</div>"
+    );
+  }
+
   function getScrollTop() {
     return (
       window.scrollY ||
@@ -57,7 +243,14 @@
   }
 
   function loadState() {
-    var def = { v: 1, known: {}, quizRight: 0, quizDone: 0 };
+    var def = {
+      v: 1,
+      known: {},
+      placeKnown: {},
+      quizWrong: {},
+      quizRight: 0,
+      quizDone: 0,
+    };
     try {
       var raw = localStorage.getItem(STORE_KEY);
       var saved = raw ? JSON.parse(raw) : {};
@@ -85,6 +278,20 @@
       );
       if (!def.quizWrong || typeof def.quizWrong !== "object")
         def.quizWrong = {};
+      if (
+        !def.placeKnown ||
+        typeof def.placeKnown !== "object" ||
+        Array.isArray(def.placeKnown)
+      )
+        def.placeKnown = {};
+      Object.keys(def.placeKnown).forEach(function (id) {
+        if (
+          !DATA.LANDMARKS.some(function (l) {
+            return l.id === id;
+          })
+        )
+          delete def.placeKnown[id];
+      });
       return def;
     } catch (e) {
       return def;
@@ -104,6 +311,10 @@
     }).length;
     var parts = [];
     if (k) parts.push("已熟 " + k + "/17 域");
+    var pk = Object.keys(state.placeKnown || {}).filter(function (k) {
+      return state.placeKnown[k];
+    }).length;
+    if (pk) parts.push("熟悉地标 " + pk + " 处");
     if (state.quizDone) parts.push("认路 " + state.quizDone + " 题");
     if (!parts.length) parts.push("已熟 0/17 域");
     try {
@@ -269,6 +480,7 @@
       if (
         canvas.clientWidth < 600 &&
         zoom < 1.6 &&
+        svg.querySelectorAll(".lm-dot").length > 18 &&
         !g.classList.contains("selected")
       )
         return;
@@ -401,9 +613,10 @@
     });
     var landmarks = q
       ? ""
-      : DATA.LANDMARKS.filter(function (l) {
-          return activeCats[l.cat];
-        })
+      : scopedPlaces()
+          .filter(function (l) {
+            return activeCats[l.cat];
+          })
           .sort(function (a, b) {
             return Number(b.id === selectedId) - Number(a.id === selectedId);
           })
@@ -435,14 +648,14 @@
               '" y="' +
               (l.y - 12) +
               '">' +
-              l.name.replace(/（.*）/, "") +
+              (l.mapLabel || l.name.replace(/（.*）/, "")) +
               "</text></g>"
             );
           })
           .join("");
     return (
       '<svg class="my-svg" viewBox="' +
-      geo.viewBox +
+      (q ? geo.viewBox : scopeBox()) +
       '" role="group" aria-label="主城地理认路图，生活板块范围为示意">' +
       zones +
       roads +
@@ -632,6 +845,23 @@
             zn.tips +
             "</div>"
           : "");
+      box.insertAdjacentHTML(
+        "beforeend",
+        '<div class="place-context"><p class="ic-sub">' +
+          lm.district +
+          " · " +
+          areaName(lm.localArea) +
+          (lm.address ? " · " + lm.address : "") +
+          "</p>" +
+          (lm.memory ? '<p class="ic-tip">' + lm.memory + "</p>" : "") +
+          '<button class="act-btn ' +
+          (state.placeKnown[lm.id] ? "on" : "") +
+          '" type="button" data-place-known="' +
+          lm.id +
+          '">' +
+          (state.placeKnown[lm.id] ? "已熟地标 · 撤销" : "标为已熟地标") +
+          "</button></div>",
+      );
       box.insertAdjacentHTML("beforeend", nearbyPlaces(lm));
       return;
     }
@@ -728,6 +958,7 @@
   }
 
   function renderMapView() {
+    renderScopes();
     document.querySelectorAll("#map-mode-seg .seg-btn").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-map-mode") === mapMode);
     });
@@ -749,13 +980,25 @@
       return state.known[k];
     }).length;
     $("zones-progress-txt").textContent =
-      "已手动标注熟悉 " + kCount + " / 17 个区县与板块";
+      "已手动标注熟悉 " +
+      kCount +
+      " / 17 个区县与板块 · 熟悉地标 " +
+      Object.keys(state.placeKnown).filter(function (id) {
+        return state.placeKnown[id];
+      }).length +
+      " 处";
     document.querySelectorAll("#zones-seg .seg-btn").forEach(function (b) {
       b.classList.toggle(
         "active",
         b.getAttribute("data-zones-tab") === zonesTab,
       );
     });
+    if (zonesTab === "local") {
+      $("zones-grid").innerHTML = localGuideHTML();
+      $("zones-grid").classList.add("guide-layout");
+      return;
+    }
+    $("zones-grid").classList.remove("guide-layout");
     if (zonesTab === "urban") {
       $("zones-grid").innerHTML = DATA.URBAN_ZONES.map(function (z) {
         var kn = !!state.known["urban:" + z.id];
@@ -821,11 +1064,12 @@
 
   /* ===== 渲染生活地标页 ===== */
   function renderPlacesView() {
+    renderScopes();
     $("place-cat-bar").innerHTML =
       '<button type="button" class="cchip' +
       (placeCatFilter === "all" ? " on" : "") +
       '" data-pcat="all">全部（' +
-      DATA.LANDMARKS.length +
+      scopedPlaces().length +
       "）</button>" +
       DATA.LANDMARK_CATS.map(function (c) {
         return (
@@ -843,10 +1087,22 @@
       }).join("");
 
     var q = placeQuery.trim().toLowerCase();
-    var list = DATA.LANDMARKS.filter(function (l) {
+    var list = scopedPlaces().filter(function (l) {
       if (placeCatFilter !== "all" && l.cat !== placeCatFilter) return false;
       if (!q) return true;
-      return (l.name + " " + l.brief).toLowerCase().indexOf(q) !== -1;
+      return (
+        (
+          l.name +
+          " " +
+          l.brief +
+          " " +
+          (l.aliases || []).join(" ") +
+          " " +
+          (l.address || "")
+        )
+          .toLowerCase()
+          .indexOf(q) !== -1
+      );
     });
 
     $("places-grid").innerHTML = list.length
@@ -870,6 +1126,11 @@
               l.brief +
               "</p>" +
               '<div class="ic-acts">' +
+              '<button type="button" class="act-btn" data-place-known="' +
+              l.id +
+              '">' +
+              (state.placeKnown[l.id] ? "已熟地标 · 撤销" : "标为已熟地标") +
+              "</button>" +
               '<button type="button" class="act-btn on" data-locate-lm="' +
               l.id +
               '">在地图上看</button>' +
@@ -904,7 +1165,131 @@
     renderQuizView();
   }
 
+  function shuffleLocal(items) {
+    for (var i = items.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)),
+        t = items[i];
+      items[i] = items[j];
+      items[j] = t;
+    }
+    return items;
+  }
+  function localQuizIntro() {
+    var n = Object.keys(state.quizWrong || {}).filter(function (k) {
+      return k.indexOf("place:") === 0;
+    }).length;
+    return (
+      '<div class="quiz-box local-quiz-intro"><span class="ic-tag">先熟悉整个涪城</span><h3>涪城地标快问</h3><p>学校、医院、桥梁和集镇分别归在哪组认路方位？每轮8题，答后可回地图核对。</p><button class="btn-pri" type="button" data-local-start="1">开始涪城快问</button> <button class="act-btn" type="button" data-local-wrong="1">涪城错题（' +
+      n +
+      "）</button></div>"
+    );
+  }
+  function startLocalQuiz(wrongOnly) {
+    var pool = scopedPlaces("fucheng").filter(function (p) {
+      return (
+        DATA.LIFE_AREAS.some(function (a) {
+          return a.id === p.localArea;
+        }) &&
+        (!wrongOnly || state.quizWrong["place:" + p.id])
+      );
+    });
+    if (!pool.length) {
+      showToast("当前没有涪城地标错题");
+      return;
+    }
+    quiz = {
+      kind: "local",
+      list: shuffleLocal(pool)
+        .slice(0, 8)
+        .map(function (p) {
+          var other = shuffleLocal(
+            DATA.LIFE_AREAS.filter(function (a) {
+              return a.id !== p.localArea;
+            }),
+          )
+            .slice(0, 3)
+            .map(function (a) {
+              return a.id;
+            });
+          return {
+            place: p,
+            options: shuffleLocal(other.concat([p.localArea])),
+          };
+        }),
+      idx: 0,
+      picked: null,
+      right: 0,
+    };
+    renderQuizView();
+  }
+  function renderLocalQuiz() {
+    var stage = $("quiz-stage");
+    if (quiz.idx >= quiz.list.length) {
+      stage.innerHTML =
+        '<div class="quiz-box"><span class="ic-tag">涪城快问完成</span><h3 class="quiz-q">答对 ' +
+        quiz.right +
+        " / " +
+        quiz.list.length +
+        ' 题</h3><p>把容易叫混的校区、院区，再放回地图看一遍。</p><button type="button" class="btn-pri" data-local-start="1">再练一轮</button> <button type="button" class="act-btn" data-local-wrong="1">重练涪城错题</button> <button type="button" class="act-btn" data-region-home="1">切换区域指图</button></div>';
+      return;
+    }
+    var item = quiz.list[quiz.idx],
+      p = item.place,
+      answered = quiz.picked !== null,
+      correct = quiz.picked === p.localArea;
+    stage.innerHTML =
+      '<div class="quiz-box"><span class="ic-tag">涪城快问 ' +
+      (quiz.idx + 1) +
+      " / " +
+      quiz.list.length +
+      '</span><h3 class="quiz-q">本图把“' +
+      p.name +
+      '”归在哪组认路方位？</h3><p class="ic-sub">按本站六组生活方位回忆，不是行政区划或导航考试。</p><div class="local-answers">' +
+      item.options
+        .map(function (id) {
+          return (
+            '<button type="button" class="act-btn' +
+            (answered && id === p.localArea
+              ? " answer-right"
+              : answered && id === quiz.picked
+                ? " answer-wrong"
+                : "") +
+            '" data-local-answer="' +
+            id +
+            '" ' +
+            (answered ? "disabled" : "") +
+            ">" +
+            areaName(id) +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      (answered
+        ? '<div class="quiz-fb' +
+          (correct ? "" : " err") +
+          '"><b>' +
+          (correct ? "答对了。" : "再记一次：") +
+          areaName(p.localArea) +
+          "</b><p>" +
+          (p.memory ||
+            DATA.LIFE_AREAS.find(function (a) {
+              return a.id === p.localArea;
+            }).hint) +
+          '</p><button type="button" class="act-btn" data-locate-lm="' +
+          p.id +
+          '">在地图上看这个地点</button></div><button type="button" class="btn-pri" data-local-next="1">' +
+          (quiz.idx + 1 < quiz.list.length ? "下一题" : "看本轮成绩") +
+          "</button>"
+        : "") +
+      "</div>";
+  }
+
   function renderQuizView() {
+    if (quiz && quiz.kind === "local") {
+      renderLocalQuiz();
+      return;
+    }
     var stage = $("quiz-stage");
     if (!quiz) {
       var acc = state.quizDone
@@ -919,9 +1304,12 @@
         "</b></div>" +
         '<p class="quiz-q">随机抽取 8 道「指图认路」题（涵盖绵阳 9 区县 + 主城 8 大板块），答题前隐藏地名，直接点出对应区域；答后显示名称与解析。</p>' +
         '<button type="button" class="btn-pri" data-quiz-start="1">开始指图认路（8 题）</button> <button type="button" class="act-btn" data-quiz-wrong="1">错题再练（' +
-        Object.keys(state.quizWrong || {}).length +
+        Object.keys(state.quizWrong || {}).filter(function (k) {
+          return k.indexOf("place:") !== 0;
+        }).length +
         "）</button>" +
         "</div>";
+      stage.insertAdjacentHTML("afterbegin", localQuizIntro());
       return;
     }
 
@@ -1002,6 +1390,11 @@
 
   /* ===== 事件绑定（含拖动缩放与点击辨别） ===== */
   function bindEvents() {
+    ["map-scope", "place-scope"].forEach(function (id) {
+      $(id).addEventListener("change", function () {
+        setScope(this.value);
+      });
+    });
     $("btn-theme").addEventListener("click", function () {
       applyTheme(
         (document.documentElement.getAttribute("data-theme") || "light") ===
@@ -1204,6 +1597,18 @@
         }
       }
 
+      var pk = e.target.closest && e.target.closest("[data-place-known]");
+      if (pk) {
+        var id = pk.dataset.placeKnown;
+        if (state.placeKnown[id]) delete state.placeKnown[id];
+        else state.placeKnown[id] = Date.now();
+        saveState();
+        renderMapInfo();
+        renderPlacesView();
+        renderZonesView();
+        return;
+      }
+
       var kn = e.target.closest
         ? e.target.closest("[data-toggle-known]")
         : null;
@@ -1237,6 +1642,8 @@
         mapMode = "urban";
         selectedType = "urban";
         selectedId = lu.getAttribute("data-locate-urban");
+        if (["xianhai", "youxian_core", "xiaojian"].indexOf(selectedId) >= 0)
+          focusScope = "all";
         resetZoom();
         renderMapView();
         showView("view-map", true);
@@ -1258,21 +1665,22 @@
         var lObj = DATA.LANDMARKS.filter(function (x) {
           return x.id === lid;
         })[0];
-        if (lObj) activeCats[lObj.cat] = true;
+        if (lObj) {
+          activeCats[lObj.cat] = true;
+          if (scopedPlaces().indexOf(lObj) < 0) {
+            focusScope = lObj.focusFucheng ? "fucheng" : "all";
+            try {
+              localStorage.setItem(scopeKey, focusScope);
+            } catch (e) {}
+          }
+        }
         mapMode = "urban";
         selectedType = "landmark";
         selectedId = lid;
         resetZoom();
         renderMapView();
         showView("view-map", true);
-        requestAnimationFrame(function () {
-          var vp = $("map-viewport"),
-            u = Math.min(vp.clientWidth / 1000, vp.clientHeight / 680);
-          scale = 2.5;
-          panX = -(lObj.x - 500) * u * scale;
-          panY = -(lObj.y - 340) * u * scale;
-          updateTransform();
-        });
+        focusPlace(lObj);
         return;
       }
 
@@ -1280,6 +1688,48 @@
       if (pc) {
         placeCatFilter = pc.getAttribute("data-pcat");
         renderPlacesView();
+        return;
+      }
+
+      if (e.target.closest && e.target.closest("[data-local-start]")) {
+        startLocalQuiz(false);
+        return;
+      }
+      if (e.target.closest && e.target.closest("[data-local-wrong]")) {
+        startLocalQuiz(true);
+        return;
+      }
+      if (e.target.closest && e.target.closest("[data-region-home]")) {
+        quiz = null;
+        renderQuizView();
+        return;
+      }
+      var answer = e.target.closest && e.target.closest("[data-local-answer]");
+      if (answer && quiz && quiz.kind === "local" && quiz.picked === null) {
+        var item = quiz.list[quiz.idx],
+          choice = answer.dataset.localAnswer;
+        if (item.options.indexOf(choice) < 0) return;
+        quiz.picked = choice;
+        state.quizDone++;
+        if (choice === item.place.localArea) {
+          state.quizRight++;
+          quiz.right++;
+          delete state.quizWrong["place:" + item.place.id];
+        } else state.quizWrong["place:" + item.place.id] = true;
+        saveState();
+        renderQuizView();
+        return;
+      }
+      if (
+        e.target.closest &&
+        e.target.closest("[data-local-next]") &&
+        quiz &&
+        quiz.kind === "local" &&
+        quiz.picked !== null
+      ) {
+        quiz.idx++;
+        quiz.picked = null;
+        renderQuizView();
         return;
       }
 
@@ -1329,6 +1779,11 @@
       savedTheme = localStorage.getItem(THEME_KEY) || "light";
     } catch (e) {}
     applyTheme(savedTheme);
+    if (focusScope.indexOf("area:") === 0) {
+      var first = scopedPlaces()[0];
+      selectedType = "landmark";
+      selectedId = first.id;
+    }
     renderMapView();
     renderZonesView();
     renderPlacesView();
