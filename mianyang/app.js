@@ -1783,6 +1783,7 @@
       var first = scopedPlaces()[0];
       selectedType = "landmark";
       selectedId = first.id;
+      activeCats[first.cat] = true;
     }
     renderMapView();
     renderZonesView();

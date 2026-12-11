@@ -306,6 +306,9 @@ second.window.close();
 const scopedReload=app(null,'area:north');
 ok(scopedReload.window.document.querySelector('#map-info .ic-title').textContent.includes('西南科技大学'), 'Reloaded scope has matching selected landmark');
 scopedReload.window.close();
+const westReload=app(null,'area:west');
+ok(westReload.window.document.querySelector('#map-canvas [data-lm-id=lm_fcwanda]'), 'Reloaded west scope enables selected shopping anchor layer');
+westReload.window.close();
 const malformed = app(
   '{"known":null,"quizDone":-5,"quizRight":20,"quizWrong":null}',
 );
