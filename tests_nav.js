@@ -40,10 +40,10 @@ setTimeout(() => {
   const nos = cards.map(c => c.querySelector('.no').textContent);
 
   console.log('\n== 顺序固定 ==');
-  ok(cards.length === 11, '11 张卡片（金刚长寿与识症医鉴置于八字日练之下）');
-  ok(keys.join() === 'mangpai,bazi,jingang,yishi,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse',
+  ok(cards.length === 12, '12 张卡片（绵阳图鉴紧随识症医鉴）');
+  ok(keys.join() === 'mangpai,bazi,jingang,yishi,mianyang,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse',
      '顺序＝html 原序（即便 lrcourse 用了 99 次也没被提到前面）');
-  ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖,拾,拾壹', '序号壹到拾壹，没乱');
+  ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖,拾,拾壹,拾贰', '序号壹到拾贰，没乱');
   ok(!/appendChild\(c\)/.test(html) || !/sort\(function\(a,b\)/.test(html),
      '源码里没有按频率重排的逻辑');
 
@@ -91,7 +91,7 @@ setTimeout(() => {
 
   console.log('\n== 两处 App 名一致 ==');
   const names = [...html.matchAll(/(\w+):'([^']+)'/g)].filter(m => keys.includes(m[1]));
-  ok(names.length === 11, 'index.html 的 NAMES 覆盖 11 个 App');
+  ok(names.length === 12, 'index.html 的 NAMES 覆盖 12 个 App');
   ok(names.every(m => new RegExp(m[1] + '\\s*:\\s*\\{u:').test(view)), 'view.html 的 APP 表也都有');
 
   console.log('\n== 进度备份 ==');

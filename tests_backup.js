@@ -13,7 +13,7 @@ for(let i=1;i<=126;i++)q[i]=1;
 for(let i=1;i<=25;i++)lr['L'+String(i).padStart(2,'0')]=100;
 for(let i=1;i<=200;i++)gs['A#'+i]=1;
 for(let i=1;i<=421;i++)srs['k'+i]={reviews:3,next:1756000000000};
-const store={bazi_cat_stats:JSON.stringify({财:{a:200,e:40},官:{a:150,e:22}}),
+const store={mianyang_map_v1:JSON.stringify({known:{'city:zitong':1},quizDone:4,quizRight:3,quizWrong:{'urban:xianhai':true}}),bazi_cat_stats:JSON.stringify({财:{a:200,e:40},官:{a:150,e:22}}),
  bazi_course_seen:JSON.stringify(seen),bazi_course_read:JSON.stringify(read),
  liuren_course_read:JSON.stringify(lr),liuren_course_qseen:JSON.stringify(q),
  guanshan_read:JSON.stringify(gs),guanshan_srs:JSON.stringify(srs)};

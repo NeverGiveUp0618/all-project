@@ -124,6 +124,12 @@ if (!ls) {
       if (!s) return '';
       var v = Object.keys(s.viewed || {}).length, sv = Object.keys(s.saved || {}).filter(function (k) { return s.saved[k]; }).length;
       return (v || sv) ? ('已识 ' + v + ' 症 · 收藏 ' + sv + ' 条') : '';
+    }],
+    ['绵阳图鉴', function () {
+      var s = J('mianyang_map_v1', null);
+      if (!s) return '';
+      var k = Object.keys(s.known || {}).filter(function (x) { return s.known[x]; }).length, qd = +s.quizDone || 0;
+      return (k || qd) ? ('已熟 ' + k + '/17 域 · 认路 ' + qd + ' 题') : '';
     }]
   ];
   var t = document.getElementById('apps'), any = false;
