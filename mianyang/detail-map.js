@@ -19,6 +19,7 @@
   };
   function status(message) {
     el("detail-status").textContent = message;
+    el("detail-status").parentElement.hidden = !message;
   }
   function activate() {
     if (simplified) return;
@@ -32,49 +33,33 @@
   function fallback(message) {
     ready = false;
     el("map-stage").classList.remove("vector-ready");
-    status(message || "当前为简图；详细道路需要联网加载。");
+    status(message || "正在使用简图，联网后可查看详细道路。");
     el("detail-retry").hidden = false;
     el("detail-simple").hidden = true;
   }
   function describe() {
-    if (!ready || !map) return;
-    var z = map.getZoom();
-    status(
-      "详细地图 · " +
-        (z < 11
-          ? "区县与干道"
-          : z < 14
-            ? "街镇与主要道路"
-            : z < 16
-              ? "街道、学校与医院"
-              : "支路、建筑与周边地点") +
-        " · " +
-        z.toFixed(1) +
-        "级",
-    );
+    if (ready && map) status("");
   }
   function features() {
     return {
       type: "FeatureCollection",
-      features: D.LANDMARKS
-        .filter(function (p) {
-          return (
-            p.located !== false && Number.isFinite(p.lon) && config.cats[p.cat]
-          );
-        })
-        .map(function (p) {
-          return {
-            type: "Feature",
-            geometry: { type: "Point", coordinates: [p.lon, p.lat] },
-            properties: {
-              id: p.id,
-              name: p.name,
-              color: colors[p.cat],
-              selected: config.selectedId === p.id ? 1 : 0,
-              minZoom: p.minZoom || 13,
-            },
-          };
-        }),
+      features: D.LANDMARKS.filter(function (p) {
+        return (
+          p.located !== false && Number.isFinite(p.lon) && config.cats[p.cat]
+        );
+      }).map(function (p) {
+        return {
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [p.lon, p.lat] },
+          properties: {
+            id: p.id,
+            name: p.name,
+            color: colors[p.cat],
+            selected: config.selectedId === p.id ? 1 : 0,
+            minZoom: p.minZoom || 13,
+          },
+        };
+      }),
     };
   }
   function districtFeatures() {
@@ -115,7 +100,7 @@
         type: "symbol",
         source: "yst-places",
         minzoom: z,
-        filter: filter,
+        filter: ["all",filter,["==",["get","selected"],0]],
         layout: {
           "text-field": ["get", "name"],
           "text-font": ["Noto Sans Regular"],
@@ -228,11 +213,11 @@
   function init() {
     if (map || simplified) return;
     if (!navigator.onLine) {
-      fallback("当前离线：显示本地简图与地点资料。联网后可加载详细地图。");
+      fallback("当前离线，仍可查看简图和地点介绍。");
       return;
     }
     if (!window.maplibregl) {
-      fallback("详细地图组件未加载，已保留简图。");
+      fallback("地图暂时没加载好，可先看简图。");
       return;
     }
     try {
@@ -261,10 +246,9 @@
         new maplibregl.ScaleControl({ unit: "metric" }),
         "bottom-left",
       );
-      status("正在加载详细底图，可先浏览简图与区县资料…");
+      status("地图加载中…");
       timer = setTimeout(function () {
-        if (!ready)
-          fallback("详细底图暂未加载完成，简图仍可使用。可稍后重试。");
+        if (!ready) fallback("暂时加载较慢，先用简图看看。");
       }, 16000);
       map.on("load", function () {
         layers();
@@ -336,7 +320,7 @@
         map.remove();
         map = null;
       }
-      fallback("详细地图暂不可用，已显示本地简图。");
+      fallback("地图暂时没加载好，可先看简图。");
     }
   }
   window.MIANYANG_DETAIL = {
@@ -393,7 +377,7 @@
         map = null;
       }
       ready = false;
-      pendingLocation=null;
+      pendingLocation = null;
       el("detail-map").innerHTML = "";
       init();
     },
@@ -404,7 +388,7 @@
         map.remove();
         map = null;
       }
-      fallback("本地简图 · 放大重新绘制；查看街道和建筑请加载详细地图。");
+      fallback("正在使用简图，联网后可查看详细道路。");
     },
   };
   el("detail-retry").addEventListener("click", window.MIANYANG_DETAIL.retry);

@@ -11,7 +11,7 @@
     <link rel="icon" href="../icon192.png" />
     <link rel="apple-touch-icon" href="../icon180.png" />
     <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css?v=96" />
-    <link rel="stylesheet" href="style.css?v=96" />
+    <link rel="stylesheet" href="style.css?v=97" />
   </head>
   <body>
     <a
@@ -51,16 +51,16 @@
           <span class="brand-seal">绵</span>
           <div class="brand-txt">
             <strong>绵阳图鉴</strong>
-            <small>九区县详细图鉴 · 学校医院地标 · 放大看街巷</small>
+            <small>看地图，熟悉绵阳</small>
           </div>
         </div>
         <button
           type="button"
           class="icon-btn"
           id="btn-theme"
-          aria-label="切换素纸与玄青主题"
+          aria-label="切换日间或夜间"
         >
-          <span class="theme-dot"></span><span id="theme-lbl">玄青版</span>
+          <span class="theme-dot"></span><span id="theme-lbl">夜间</span>
         </button>
       </div>
     </header>
@@ -68,39 +68,52 @@
     <main class="main">
       <!-- 视图一：交互双层矢量地图 -->
       <section class="view active" id="view-map" aria-label="绵阳交互矢量地图">
-        <div class="mode-bar">
-          <div class="seg-tabs" id="map-mode-seg">
-            <button type="button" class="seg-btn active" data-map-mode="urban">
-              详细生活地图
-            </button>
-            <button type="button" class="seg-btn" data-map-mode="city">
-              绵阳全域图（9区县）
-            </button>
+        <div class="map-toolbar">
+          <label class="sr-only" for="map-scope">选择区县</label>
+          <select id="map-scope" aria-label="选择区县"></select>
+          <div class="map-search-wrap">
+            <label class="sr-only" for="map-search">搜索地点</label>
+            <input
+              id="map-search"
+              type="search"
+              placeholder="搜学校、医院、景点"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls="map-results"
+              aria-expanded="false"
+            />
+            <div
+              id="map-results"
+              class="map-results"
+              role="listbox"
+              aria-label="搜索结果"
+              hidden
+            ></div>
           </div>
-          <button
-            type="button"
-            class="fs-btn"
-            id="btn-fengshui"
-            aria-pressed="false"
-          >
-            山水格局
-          </button>
+          <details id="map-more" class="map-more">
+            <summary aria-label="更多地图选项">更多</summary>
+            <div class="map-more-panel">
+              <button class="act-btn" id="detail-simple" type="button" hidden>
+                离线简图
+              </button>
+              <button
+                class="act-btn"
+                id="btn-fengshui"
+                type="button"
+                aria-pressed="false"
+              >
+                山水介绍
+              </button>
+              <a class="act-btn" href="sources.html">地图说明</a>
+            </div>
+          </details>
         </div>
-
-        <!-- 主城地标图层开关（主城模式显示） -->
-        <div class="scope-bar" id="scope-bar">
-          <label for="map-scope">生活范围</label
-          ><select id="map-scope" aria-label="选择生活地图范围"></select
-          ><span id="scope-caption"></span>
-        </div>
-        <div class="cat-bar" id="cat-bar"></div>
-
+        <div class="cat-bar" id="cat-bar" aria-label="筛选地点类型"></div>
         <div class="detail-statusbar">
-          <span id="detail-status" role="status">正在准备详细地图…</span
+          <span id="detail-status" role="status">正在加载地图…</span
           ><button class="act-btn" id="detail-retry" type="button" hidden>
-            加载详细地图</button
-          ><button class="act-btn" id="detail-simple" type="button" hidden>
-            使用简图
+            重试加载
           </button>
         </div>
         <!-- 交互地图舞台 -->
@@ -111,7 +124,13 @@
             </div>
             <div id="detail-map" aria-label="可逐级放大的详细地图"></div>
             <div class="map-tools" aria-label="地图缩放控制">
-              <button type="button" class="mtool" id="btn-zoom-in" title="放大">
+              <button
+                type="button"
+                class="mtool"
+                id="btn-zoom-in"
+                title="放大"
+                aria-label="放大地图"
+              >
                 +
               </button>
               <button
@@ -119,6 +138,7 @@
                 class="mtool"
                 id="btn-zoom-out"
                 title="缩小"
+                aria-label="缩小地图"
               >
                 −
               </button>
@@ -126,13 +146,14 @@
                 type="button"
                 class="mtool"
                 id="btn-zoom-reset"
-                title="重置视图"
+                title="回到所选区县"
+                aria-label="回到所选区县"
               >
-                复
+                归位
               </button>
             </div>
             <div class="map-compass" aria-hidden="true">北 ↑</div>
-            <div class="map-hint" id="map-hint">
+            <div class="map-hint sr-only" id="map-hint">
               点击任意板块或地标查看详情 · 支持拖动与缩放
             </div>
           </div>
@@ -146,16 +167,12 @@
           </aside>
         </div>
         <p class="map-source">
-          生活板块为概略范围，地标是认路参照，实际路线请查导航。<a
-            href="sources.html"
-            >资料与地图说明</a
-          >
-          · ©
+          <a href="sources.html">地图说明</a> · ©
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"
             rel="noopener"
-            >OpenStreetMap contributors</a
+            >OpenStreetMap</a
           >
         </p>
       </section>
@@ -163,28 +180,11 @@
       <!-- 视图二：全域区县与主城板块速览 -->
       <section class="view" id="view-zones" aria-label="区县与板块图鉴">
         <div class="sec-head">
-          <span class="sec-seal">域</span>
           <div>
-            <h2>先认地标，再串片区</h2>
-            <p id="zones-progress-txt">
-              9 区县 + 8 主城板块 · 手动标注已熟进度
-            </p>
+            <h2>了解绵阳</h2>
+            <p>选一个区县，看看怎么认路。</p>
+            <p id="zones-progress-txt" class="ic-sub"></p>
           </div>
-        </div>
-        <div
-          class="seg-tabs local-seg"
-          id="zones-seg"
-          style="margin-bottom: 12px"
-        >
-          <button type="button" class="seg-btn active" data-zones-tab="local">
-            涪城生活认路
-          </button>
-          <button type="button" class="seg-btn active" data-zones-tab="urban">
-            主城 8 大板块
-          </button>
-          <button type="button" class="seg-btn" data-zones-tab="city">
-            九区县详解
-          </button>
         </div>
         <div class="cards-grid" id="zones-grid"></div>
       </section>
@@ -194,8 +194,8 @@
         <div class="sec-head">
           <span class="sec-seal">标</span>
           <div>
-            <h2>高频生活地标速查</h2>
-            <p>学校校区 · 医院院区 · 公园地标 · 商圈与交通</p>
+            <h2>找地点</h2>
+            <p>按区县和类型找学校、医院、景点。</p>
           </div>
         </div>
         <div class="search-box">
@@ -215,13 +215,13 @@
           <input
             type="search"
             id="place-search"
-            placeholder="搜校名/简称/院区/地标，如 绵中、南山实验、西科大"
+            placeholder="搜名称或简称，比如西科大、三医院"
             autocomplete="off"
           />
           <button type="button" id="place-clear" hidden>清除</button>
         </div>
         <div class="scope-bar">
-          <label for="place-scope">查找范围</label
+          <label for="place-scope">区县</label
           ><select id="place-scope" aria-label="选择地标列表范围"></select>
         </div>
         <div class="cat-bar" id="place-cat-bar"></div>
@@ -247,29 +247,8 @@
             <line x1="15" y1="6" x2="15" y2="21" />
           </svg>
         </span>
-        <span class="tab-tx">地图</span>
-      </button>
-      <button type="button" class="tab" data-tab="zones">
-        <span class="tab-ic">
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
-            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
-            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
-            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
-          </svg>
-        </span>
-        <span class="tab-tx">区县图鉴</span>
-      </button>
-      <button type="button" class="tab" data-tab="places">
+        <span class="tab-tx">地图</span></button
+      ><button type="button" class="tab" data-tab="places">
         <span class="tab-ic">
           <svg
             viewBox="0 0 24 24"
@@ -287,7 +266,26 @@
             <circle cx="12" cy="10" r="2.3" />
           </svg>
         </span>
-        <span class="tab-tx">地标</span>
+        <span class="tab-tx">找地点</span></button
+      ><button type="button" class="tab" data-tab="zones">
+        <span class="tab-ic">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
+          </svg>
+        </span>
+        <span class="tab-tx">了解绵阳</span>
       </button>
     </nav>
 
@@ -298,7 +296,7 @@
     <script src="data.js?v=96"></script>
     <script src="details.js?v=96"></script>
     <script src="vendor/maplibre/maplibre-gl.js?v=96"></script>
-    <script src="detail-map.js?v=96"></script>
-    <script src="app.js?v=96"></script>
+    <script src="detail-map.js?v=97"></script>
+    <script src="app.js?v=97"></script>
   </body>
 </html>

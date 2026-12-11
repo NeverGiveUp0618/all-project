@@ -140,8 +140,10 @@ ok(
   "Opening district guide selects actual detail scope",
 );
 ok(
-  d.querySelector("#map-info .district-guide").textContent.includes("江油北站"),
-  "District inspector includes useful local confusions",
+  d
+    .querySelector('[data-guide="jiangyou"] .district-guide')
+    .textContent.includes("江油北站"),
+  "Detailed reading remains available outside compact map card",
 );
 click("[data-tab=places]");
 ok(
@@ -161,15 +163,15 @@ ok(
   !d.querySelector('#places-grid [data-locate-lm^="directory_"]'),
   "Unlocated directory entry cannot pretend to be a pin",
 );
-scope("fucheng");
+scope("district:fucheng");
 d.getElementById("place-search").value = "绵中";
 d.getElementById("place-search").dispatchEvent(new w.Event("input"));
 ok(
-  d.querySelector("#places-grid [data-locate-lm=sch_mianzhong]") &&
-    d.querySelector("#places-grid [data-locate-lm=sch_mzsy]"),
+  d.querySelector("#places-grid [data-open-place=sch_mianzhong]") &&
+    d.querySelector("#places-grid [data-open-place=sch_mzsy]"),
   "School alias search retained",
 );
-click("[data-locate-lm=sch_mzsy]");
+click("[data-open-place=sch_mzsy]");
 click("#map-info [data-place-known]");
 ok(
   stored().placeKnown.sch_mzsy && Object.keys(stored().known).length === 0,
@@ -228,6 +230,83 @@ ok(
       .includes("OpenStreetMap"),
   "Local renderer licence and attribution provided",
 );
+const simple = app(),
+  sw = simple.window,
+  sd = sw.document;
+const sc = (sel) =>
+  sd
+    .querySelector(sel)
+    .dispatchEvent(new sw.MouseEvent("click", { bubbles: true }));
+ok(
+  sd.querySelectorAll("#map-scope option").length === 10 &&
+    !sd.querySelector("#map-mode-seg"),
+  "One district selector replaces duplicate map modes",
+);
+ok(
+  sd.querySelector("#map-search") && !sd.querySelector("#map-more").open,
+  "Search available directly on map, extra options collapsed",
+);
+let si = sd.querySelector("#map-search");
+si.value = "江油市人民医院";
+si.dispatchEvent(new sw.Event("input"));
+ok(
+  sd.querySelectorAll("#map-results [data-open-place]").length === 1,
+  "Map search finds landmarks across district boundaries",
+);
+si.dispatchEvent(
+  new sw.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+);
+si.dispatchEvent(
+  new sw.KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+);
+ok(
+  sd.querySelector("#map-info .ic-title").textContent === "江油市人民医院" &&
+    sd.querySelector("#map-scope").value === "district:jiangyou" &&
+    sd.querySelector("#map-results").hidden,
+  "Keyboard search selects point and switches district",
+);
+ok(
+  sd.querySelector("#map-info .ic-acts").children.length === 2 &&
+    !sd.querySelector("#map-info .place-more").open,
+  "Place card offers two primary actions, secondary info folded",
+);
+sc("[data-map-cat=school]");
+ok(
+  sd.querySelectorAll("[data-map-cat][aria-pressed=true]").length === 1 &&
+    [...sd.querySelectorAll("#map-canvas [data-lm-id]")].every(
+      (el) =>
+        D.LANDMARKS.find((l) => l.id === el.dataset.lmId).cat === "school",
+    ),
+  "Single category selection is predictable",
+);
+si.value = "盐亭县人民医院";
+si.dispatchEvent(new sw.Event("input"));
+sc("#map-results [data-open-place]");
+ok(
+  sd.querySelector("#map-info .ic-title").textContent === "盐亭县人民医院" &&
+    sd.querySelector("#map-info .nav-link") &&
+    sd.querySelector("#map-info .place-more").textContent.includes("未绘制"),
+  "Name-only directory entry has useful detail and navigation without false point",
+);
+si.value = "zzzzzz";
+si.dispatchEvent(new sw.Event("input"));
+ok(
+  sd.querySelector(".search-empty") && !sd.querySelector("#map-results").hidden,
+  "Clear no-result message",
+);
+si.dispatchEvent(
+  new sw.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+);
+ok(
+  sd.querySelector("#map-results").hidden &&
+    si.getAttribute("aria-expanded") === "false",
+  "Escape closes search",
+);
+ok(
+  !sw.localStorage.mianyang_map_v1,
+  "Search and reading do not auto-mark familiarity",
+);
+simple.window.close();
 dom.window.close();
 console.log(
   "PASS: " + n + " Mianyang district, directory, map and state checks",
