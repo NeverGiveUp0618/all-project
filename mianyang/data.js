@@ -1,3 +1,4 @@
+/* 绵阳生活资料 */
 window.MIANYANG_DATA = {
   DISTRICTS: [
     {
@@ -271,12 +272,36 @@ window.MIANYANG_DATA = {
     },
   ],
   LANDMARK_CATS: [
-    { id: "school", name: "学校 / 校区", color: "#4964ad" },
-    { id: "spot", name: "地标 / 公园", color: "#2a8f6c" },
-    { id: "food", name: "美食街区", color: "#d46a2c" },
-    { id: "mall", name: "商圈会展", color: "#8a5cc2" },
-    { id: "hub", name: "交通 / 桥梁", color: "#2b77b8" },
-    { id: "hosp", name: "医院", color: "#c93a3a" },
+    {
+      id: "school",
+      name: "学校 / 校区",
+      color: "#4964ad",
+    },
+    {
+      id: "spot",
+      name: "地标 / 公园",
+      color: "#2a8f6c",
+    },
+    {
+      id: "food",
+      name: "美食街区",
+      color: "#d46a2c",
+    },
+    {
+      id: "mall",
+      name: "商圈会展",
+      color: "#8a5cc2",
+    },
+    {
+      id: "hub",
+      name: "交通 / 桥梁",
+      color: "#2b77b8",
+    },
+    {
+      id: "hosp",
+      name: "医院",
+      color: "#c93a3a",
+    },
   ],
   LANDMARKS: [
     {
@@ -1083,7 +1108,7 @@ window.MIANYANG_DATA = {
       zone: null,
       name: "绵阳市妇幼保健院（花园院区）",
       x: 415.4,
-      y: 398.0,
+      y: 398,
       lon: 104.7204,
       lat: 31.4602,
       brief: "花园北街周边的医院认路参照，实际就诊核对官方院区。",
@@ -1127,7 +1152,7 @@ window.MIANYANG_DATA = {
       cat: "hosp",
       zone: null,
       name: "绵阳三江医院",
-      x: 570.0,
+      x: 570,
       y: 550.1,
       lon: 104.7745,
       lat: 31.4148,
@@ -1289,7 +1314,7 @@ window.MIANYANG_DATA = {
       zone: null,
       name: "青义涪江大桥",
       x: 382.2,
-      y: 155.0,
+      y: 155,
       lon: 104.7087846,
       lat: 31.5327059,
       brief: "城北跨江联系的桥梁参照，和学校校门分开认识。",
@@ -1397,110 +1422,6 @@ window.MIANYANG_DATA = {
     {
       title: "主城顺水认路",
       text: "先认越王楼附近的芙蓉溪口，再向南认安昌河入涪江一带；用两处汇口区分北面的游仙与南面的小枧方向。",
-    },
-  ],
-  QUIZ_ITEMS: [
-    {
-      mode: "city",
-      target: "jiangyou",
-      q: "「诗仙李白故居」「窦圌山」和著名的红烧肥肠在哪个市？请在地图上点出来！",
-      hint: "提示：主城正北",
-    },
-    {
-      mode: "city",
-      target: "pingwu",
-      q: "「天下大熊猫第一县」、王朗自然保护区和明代纯楠木「报恩寺」在哪个县？",
-      hint: "提示：绵阳最北端、面积最大的山区大县。",
-    },
-    {
-      mode: "city",
-      target: "beichuan",
-      q: "全国唯一的羌族自治县、大禹故里、春季看辛夷花的「药王谷」和「九皇山」在哪？",
-      hint: "提示：主城西北山区，安昌河上游。",
-    },
-    {
-      mode: "city",
-      target: "zitong",
-      q: "「文昌祖庭」七曲山大庙、翠云廊古柏和「中国两弹城」在哪个县？",
-      hint: "提示：主城东北方向，梓潼片粉闻名川内。",
-    },
-    {
-      mode: "city",
-      target: "santai",
-      q: "古称「梓州」、杜甫寓居地、「中国麦冬之乡」是哪个县？",
-      hint: "提示：主城东南方向，涪江中下游。",
-    },
-    {
-      mode: "city",
-      target: "yanting",
-      q: "华夏母亲「嫘祖故里」在绵阳哪个县？",
-      hint: "提示：绵阳版图最东南角。",
-    },
-    {
-      mode: "city",
-      target: "anzhou",
-      q: "冬天去「罗浮山泡温泉」和看「白水湖」在哪个区？",
-      hint: "提示：主城西北融城新区，科技城新区往西直连。",
-    },
-    {
-      mode: "city",
-      target: "youxian",
-      q: "「越王楼」「富乐山」「仙海湖」和科学城位于主城哪一岸的区？",
-      hint: "提示：涪江东岸的主城区。",
-    },
-    {
-      mode: "urban",
-      target: "oldtown",
-      q: "绵阳老城中心：临园口、铁牛广场、马家巷和市中心医院集中在哪一片？",
-      hint: "提示：安昌河与涪江交汇西岸正中心。",
-    },
-    {
-      mode: "urban",
-      target: "yuanyishan",
-      q: "园艺湖、上马商圈一带的主城西北高地是哪个板块？",
-      hint: "提示：主城西北高地。",
-    },
-    {
-      mode: "urban",
-      target: "gaoxin",
-      q: "绵兴路沿线与城西会展方向位于主城哪个板块？",
-      hint: "提示：绵兴路沿线的城西产业板块。",
-    },
-    {
-      mode: "urban",
-      target: "jingkai",
-      q: "南湖、塘汛与经开万达一带位于主城哪个板块？",
-      hint: "提示：主城正南空港门户。",
-    },
-    {
-      mode: "urban",
-      target: "youxian_core",
-      q: "过涪江大桥到东岸，逛越王楼、富乐山和市三医院属于哪个板块？",
-      hint: "提示：涪江东岸、芙蓉溪畔。",
-    },
-    {
-      mode: "urban",
-      target: "xianhai",
-      q: "周末环湖骑行、草坪露营的 湖泊景区位于主城哪个方向板块？",
-      hint: "提示：主城东北部。",
-    },
-    {
-      mode: "urban",
-      target: "xiaojian",
-      q: "三江交汇东岸、看三江半岛夜景和生态湿地公园属于哪个板块？",
-      hint: "提示：游仙以南、三江汇流东岸。",
-    },
-    {
-      mode: "urban",
-      target: "kexuecheng_new",
-      q: "从园艺山和高新继续向西拓展、走绵安快速直连安州的是哪个新区？",
-      hint: "提示：主城最西侧。",
-    },
-    {
-      mode: "city",
-      target: "fucheng",
-      q: "临园口、人民公园、马家巷所在的主城核心，属于哪个区？",
-      hint: "提示：涪江西侧的主城核心行政区。",
     },
   ],
   updated: "2026-12-11",

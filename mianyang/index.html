@@ -10,7 +10,8 @@
     <title>绵阳图鉴 · 易术堂</title>
     <link rel="icon" href="../icon192.png" />
     <link rel="apple-touch-icon" href="../icon180.png" />
-    <link rel="stylesheet" href="style.css?v=94" />
+    <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css?v=96" />
+    <link rel="stylesheet" href="style.css?v=96" />
   </head>
   <body>
     <a
@@ -50,7 +51,7 @@
           <span class="brand-seal">绵</span>
           <div class="brand-txt">
             <strong>绵阳图鉴</strong>
-            <small>整个涪城生活圈 · 学校医院地标 · 分片区认路</small>
+            <small>九区县详细图鉴 · 学校医院地标 · 放大看街巷</small>
           </div>
         </div>
         <button
@@ -70,7 +71,7 @@
         <div class="mode-bar">
           <div class="seg-tabs" id="map-mode-seg">
             <button type="button" class="seg-btn active" data-map-mode="urban">
-              生活地图（涪城优先）
+              详细生活地图
             </button>
             <button type="button" class="seg-btn" data-map-mode="city">
               绵阳全域图（9区县）
@@ -94,12 +95,21 @@
         </div>
         <div class="cat-bar" id="cat-bar"></div>
 
+        <div class="detail-statusbar">
+          <span id="detail-status" role="status">正在准备详细地图…</span
+          ><button class="act-btn" id="detail-retry" type="button" hidden>
+            加载详细地图</button
+          ><button class="act-btn" id="detail-simple" type="button" hidden>
+            使用简图
+          </button>
+        </div>
         <!-- 交互地图舞台 -->
         <div class="map-layout">
           <div class="map-stage" id="map-stage">
             <div class="map-viewport" id="map-viewport">
               <div class="map-canvas" id="map-canvas"></div>
             </div>
+            <div id="detail-map" aria-label="可逐级放大的详细地图"></div>
             <div class="map-tools" aria-label="地图缩放控制">
               <button type="button" class="mtool" id="btn-zoom-in" title="放大">
                 +
@@ -173,7 +183,7 @@
             主城 8 大板块
           </button>
           <button type="button" class="seg-btn" data-zones-tab="city">
-            全域 9 区县
+            九区县详解
           </button>
         </div>
         <div class="cards-grid" id="zones-grid"></div>
@@ -217,18 +227,6 @@
         <div class="cat-bar" id="place-cat-bar"></div>
         <div class="cards-grid" id="places-grid"></div>
       </section>
-
-      <!-- 视图四：指图认路互动快测 -->
-      <section class="view" id="view-quiz" aria-label="指图认路小测验">
-        <div class="sec-head">
-          <span class="sec-seal">认</span>
-          <div>
-            <h2>指图认路 · 绵阳活地图快测</h2>
-            <p>看题目直接在地图上点出对应区县或板块，先认方位，再换图回忆</p>
-          </div>
-        </div>
-        <div id="quiz-stage"></div>
-      </section>
     </main>
 
     <nav class="tabbar" aria-label="主导航">
@@ -269,7 +267,7 @@
             <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
           </svg>
         </span>
-        <span class="tab-tx">认涪城</span>
+        <span class="tab-tx">区县图鉴</span>
       </button>
       <button type="button" class="tab" data-tab="places">
         <span class="tab-ic">
@@ -291,31 +289,16 @@
         </span>
         <span class="tab-tx">地标</span>
       </button>
-      <button type="button" class="tab" data-tab="quiz">
-        <span class="tab-ic">
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
-          </svg>
-        </span>
-        <span class="tab-tx">认路</span>
-      </button>
     </nav>
 
     <div class="toast" id="toast" hidden></div>
 
     <script src="../guard.js"></script>
-    <script src="geo_data.js?v=94"></script>
-    <script src="data.js?v=94"></script>
-    <script src="app.js?v=95"></script>
+    <script src="geo_data.js?v=96"></script>
+    <script src="data.js?v=96"></script>
+    <script src="details.js?v=96"></script>
+    <script src="vendor/maplibre/maplibre-gl.js?v=96"></script>
+    <script src="detail-map.js?v=96"></script>
+    <script src="app.js?v=96"></script>
   </body>
 </html>

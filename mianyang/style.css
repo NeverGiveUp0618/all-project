@@ -1053,3 +1053,129 @@ a:focus-visible,
     grid-template-columns: 1fr;
   }
 }
+/* 详细矢量底图与九区县图鉴 */
+#detail-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  visibility: hidden;
+  background: #edf1ed;
+}
+.vector-ready #detail-map {
+  visibility: visible;
+}
+.vector-ready #map-viewport {
+  visibility: hidden;
+}
+.map-canvas {
+  will-change: auto;
+  transform: none;
+}
+.detail-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.detail-statusbar .act-btn {
+  margin-left: auto;
+}
+.map-compass {
+  z-index: 4;
+  pointer-events: none;
+}
+.map-hint {
+  z-index: 4;
+  bottom: 34px;
+  max-width: calc(100% - 24px);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 11px;
+}
+.maplibregl-ctrl-scale {
+  background: rgba(255, 255, 255, 0.85);
+  color: #193d3b;
+  border-color: #193d3b;
+}
+.tabbar {
+  grid-template-columns: repeat(3, 1fr);
+}
+.district-guide {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.district-guide h3 {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.district-guide h4 {
+  font-size: 16px;
+  margin: 20px 0 7px;
+  color: var(--jade);
+}
+.district-guide p {
+  font-size: 15px;
+}
+.district-guide ul {
+  padding-left: 21px;
+}
+.district-section {
+  border-top: 1px solid var(--line-soft);
+  margin-top: 18px;
+}
+.district-details summary {
+  cursor: pointer;
+  list-style-position: outside;
+  margin: 10px 0 4px 14px;
+  font-size: 15px;
+  color: var(--jade);
+}
+.district-details[open] {
+  grid-column: 1/-1;
+}
+.district-guide .ic-acts {
+  gap: 6px;
+}
+#zones-grid.guide-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+#zones-grid.guide-layout .local-guide-intro,
+#zones-grid.guide-layout .local-guides,
+#zones-grid.guide-layout .local-section-title {
+  grid-column: 1/-1;
+}
+[data-theme="dark"] .maplibregl-canvas {
+  filter: brightness(0.85);
+}
+@media (max-width: 650px) {
+  #zones-grid.guide-layout {
+    grid-template-columns: 1fr;
+  }
+  .detail-statusbar {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .detail-statusbar .act-btn {
+    font-size: 12px;
+  }
+  .brand-txt small {
+    max-width: 240px;
+  }
+}
+.maplibregl-ctrl-attrib-inner {
+  max-width: 280px;
+  white-space: normal;
+  line-height: 1.4;
+}
+.maplibregl-ctrl-bottom-right {
+  max-width: calc(100% - 16px);
+}
+
+@media(max-width:650px){.map-hint{bottom:64px;}}
