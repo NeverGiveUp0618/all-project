@@ -1,11 +1,11 @@
-const CACHE = 'mingli-home-v92-mianyang-complete';
+const CACHE = 'mingli-home-v93-mianyang-nearby';
 const ASSETS = ['./', './index.html', './view.html', './manifest.json',
                 './icon180.png', './icon192.png', './icon512.png',
                 './backup.html', './check.html', './guard.js', './notebook.html', './notes.js', './reader.js',
                 './luopan/', './luopan/index.html', './luopan/style.css', './luopan/data.js', './luopan/plate-data.js', './luopan/dial.js', './luopan/model.js', './luopan/degree-memory.js', './luopan/guides.js', './luopan/app.js',
                 './jingang/', './jingang/index.html', './jingang/style.css', './jingang/data.js', './jingang/diagrams.js', './jingang/app.js',
                 './yishi/', './yishi/index.html', './yishi/style.css', './yishi/data.js', './yishi/tcm_data.js', './yishi/tools_data.js', './yishi/visuals.js', './yishi/atlas-data.js', './yishi/app.js',
-                './mianyang/', './mianyang/index.html', './mianyang/style.css', './mianyang/geo_data.js', './mianyang/data.js', './mianyang/app.js', './mianyang/sources.html', './mianyang/style.css?v=92', './mianyang/geo_data.js?v=92', './mianyang/data.js?v=92', './mianyang/app.js?v=92', './mianyang/osm-vectors.json'];
+                './mianyang/', './mianyang/index.html', './mianyang/style.css', './mianyang/geo_data.js', './mianyang/data.js', './mianyang/app.js', './mianyang/sources.html', './mianyang/style.css?v=92', './mianyang/geo_data.js?v=92', './mianyang/data.js?v=92', './mianyang/app.js?v=92', './mianyang/app.js?v=93', './mianyang/osm-vectors.json'];
 
 self.addEventListener('install', e => {
   // ⚠️ addAll 必须兜底：任何一个资源取不到都会让 install 失败，

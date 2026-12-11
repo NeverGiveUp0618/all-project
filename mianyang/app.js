@@ -556,6 +556,43 @@
       '&amp;city=510700&amp;view=map&amp;src=yishutang">高德查位置 / 路线 ↗</a>'
     );
   }
+  function nearbyPlaces(lm) {
+    var nearby = DATA.LANDMARKS.filter(function (p) {
+      return p.id !== lm.id && (p.cat === "food" || p.cat === "mall");
+    })
+      .map(function (p) {
+        var dx = (p.lon - lm.lon) * Math.cos((lm.lat * Math.PI) / 180) * 111.32,
+          dy = (p.lat - lm.lat) * 111.32;
+        return { place: p, distance: Math.hypot(dx, dy) };
+      })
+      .filter(function (p) {
+        return p.distance < 2;
+      })
+      .sort(function (a, b) {
+        return a.distance - b.distance;
+      })
+      .slice(0, 3);
+    if (!nearby.length)
+      return '<p class="ic-sub">周边吃喝可在导航中按具体地点查询，本站没有完整商家清单。</p>';
+    return (
+      '<div class="nearby"><div class="ic-sub">附近已收录的吃喝/商圈参照（概略直线距离）</div><div class="ic-list">' +
+      nearby
+        .map(function (p) {
+          return (
+            '<button type="button" class="act-btn" data-locate-lm="' +
+            p.place.id +
+            '">' +
+            p.place.name +
+            " · 约" +
+            p.distance.toFixed(1) +
+            "公里</button>"
+          );
+        })
+        .join("") +
+      "</div></div>"
+    );
+  }
+
   function renderMapInfo() {
     var box = $("map-info");
     if (selectedType === "landmark") {
@@ -595,6 +632,7 @@
             zn.tips +
             "</div>"
           : "");
+      box.insertAdjacentHTML("beforeend", nearbyPlaces(lm));
       return;
     }
 
