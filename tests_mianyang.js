@@ -247,6 +247,8 @@ ok(
   "Search available directly on map, extra options collapsed",
 );
 let si = sd.querySelector("#map-search");
+si.value='三医院';si.dispatchEvent(new sw.Event('input'));
+ok(sd.querySelector('#map-results [data-open-place=lm_hosp_3]')&&!sd.querySelector('#map-results [data-open-place=hosp_sanjiang]'),'Local hospital abbreviation finds third hospital, not Sanjiang');
 si.value = "江油市人民医院";
 si.dispatchEvent(new sw.Event("input"));
 ok(

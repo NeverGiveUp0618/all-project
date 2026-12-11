@@ -4,6 +4,9 @@
 
   var GEO = window.MIANYANG_GEO;
   var DATA = window.MIANYANG_DATA;
+  // 日常简称用于搜索，机构全名和位置保持原样。
+  var thirdHospital=DATA.LANDMARKS.find(function(l){return l.id==='lm_hosp_3';});
+  if(thirdHospital)thirdHospital.aliases=(thirdHospital.aliases||[]).concat(['三医院','三院','市三院']);
   var STORE_KEY = "mianyang_map_v1";
   var THEME_KEY = "mianyang_theme_v1";
 
