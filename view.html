@@ -12,7 +12,7 @@
 <style>
   :root{
     --gold:#d9b877; --gold-hi:#f4e6be; --ink:#e9edf8; --ink-dim:#8a94ac;
-    --line:rgba(217,184,119,.28); --barh:52px; --top:env(safe-area-inset-top);
+    --line:rgba(217,184,119,.28); --barh:56px; --top:env(safe-area-inset-top);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#05070f;
@@ -72,13 +72,14 @@
   }
   .menu a.cur{color:var(--gold-hi); background:rgba(217,184,119,.1);}
   @media (min-width:600px){
-    :root{ --barh:56px; }
-    .back{ font-size:17px; padding:0 18px; }
-    .title{ font-size:18px; }
-    .title small{ font-size:12px; }
-    .sw{ font-size:15.5px; padding:0 18px; }
-    .menu{ min-width:210px; }
-    .menu a{ font-size:17px; padding:13px 16px; }
+    :root{ --barh:62px; }
+    .back{ font-size:18.5px; padding:0 20px; }
+    .title{ font-size:20.5px; }
+    .title small{ font-size:13.5px; }
+    .sw{ font-size:17.5px; padding:0 20px; }
+    .menu{ min-width:230px; }
+    .menu a{ font-size:19px; padding:14px 18px; }
+    .menu a .g{ width:34px; height:34px; flex:0 0 34px; font-size:16px; }
   }
   .mask{position:fixed; inset:0; z-index:15; display:none;}
   .mask.on{display:block;}

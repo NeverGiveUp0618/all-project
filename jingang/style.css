@@ -879,17 +879,9 @@ button { font-family: inherit; color: inherit; }
 .sp-fold[open] summary{margin-bottom:10px}
 .sp-fold[open] summary::after{content:"∧";font-size:12px}
 
-/* 折叠屏与大屏温和放大适配（约 +10%–14%，保持原布局结构不变） */
-body { font-size: 16.5px; line-height: 1.8; }
-.tome-title { font-size: 26px; }
-.tome-desc, .hub-card p, .move-meta, .sec-body, .step-tx, .err-item, .mind-body, .note-tx { font-size: 15.5px; line-height: 1.8; }
-.cta-btn strong, .hub-card strong, .move-name, .sec-hd { font-size: 16.5px; }
-.cta-btn small, .tab-tx { font-size: 12.5px; }
+/* 折叠屏与大屏明显放大适配（外屏 1.12x，折叠屏展开内屏 1.22x，保持原布局结构不变） */
+body { zoom: 1.12; }
 @media (min-width: 600px) {
-  body { font-size: 17.5px; }
-  .main { padding: 22px 26px 32px; }
-  .tome-title { font-size: 28px; }
-  .tome-desc, .hub-card p, .move-meta, .sec-body, .step-tx, .err-item, .mind-body, .note-tx { font-size: 16.5px; }
-  .cta-btn strong, .hub-card strong, .move-name, .sec-hd { font-size: 17.5px; }
-  .tab-tx { font-size: 13px; }
+  body { zoom: 1.22; }
+  .main { padding: 20px 24px 30px; }
 }
