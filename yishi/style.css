@@ -690,9 +690,16 @@ button, input { font-family: inherit; color: inherit; }
 .zone-grid-clean .zcard h3{font-size:14px;margin:2px 0}
 .zone-grid-clean .zcard p{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:0}
 
-/* 折叠屏与大屏明显放大适配（外屏 1.12x，折叠屏展开内屏 1.22x，保持原布局结构不变） */
-body { zoom: 1.12; }
+/* 折叠屏与大屏温和放大适配（约 +10%–14%，保持原布局结构不变） */
+body { font-size: 16.5px; line-height: 1.8; }
+.brand-txt strong { font-size: 17.5px; }
+.brand-txt small, .tab-tx { font-size: 12.5px; }
+.search-input, .hero-note strong, .zone-card strong, .d-name, .sec-title { font-size: 16px; }
+.hero-note p, .zone-card small, .d-sub, .sec-body, .sec-list li, .detail-lead, .pk-col, .tcm-body { font-size: 15px; line-height: 1.8; }
 @media (min-width: 600px) {
-  body { zoom: 1.22; }
-  .main { padding: 18px 24px 30px; }
+  body { font-size: 17.5px; }
+  .main { padding: 20px 26px 32px; }
+  .search-input, .hero-note strong, .zone-card strong, .d-name, .sec-title { font-size: 17px; }
+  .hero-note p, .zone-card small, .d-sub, .sec-body, .sec-list li, .detail-lead, .pk-col, .tcm-body { font-size: 16px; }
+  .tab-tx { font-size: 13px; }
 }

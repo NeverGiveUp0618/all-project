@@ -51,19 +51,16 @@
 
 .degree-memory{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);scroll-margin-top:95px}.degree-memory>summary{cursor:pointer;color:var(--gold);font-size:15px}.degree-memory>summary small{display:block;color:var(--muted);font-size:12px;margin:3px 0 12px}.degree-memory-rule{margin:14px 0}.degree-memory-text{font-size:14px;line-height:1.9;margin:10px 0}.memory-codes{border:1px solid var(--line);padding:10px 12px;border-radius:8px;margin:16px 0}.memory-codes summary{cursor:pointer;font-size:14px;color:var(--accent)}.memory-code-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}.memory-code-grid span{font-size:13px;overflow-wrap:anywhere;display:flex;gap:7px;padding:5px 0}.memory-code-grid b{font-variant-numeric:tabular-nums;color:var(--gold)}.memory-group{margin:20px 0}.memory-group h3{font-size:15px;color:var(--accent);margin-bottom:4px}.degree-memory-item{border:1px solid var(--line);border-radius:8px;margin-top:8px;scroll-margin-top:95px}.degree-memory-item>summary{display:flex;justify-content:space-between;padding:11px 14px;font-size:16px;cursor:pointer}.degree-memory-item[open]>summary{border-bottom:1px solid var(--line);background:#19313f}.degree-memory-item>div{padding:4px 14px 15px}.degree-memory-item>summary span{color:var(--gold);font-variant-numeric:tabular-nums}.memory-equation{color:var(--accent)}.memory-source{margin-top:14px}.memory-learn-link{margin-bottom:18px}@media(max-width:760px){.memory-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* 折叠屏与大屏明显放大适配（不影响罗盘 SVG 盘面坐标） */
-body { font-size: 19px; line-height: 1.85; }
-h1 { font-size: 30px; }
-h2 { font-size: 24px; }
-h3 { font-size: 21px; }
-.button, .ring-guide p.layer-note, .visibility-row, .visibility-count, #layer-select, .reading-card p, .lesson p { font-size: 17px; }
-.quiet, .ring-guide b { font-size: 15.5px; }
-.bottom-nav a { font-size: 14.5px; }
+/* 折叠屏与大屏温和放大适配（约 +10%–14%，不影响罗盘 SVG 盘面坐标） */
+body { font-size: 17.5px; line-height: 1.8; }
+h1 { font-size: 28px; }
+h2 { font-size: 22px; }
+h3 { font-size: 19px; }
+.button, .ring-guide p.layer-note, .visibility-row, .visibility-count, #layer-select { font-size: 15.5px; }
+.quiet, .ring-guide b { font-size: 14.5px; }
+.bottom-nav a { font-size: 13.5px; }
 @media (min-width: 600px) {
-  body { font-size: 21px; }
-  main { padding-left: 28px; padding-right: 28px; }
-  h1 { font-size: 33px; }
-  h2 { font-size: 26px; }
-  .button, .ring-guide p.layer-note, .visibility-row, .visibility-count, #layer-select, .reading-card p, .lesson p { font-size: 18.5px; }
-  .bottom-nav a { font-size: 16px; }
+  body { font-size: 18.5px; }
+  main { padding-left: 26px; padding-right: 26px; }
+  .ring-guide p.layer-note, .reading-card p, .lesson p { font-size: 16.5px; }
 }

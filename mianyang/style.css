@@ -1647,17 +1647,16 @@ a:focus-visible,
 
 @media(max-width:600px){.map-viewport{height:clamp(300px,calc(100dvh - 255px),620px);}}
 
-/* 折叠屏与大屏明显放大适配（不影响 MapLibre 地图画布） */
-body { font-size: 18px; line-height: 1.85; }
-.brand-txt strong { font-size: 19.5px; }
-.brand-txt small, .tab-tx { font-size: 13.5px; }
-.card-title, .detail-title, .sec-title, h1, h2 { font-size: 19.5px; }
-.card-desc, .detail-body, .detail-text, .chip, .filter-btn, p, li { font-size: 16.5px; line-height: 1.8; }
+/* 折叠屏与大屏温和放大适配（约 +10%–14%，保持原布局结构不变，不影响地图画布） */
+body { font-size: 16.5px; line-height: 1.8; }
+.brand-txt strong { font-size: 17.5px; }
+.brand-txt small, .tab-tx { font-size: 12.5px; }
+.card-title, .detail-title, .sec-title { font-size: 17px; }
+.card-desc, .detail-body, .detail-text, .chip, .filter-btn { font-size: 14.5px; line-height: 1.75; }
 @media (min-width: 600px) {
-  body { font-size: 20px; }
-  .main { padding-left: 26px; padding-right: 26px; }
-  .brand-txt strong { font-size: 21px; }
-  .card-title, .detail-title, .sec-title, h1, h2 { font-size: 21.5px; }
-  .card-desc, .detail-body, .detail-text, .chip, .filter-btn, p, li { font-size: 18px; }
-  .tab-tx { font-size: 14.5px; }
+  body { font-size: 17.5px; }
+  .main { padding-left: 24px; padding-right: 24px; }
+  .card-title, .detail-title, .sec-title { font-size: 18px; }
+  .card-desc, .detail-body, .detail-text { font-size: 15.5px; }
+  .tab-tx { font-size: 13px; }
 }
