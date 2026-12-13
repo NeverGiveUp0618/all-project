@@ -15,33 +15,38 @@
     --safe-b:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;padding:18px 16px calc(28px + var(--safe-b));
+  body{margin:0 auto;max-width:760px;padding:20px 18px calc(32px + var(--safe-b));
     background:radial-gradient(120% 80% at 50% 0%,var(--bg1) 0%,var(--bg0) 70%) fixed;
-    color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);font:16.5px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
     min-height:100vh}
   a{color:var(--cyan);text-decoration:none}
-  h1{font-size:19px;margin:0 0 2px;letter-spacing:.06em;color:var(--gold-hi)}
-  .sub{color:var(--ink-dim);font-size:12.5px;margin-bottom:18px;line-height:1.7}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;
-    padding:14px;margin-bottom:14px}
-  .panel h2{font-size:14px;margin:0 0 4px;color:var(--gold);letter-spacing:.08em}
-  .tip{font-size:12px;color:var(--ink-dim);line-height:1.8;margin:6px 0 0}
-  .btn{display:inline-block;padding:10px 16px;border-radius:9px;border:1px solid var(--line);
-    background:rgba(217,184,119,.1);color:var(--gold-hi);font-size:14px;font-family:inherit;
-    cursor:pointer;margin:8px 8px 0 0}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.06em;color:var(--gold-hi)}
+  .sub{color:var(--ink-dim);font-size:14px;margin-bottom:20px;line-height:1.75}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:16px}
+  .panel h2{font-size:16px;margin:0 0 6px;color:var(--gold);letter-spacing:.08em}
+  .tip{font-size:13.5px;color:var(--ink-dim);line-height:1.8;margin:6px 0 0}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(217,184,119,.1);color:var(--gold-hi);font-size:15.5px;font-family:inherit;
+    cursor:pointer;margin:9px 8px 0 0}
   .btn:active{background:rgba(217,184,119,.22)}
   .btn.main{background:rgba(143,211,224,.14);border-color:rgba(143,211,224,.4);color:var(--cyan)}
   .btn[disabled]{opacity:.4}
-  textarea{width:100%;min-height:110px;margin-top:10px;padding:10px;border-radius:9px;
+  textarea{width:100%;min-height:120px;margin-top:10px;padding:12px;border-radius:10px;
     border:1px solid var(--line);background:rgba(5,7,15,.6);color:var(--ink);
-    font:11.5px/1.6 ui-monospace,Menlo,monospace;resize:vertical}
-  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-  td{padding:5px 2px;border-bottom:1px solid rgba(217,184,119,.12)}
+    font:13px/1.6 ui-monospace,Menlo,monospace;resize:vertical}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+  td{padding:7px 2px;border-bottom:1px solid rgba(217,184,119,.12)}
   td:last-child{text-align:right;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .msg{margin-top:10px;font-size:13px;line-height:1.7;min-height:1.2em}
+  .msg{margin-top:10px;font-size:14.5px;line-height:1.7;min-height:1.2em}
   .ok{color:#7fd6a8}.bad{color:#ff8f8f}.warn{color:var(--gold)}
-  .foot{margin-top:26px;font-size:10.5px;letter-spacing:.2em;text-align:center;
-    color:rgba(138,148,172,.5)}
+  .foot{margin-top:28px;font-size:12px;letter-spacing:.2em;text-align:center;
+    color:rgba(138,148,172,.58)}
+  @media (min-width:600px){
+    body{font-size:17.5px;padding:24px 26px calc(36px + var(--safe-b))}
+    h1{font-size:24px}
+    .panel{padding:20px 22px}
+  }
 </style>
 </head>
 <body>
@@ -63,7 +68,7 @@
   <p class="tip">点「生成备份」，再选一种带走：<br>
   ⭐ <b>生成恢复链接</b>（最省事）：把链接发给自己，新手机点开就自动恢复，不用复制粘贴。<br>
   · <b>复制</b>：复制整段文本，发给自己保存。<br>
-  · <b>存成文件</b>：微信内多半拦下载——那就点右上角「⋯」→<b>在浏览器中打开</b>，那里下载和复制都正常。</p>
+  · <b>存成文件</b>：仅适用于原本就在系统浏览器/电脑浏览器学习的场景；⚠️ <b>微信里学习的切勿点「在浏览器中打开」再导出</b>（两个浏览器数据隔离，切过去导出会是空的），微信内请直接用「生成恢复链接」或「复制」。</p>
   <button class="btn main" id="gen">生成备份</button>
   <button class="btn" id="copy" disabled>复制</button>
   <button class="btn" id="link" disabled>生成恢复链接</button>

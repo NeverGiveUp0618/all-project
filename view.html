@@ -12,7 +12,7 @@
 <style>
   :root{
     --gold:#d9b877; --gold-hi:#f4e6be; --ink:#e9edf8; --ink-dim:#8a94ac;
-    --line:rgba(217,184,119,.28); --barh:48px; --top:env(safe-area-inset-top);
+    --line:rgba(217,184,119,.28); --barh:52px; --top:env(safe-area-inset-top);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#05070f;
@@ -27,17 +27,17 @@
   }
   .back{
     position:absolute; left:4px; bottom:0; height:var(--barh);
-    display:flex; align-items:center; gap:4px; padding:0 12px;
-    color:var(--gold-hi); font-weight:600; font-size:15px; text-decoration:none; letter-spacing:.02em;
+    display:flex; align-items:center; gap:5px; padding:0 14px;
+    color:var(--gold-hi); font-weight:600; font-size:16px; text-decoration:none; letter-spacing:.02em;
   }
   .back:active{background:rgba(217,184,119,.14); border-radius:12px;}
-  .back .chev{font-size:20px; line-height:1; margin-top:-1px;}
+  .back .chev{font-size:22px; line-height:1; margin-top:-1px;}
   .title{
-    font-size:15.5px; letter-spacing:.22em; color:var(--ink); padding-left:.22em;
-    max-width:44%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-size:17px; letter-spacing:.22em; color:var(--ink); padding-left:.22em;
+    max-width:46%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
     display:flex; flex-direction:column; align-items:center; line-height:1.25;
   }
-  .title small{font-size:10.5px; letter-spacing:.06em; color:var(--ink-dim); font-variant-numeric:tabular-nums; padding-left:0; opacity:.75}
+  .title small{font-size:11.5px; letter-spacing:.06em; color:var(--ink-dim); font-variant-numeric:tabular-nums; padding-left:0; opacity:.8}
   .title small::before{content:''; display:inline-block; width:5px; height:5px; border-radius:50%; background:currentColor; margin-right:5px; vertical-align:1px}
   .title small.on{color:var(--gold-hi); opacity:1}
   .title small.on::before{animation:clk 1.4s ease-in-out infinite}
@@ -45,32 +45,41 @@
   /* 切换模块 */
   .sw{
     position:absolute; right:6px; bottom:0; height:var(--barh);
-    display:flex; align-items:center; gap:5px; padding:0 12px;
+    display:flex; align-items:center; gap:5px; padding:0 14px;
     background:none; border:0; cursor:pointer;
-    color:var(--gold); font-size:13.5px; letter-spacing:.06em;
+    color:var(--gold); font-size:14.5px; letter-spacing:.06em;
     font-family:inherit;
   }
   .sw:active{background:rgba(217,184,119,.14); border-radius:12px;}
-  .sw .car{font-size:10px; transition:transform .2s;}
+  .sw .car{font-size:11px; transition:transform .2s;}
   .sw.open .car{transform:rotate(180deg);}
   .menu{
     position:fixed; right:8px; top:calc(var(--barh) + var(--top) + 6px); z-index:20;
-    min-width:160px; padding:6px; border-radius:14px;
+    min-width:185px; padding:8px; border-radius:15px;
     background:rgba(13,20,38,.96); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
     border:1px solid var(--line); box-shadow:0 12px 34px rgba(0,0,0,.6);
-    display:none; flex-direction:column; gap:2px;
+    display:none; flex-direction:column; gap:3px;
   }
   .menu.on{display:flex;}
   .menu a{
-    display:flex; align-items:center; gap:9px; padding:11px 12px; border-radius:10px;
-    color:var(--ink); text-decoration:none; font-size:14.5px; letter-spacing:.06em;
+    display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px;
+    color:var(--ink); text-decoration:none; font-size:16px; letter-spacing:.06em;
   }
   .menu a:active{background:rgba(217,184,119,.16);}
   .menu a .g{
-    width:26px; height:26px; flex:0 0 26px; border-radius:8px; display:grid; place-items:center;
-    font-size:13px; color:var(--gold-hi); background:#1c2740; border:1px solid var(--line);
+    width:29px; height:29px; flex:0 0 29px; border-radius:8px; display:grid; place-items:center;
+    font-size:14px; color:var(--gold-hi); background:#1c2740; border:1px solid var(--line);
   }
   .menu a.cur{color:var(--gold-hi); background:rgba(217,184,119,.1);}
+  @media (min-width:600px){
+    :root{ --barh:56px; }
+    .back{ font-size:17px; padding:0 18px; }
+    .title{ font-size:18px; }
+    .title small{ font-size:12px; }
+    .sw{ font-size:15.5px; padding:0 18px; }
+    .menu{ min-width:210px; }
+    .menu a{ font-size:17px; padding:13px 16px; }
+  }
   .mask{position:fixed; inset:0; z-index:15; display:none;}
   .mask.on{display:block;}
   /* 内容区:固定填满返回条以下,自身可滚动 */
