@@ -70,15 +70,42 @@ setTimeout(() => {
   ok(snapNow.moon.illum >= 0 && snapNow.moon.illum <= 1 && snapNow.moon.distKm > 350000 && snapNow.moon.distKm < 420000,
      `月球位置、月相照明与地月距离合理（${snapNow.moon.distKm} km）`);
 
-  // 3. 页面交互验证
-  ok(d.querySelectorAll('#telemetry-grid .tcell').length === 4, '3D 星象页展示 4 格实时天文×易学读盘');
-  ok(d.querySelectorAll('#planets-strip .pitem').length === 5, '实时展示五纬行星黄经与所入宫位');
+  // 3. V2 五大单焦点专题教学剧场与折叠抽屉交互验证
+  ok(d.querySelectorAll('#topic-nav .tbtn').length === 5, '顶部清爽五大天文专题导航条齐全（5/5）');
+  ok(d.getElementById('ctrl-drawer').hidden === true, '「时间与图层」高级抽屉默认收起，主界面清爽不杂乱');
+  d.getElementById('btn-drawer').click();
+  ok(d.getElementById('ctrl-drawer').hidden === false, '点击「时间与图层」正常展开折叠抽屉');
+  d.getElementById('btn-drawer').click();
+  ok(d.getElementById('ctrl-drawer').hidden === true, '再次点击正常收起抽屉');
 
-  // 快跳冬至 & 满月
+  // 专题一：大六壬月将加时（含可点击演示步与全方位漫游按钮）
+  ok(d.querySelectorAll('.stage-nav .snav').length === 5 && d.getElementById('btn-3d-full') !== null,
+     '3D 舞台具备全方位聚焦漫游栏（5键）与全屏漫游开关');
+  ok(d.querySelector('#topic-slider[data-slider="daymin"]') !== null && d.querySelectorAll('#topic-dock button.guide-item[data-demo]').length === 3,
+     '默认专题一（六壬月将）渲染 24 小时自转滑块与 3 条可点击一键演示观察卡');
   d.querySelector('[data-jump="winter"]').click();
-  ok(d.getElementById('hud-tl').textContent.includes('大吉（丑）'), '一键快跳冬至，实时切换为大吉(丑)');
+  ok(d.getElementById('hud-tl').textContent.includes('大吉(丑)'), '一键快跳冬至，HUD 实时切换为大吉(丑)');
+
+  // 专题二：黄赤节气
+  d.querySelector('#topic-nav [data-topic="season"]').click();
+  ok(d.querySelector('#topic-slider[data-slider="doy"]') !== null && d.querySelectorAll('#topic-dock .guide-item').length === 3,
+     '切到专题二（黄赤节气）切换为 365 天公转滑块与直射点教学卡');
+
+  // 专题三：月相潮汐 & 一键快跳满月
+  d.querySelector('#topic-nav [data-topic="moon"]').click();
+  ok(d.querySelector('#topic-slider[data-slider="moonage"]') !== null, '切到专题三（月相潮汐）切换为 29.5 天朔望月滑块');
   d.querySelector('[data-jump="fullmoon"]').click();
   ok(d.getElementById('hud-moon').textContent.includes('望'), '一键快跳望日满月，实时显示望月相');
+
+  // 专题四：星宿北斗（四象单显滤镜）
+  d.querySelector('#topic-nav [data-topic="stars"]').click();
+  ok(d.querySelectorAll('#topic-dock [data-star-quad]').length === 5 && d.querySelector('#topic-dock [data-star-quad="east"].active') !== null,
+     '切到专题四（星宿北斗）默认只点亮青龙七宿并支持四象切换');
+
+  // 专题五：太阳系五纬
+  d.querySelector('#topic-nav [data-topic="solar"]').click();
+  ok(d.querySelector('#topic-slider[data-slider="year12"]') !== null && d.getElementById('topic-dock').textContent.includes('岁星木星'),
+     '切到专题五（太阳系五纬）切换为 12 年岁星滑块与五纬实测落宫');
 
   // 切到大六壬天地盘
   d.querySelector('.tab[data-tab="liuren"]').click();
