@@ -620,6 +620,13 @@
     $('btn-3d-in').addEventListener('click', function () { if (engine) engine.zoomBy(0.8); });
     $('btn-3d-out').addEventListener('click', function () { if (engine) engine.zoomBy(1.25); });
     $('pin-pop-close').addEventListener('click', hidePinPop);
+    $('btn-3d-pan').addEventListener('click', function () {
+      var on = !this.classList.contains('on');
+      this.classList.toggle('on', on);
+      if (engine && engine.setSinglePan) engine.setSinglePan(on);
+      var h = $('stage-hint');
+      if (h) h.textContent = on ? '已切单指移动（再点「移」恢复单指旋转）' : '单指旋转 · 双指移动/缩放 · 双击复位';
+    });
     $('btn-3d-full').addEventListener('click', function () {
       var sw = $('stage-wrap');
       if (!sw) return;

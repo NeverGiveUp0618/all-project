@@ -202,6 +202,9 @@
     var maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
 
     container.innerHTML = '';
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.touchAction = 'none';
+    renderer.domElement.style.userSelect = 'none';
     container.appendChild(renderer.domElement);
 
     /* Retina 屏幕空间矢量标签覆盖层（永不模糊 + 自动防重叠） */
@@ -680,6 +683,7 @@
       if (info) {
         el.addEventListener('click', function (ev) {
           ev.stopPropagation();
+          if (suppressPinClick) return;
           if (currentTopic === 'horizon' && typeof info.hzYaw === 'number') {
             hzCam.tyaw = info.hzYaw;
             hzCam.tpitch = Math.max(-0.1, Math.min(1.42, info.hzPitch || 0.35));
@@ -693,8 +697,9 @@
       pinNodes.push(node);
     }
     function flyToPoint(pt, dist, yawOffset, pitchVal) {
+      stopInertia();
       camState.ttarget.copy(pt);
-      if (typeof dist === 'number') camState.tdist = Math.max(5.5, Math.min(155, dist));
+      if (typeof dist === 'number') camState.tdist = Math.max(4.5, Math.min(165, dist));
       if (typeof yawOffset === 'number') camState.tyaw = yawOffset;
       if (typeof pitchVal === 'number') camState.tpitch = pitchVal;
     }
@@ -713,7 +718,7 @@
         var sx = (v.x * 0.5 + 0.5) * w;
         var sy = (-v.y * 0.5 + 0.5) * h;
         /* 避开左上/右上 HUD 与底部漫游栏区域 */
-        if ((sx < 215 && sy < 112) || (sx > w - 102 && sy < 105) || (sy > h - 46)) {
+        if ((sx < 215 && sy < 112) || (sx > w - 102 && sy < 105) || (sy > h - 58)) {
           item.el.style.display = 'none';
           continue;
         }
@@ -753,6 +758,7 @@
       mansionHighlight.visible = false;
       var s = snap || latestSnap;
       if (topic === 'horizon') {
+        hzFov = hzTargetFov = 62;
         camera.fov = 62;
         camera.updateProjectionMatrix();
       } else if (camera.fov !== 44) {
@@ -1295,60 +1301,221 @@
       rebuildPins(snap, sunDir);
     }
 
-    /* ===== 全方位触控/鼠标 360° 轨道旋转 + 右键/双指平移(Pan) + 超广缩放 ===== */
+    /* ===== 丝滑物理阻尼操控引擎：单指旋转 + 双指1:1跟手移动/捏合缩放 + 惯性滑行 + 触控板/鼠标全适配 ===== */
     var domEl = renderer.domElement;
-    var ptrs = {}, prevPinch = 0, prevMid = null, panMode = false;
-    domEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    function panByPixels(dx, dy) {
-      var scale = camState.dist * 0.0016;
+    var singlePanToggle = false;
+    var suppressPinClick = false;
+    var isDragging = false;
+    var vel = { yaw: 0, pitch: 0, panX: 0, panY: 0 };
+    var hzFov = 62, hzTargetFov = 62;
+    var lastTapTs = 0;
+
+    function stopInertia() { vel.yaw = 0; vel.pitch = 0; vel.panX = 0; vel.panY = 0; }
+    function syncTargetsToCurrent() {
+      camState.tyaw = camState.yaw;
+      camState.tpitch = camState.pitch;
+      camState.tdist = camState.dist;
+      camState.ttarget.copy(camState.target);
+      hzCam.tyaw = hzCam.yaw;
+      hzCam.tpitch = hzCam.pitch;
+    }
+
+    /* 1:1 像素锁屏平移（手指移多少像素，星球就在指尖下精确跟移多少像素！） */
+    function panByPixels(dx, dy, immediate) {
+      if (currentTopic === 'horizon') {
+        /* 地面仰望模式下双指移动 = 精细微调观察朝向与仰角 */
+        hzCam.tyaw -= dx * 0.0042;
+        hzCam.tpitch = Math.max(-0.12, Math.min(1.45, hzCam.tpitch + dy * 0.0042));
+        if (immediate) { hzCam.yaw = hzCam.tyaw; hzCam.pitch = hzCam.tpitch; }
+        return;
+      }
+      var h = domEl.clientHeight || 400;
+      var worldPerPx = (2 * camState.dist * Math.tan(camera.fov * 0.5 * DEG)) / h;
       var right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
       var up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
-      camState.ttarget.addScaledVector(right, -dx * scale);
-      camState.ttarget.addScaledVector(up, dy * scale);
-      if (camState.ttarget.length() > 70) camState.ttarget.setLength(70);
+      camState.ttarget.addScaledVector(right, -dx * worldPerPx);
+      camState.ttarget.addScaledVector(up, dy * worldPerPx);
+      if (camState.ttarget.length() > 140) camState.ttarget.setLength(140);
+      if (immediate) camState.target.copy(camState.ttarget);
     }
-    domEl.addEventListener('pointerdown', function (e) {
-      domEl.setPointerCapture && domEl.setPointerCapture(e.pointerId);
-      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
-      panMode = (e.button === 2 || e.button === 1 || e.shiftKey);
-      prevPinch = 0; prevMid = null;
-    });
-    domEl.addEventListener('pointermove', function (e) {
-      if (!ptrs[e.pointerId]) return;
-      var ks = Object.keys(ptrs);
-      if (ks.length === 1) {
-        var dx = e.clientX - ptrs[e.pointerId].x;
-        var dy = e.clientY - ptrs[e.pointerId].y;
-        if (currentTopic === 'horizon') {
-          /* 地面第一人称抬头环视：拖哪儿看哪儿 */
-          hzCam.tyaw -= dx * 0.0055;
-          hzCam.tpitch = Math.max(-0.10, Math.min(1.42, hzCam.tpitch + dy * 0.005));
-        } else if (panMode) {
-          panByPixels(dx, dy);
-        } else {
-          camState.tyaw -= dx * 0.007;
-          camState.tpitch = Math.max(-1.45, Math.min(1.45, camState.tpitch + dy * 0.0065));
-        }
-        ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
-      } else if (ks.length >= 2) {
-        ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
-        var p0 = ptrs[ks[0]], p1 = ptrs[ks[1]];
-        var d = Math.hypot(p0.x - p1.x, p0.y - p1.y);
-        var mx = (p0.x + p1.x) * 0.5, my = (p0.y + p1.y) * 0.5;
-        if (prevPinch > 0 && d > 1) camState.tdist = Math.max(5.5, Math.min(155, camState.tdist * (prevPinch / d)));
-        if (prevMid) panByPixels(mx - prevMid.x, my - prevMid.y);
-        prevPinch = d; prevMid = { x: mx, y: my };
+
+    function rotateByPixels(dx, dy, immediate) {
+      var h = domEl.clientHeight || 400;
+      var sens = (2.8 / Math.max(300, h));
+      if (currentTopic === 'horizon') {
+        var fScale = (hzFov / 62);
+        hzCam.tyaw -= dx * sens * 1.15 * fScale;
+        hzCam.tpitch = Math.max(-0.12, Math.min(1.45, hzCam.tpitch + dy * sens * 1.05 * fScale));
+        if (immediate) { hzCam.yaw = hzCam.tyaw; hzCam.pitch = hzCam.tpitch; }
+        vel.yaw = -dx * sens * 0.55 * fScale;
+        vel.pitch = dy * sens * 0.45 * fScale;
+      } else {
+        camState.tyaw -= dx * sens * 1.35;
+        camState.tpitch = Math.max(-1.48, Math.min(1.48, camState.tpitch + dy * sens * 1.25));
+        if (immediate) { camState.yaw = camState.tyaw; camState.pitch = camState.tpitch; }
+        vel.yaw = -dx * sens * 0.65;
+        vel.pitch = dy * sens * 0.55;
       }
-    });
-    function endP(e) { delete ptrs[e.pointerId]; prevPinch = 0; prevMid = null; panMode = false; }
-    domEl.addEventListener('pointerup', endP);
-    domEl.addEventListener('pointercancel', endP);
-    domEl.addEventListener('wheel', function (e) {
+    }
+
+    function zoomByFactor(fac) {
+      if (currentTopic === 'horizon') {
+        hzTargetFov = Math.max(24, Math.min(88, hzTargetFov * fac));
+      } else {
+        camState.tdist = Math.max(4.5, Math.min(165, camState.tdist * fac));
+      }
+    }
+
+    /* --- A. 原生多点触控（手机/平板微信与Safari 60fps 零卡顿：单指旋转、双指移动+捏合缩放） --- */
+    var tState = { active: false, mode: '', x0: 0, y0: 0, startX: 0, startY: 0, dist: 0, mx: 0, my: 0, moved: false };
+    container.addEventListener('touchstart', function (e) {
+      if (!e.touches || !e.touches.length) return;
+      stopInertia();
+      syncTargetsToCurrent();
+      isDragging = true;
+      tState.active = true;
+      tState.moved = false;
+      suppressPinClick = false;
+      if (e.touches.length === 1) {
+        tState.mode = singlePanToggle ? 'pan' : 'rot';
+        tState.x0 = tState.startX = e.touches[0].clientX;
+        tState.y0 = tState.startY = e.touches[0].clientY;
+      } else {
+        /* 双指起手：立即阻断系统网页缩放与滚动，锁定双指移动 + 捏合 */
+        e.preventDefault();
+        tState.mode = 'two';
+        var a = e.touches[0], b = e.touches[1];
+        tState.dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        tState.mx = (a.clientX + b.clientX) * 0.5;
+        tState.my = (a.clientY + b.clientY) * 0.5;
+      }
+    }, { passive: false });
+
+    container.addEventListener('touchmove', function (e) {
+      if (!tState.active || !e.touches || !e.touches.length) return;
       e.preventDefault();
-      camState.tdist = Math.max(5.5, Math.min(155, camState.tdist * (1 + e.deltaY * 0.001)));
+      if (e.touches.length === 1 && tState.mode !== 'two') {
+        var cx = e.touches[0].clientX, cy = e.touches[0].clientY;
+        var dx = cx - tState.x0, dy = cy - tState.y0;
+        if (!tState.moved && Math.hypot(cx - tState.startX, cy - tState.startY) > 6) {
+          tState.moved = true;
+          suppressPinClick = true;
+        }
+        if (tState.mode === 'pan') {
+          panByPixels(dx, dy, false);
+          vel.panX = dx * 0.45; vel.panY = dy * 0.45;
+        } else {
+          rotateByPixels(dx, dy, false);
+        }
+        tState.x0 = cx; tState.y0 = cy;
+      } else if (e.touches.length >= 2) {
+        tState.moved = true;
+        suppressPinClick = true;
+        var a = e.touches[0], b = e.touches[1];
+        var d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        var mx = (a.clientX + b.clientX) * 0.5, my = (a.clientY + b.clientY) * 0.5;
+        if (tState.mode === 'two') {
+          var mdx = mx - tState.mx, mdy = my - tState.my;
+          var dd = d - tState.dist;
+          /* 双指平行移动：1:1 丝滑平移整个场景，并附带轻微离手惯性 */
+          if (Math.abs(mdx) > 0.2 || Math.abs(mdy) > 0.2) {
+            panByPixels(mdx, mdy, false);
+            vel.panX = mdx * 0.42; vel.panY = mdy * 0.42;
+          }
+          /* 双指明显拉开/收拢才缩放（2.2px 防误触死区，平行双指移动绝不乱缩！） */
+          if (tState.dist > 12 && d > 12 && Math.abs(dd) > 2.2) {
+            zoomByFactor(tState.dist / d);
+          }
+        }
+        tState.mode = 'two';
+        tState.dist = d; tState.mx = mx; tState.my = my;
+      }
+    }, { passive: false });
+
+    container.addEventListener('touchend', function (e) {
+      if (!tState.active) return;
+      if (e.touches && e.touches.length === 1) {
+        /* 双指抬起剩一指时：重新标定单指起点，彻底消除跳变！ */
+        tState.mode = singlePanToggle ? 'pan' : 'rot';
+        tState.x0 = e.touches[0].clientX;
+        tState.y0 = e.touches[0].clientY;
+        stopInertia();
+        return;
+      }
+      if (!e.touches || e.touches.length === 0) {
+        isDragging = false;
+        tState.active = false;
+        if (!tState.moved) {
+          var now = Date.now();
+          if (now - lastTapTs < 280 && !(e.target && e.target.closest && e.target.closest('.gl-pin'))) {
+            flyToBody('reset');
+            lastTapTs = 0;
+          } else {
+            lastTapTs = now;
+          }
+        }
+        setTimeout(function () { suppressPinClick = false; }, 60);
+      }
+    }, { passive: true });
+    container.addEventListener('touchcancel', function () { isDragging = false; tState.active = false; stopInertia(); });
+
+    /* --- B. 桌面端鼠标（左键旋转、右键/中键/Shift拖动平移）+ 触控板（双指移动平移、双指捏合/滚轮缩放） --- */
+    var mState = { down: false, pan: false, x: 0, y: 0, sx: 0, sy: 0, moved: false };
+    container.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    container.addEventListener('mousedown', function (e) {
+      if (tState.active) return;
+      stopInertia();
+      syncTargetsToCurrent();
+      isDragging = true;
+      mState.down = true;
+      mState.moved = false;
+      suppressPinClick = false;
+      mState.pan = (e.button === 2 || e.button === 1 || e.shiftKey || singlePanToggle);
+      mState.x = mState.sx = e.clientX;
+      mState.y = mState.sy = e.clientY;
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!mState.down) return;
+      var dx = e.clientX - mState.x, dy = e.clientY - mState.y;
+      if (!mState.moved && Math.hypot(e.clientX - mState.sx, e.clientY - mState.sy) > 5) {
+        mState.moved = true;
+        suppressPinClick = true;
+      }
+      if (mState.pan) {
+        panByPixels(dx, dy, false);
+        vel.panX = dx * 0.4; vel.panY = dy * 0.4;
+      } else {
+        rotateByPixels(dx, dy, false);
+      }
+      mState.x = e.clientX; mState.y = e.clientY;
+    });
+    window.addEventListener('mouseup', function () {
+      if (!mState.down) return;
+      mState.down = false;
+      isDragging = false;
+      setTimeout(function () { suppressPinClick = false; }, 60);
+    });
+    container.addEventListener('dblclick', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.gl-pin')) return;
+      flyToBody('reset');
+    });
+    container.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      stopInertia();
+      if (e.ctrlKey) {
+        /* 笔记本触控板双指捏合缩放 */
+        zoomByFactor(1 + e.deltaY * 0.01);
+      } else if (Math.abs(e.deltaX) > 0.5 || (e.shiftKey && Math.abs(e.deltaY) > 0)) {
+        /* 笔记本触控板双指平移 / Shift+滚轮平移 */
+        panByPixels(-e.deltaX * 1.15, -e.deltaY * 1.15, false);
+      } else {
+        /* 普通鼠标滚轮缩放 */
+        zoomByFactor(1 + e.deltaY * 0.0012);
+      }
     }, { passive: false });
 
     function flyToBody(kind) {
+      stopInertia();
       if (currentTopic === 'horizon') {
         if (kind === 'sun' && latestSnap && latestSnap.sunHoriz) {
           hzCam.tyaw = latestSnap.sunHoriz.az * DEG;
@@ -1426,12 +1593,40 @@
       while (dtRot < -Math.PI) dtRot += Math.PI * 2;
       tianpanRingGroup.rotation.y += dtRot * 0.14;
 
+      /* 离手后的物理惯性滑行（手指轻甩丝滑减速！） */
+      if (!isDragging) {
+        if (Math.abs(vel.yaw) > 0.0002 || Math.abs(vel.pitch) > 0.0002) {
+          if (currentTopic === 'horizon') {
+            hzCam.tyaw += vel.yaw;
+            hzCam.tpitch = Math.max(-0.12, Math.min(1.45, hzCam.tpitch + vel.pitch));
+          } else {
+            camState.tyaw += vel.yaw;
+            camState.tpitch = Math.max(-1.48, Math.min(1.48, camState.tpitch + vel.pitch));
+          }
+          vel.yaw *= 0.90;
+          vel.pitch *= 0.90;
+        }
+        if (Math.abs(vel.panX) > 0.08 || Math.abs(vel.panY) > 0.08) {
+          panByPixels(vel.panX, vel.panY, false);
+          vel.panX *= 0.86;
+          vel.panY *= 0.86;
+        }
+      }
+
+      /* 拖动时高响应紧跟指尖(0.36)，飞镜时优雅平滑(0.14) */
+      var damp = isDragging ? 0.36 : 0.14;
+
       if (currentTopic === 'horizon') {
         var dhy = hzCam.tyaw - hzCam.yaw;
         while (dhy > Math.PI) dhy -= Math.PI * 2;
         while (dhy < -Math.PI) dhy += Math.PI * 2;
-        hzCam.yaw += dhy * 0.14;
-        hzCam.pitch += (hzCam.tpitch - hzCam.pitch) * 0.14;
+        hzCam.yaw += dhy * damp;
+        hzCam.pitch += (hzCam.tpitch - hzCam.pitch) * damp;
+        if (Math.abs(hzTargetFov - hzFov) > 0.05) {
+          hzFov += (hzTargetFov - hzFov) * 0.22;
+          camera.fov = hzFov;
+          camera.updateProjectionMatrix();
+        }
         camera.position.set(0, 2.2, 0);
         var cpH = Math.cos(hzCam.pitch);
         camera.lookAt(
@@ -1443,10 +1638,10 @@
         var dy = camState.tyaw - camState.yaw;
         while (dy > Math.PI) dy -= Math.PI * 2;
         while (dy < -Math.PI) dy += Math.PI * 2;
-        camState.yaw += dy * 0.12;
-        camState.pitch += (camState.tpitch - camState.pitch) * 0.12;
-        camState.dist += (camState.tdist - camState.dist) * 0.12;
-        camState.target.lerp(camState.ttarget, 0.12);
+        camState.yaw += dy * damp;
+        camState.pitch += (camState.tpitch - camState.pitch) * damp;
+        camState.dist += (camState.tdist - camState.dist) * (isDragging ? 0.34 : 0.14);
+        camState.target.lerp(camState.ttarget, damp);
         var cp = Math.cos(camState.pitch);
         camera.position.set(
           camState.target.x + camState.dist * cp * Math.sin(camState.yaw),
@@ -1471,9 +1666,10 @@
       flyToBody: flyToBody,
       frameLiurenCamera: frameLiurenCamera,
       nudgeCamera: nudgeCamera,
+      setSinglePan: function (on) { singlePanToggle = !!on; },
       setLayers: function (patch) { Object.assign(extraLayers, patch); if (latestSnap) applySnapshot(latestSnap, userCity); },
       getLayers: function () { return Object.assign({}, extraLayers); },
-      zoomBy: function (fac) { camState.tdist = Math.max(5.5, Math.min(155, camState.tdist * fac)); },
+      zoomBy: zoomByFactor,
       resize: resize,
       destroy: function () { cancelAnimationFrame(rafId); renderer.dispose(); }
     };
