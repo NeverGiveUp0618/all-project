@@ -102,8 +102,8 @@ setTimeout(() => {
 
   // 专题二：地面仰望天穹
   d.querySelector('#topic-nav [data-topic="horizon"]').click();
-  ok(d.querySelector('#topic-dock [data-set-hour="13"]') !== null && d.querySelectorAll('.stage-nav .snav').length === 6,
-     '专题二（地面仰望）渲染日出/正午/日落/深夜快切与地平 6 键漫游栏');
+  ok(d.querySelector('#topic-dock [data-set-hour="13"]') !== null && d.querySelectorAll('.stage-nav .snav').length === 5,
+     '专题二（地面仰望）渲染日出/正午/日落/深夜快切与地平 5 键漫游栏');
 
   // 专题三/四/五/六
   d.querySelector('#topic-nav [data-topic="season"]').click();

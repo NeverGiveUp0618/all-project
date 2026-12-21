@@ -707,30 +707,40 @@
       var w = renderer.domElement.clientWidth || W;
       var h = renderer.domElement.clientHeight || H;
       var placed = [];
+      var rightSafe = 46; // 右侧工具栏 46px 保护带，绝不压按钮！
       pinNodes.sort(function (a, b) { return b.p - a.p; });
       for (var i = 0; i < pinNodes.length; i++) {
         var item = pinNodes[i];
         var v = item.pos.clone().project(camera);
-        if (v.z > 1 || v.z < -1 || v.x < -0.96 || v.x > 0.96 || v.y < -0.92 || v.y > 0.92) {
+        if (v.z > 1 || v.z < -1 || v.x < -0.95 || v.x > 0.95 || v.y < -0.92 || v.y > 0.92) {
           item.el.style.display = 'none';
           continue;
         }
         var sx = (v.x * 0.5 + 0.5) * w;
         var sy = (-v.y * 0.5 + 0.5) * h;
-        /* 避开左上/右上 HUD 与底部漫游栏区域 */
-        if ((sx < 215 && sy < 112) || (sx > w - 102 && sy < 105) || (sy > h - 58)) {
+        /* 估算标签半宽，确保 100% 留在画框内部且绝不遮挡顶部 HUD 与右侧工具栏！ */
+        var halfW = Math.min(w * 0.42, (item.el.offsetWidth || (item.el.textContent.length * 10 + 18)) * 0.5);
+        var maxRight = (sy > h - 220) ? (w - rightSafe - halfW - 6) : (w - halfW - 8);
+        var minLeft = halfW + 8;
+        if (minLeft > maxRight) { item.el.style.display = 'none'; continue; }
+        sx = Math.max(minLeft, Math.min(maxRight, sx));
+        sy = Math.max(16, Math.min(h - 36, sy));
+        /* 避开左上/右上 HUD 区域 */
+        if ((sx - halfW < 192 && sy < 94) || (sx + halfW > w - 96 && sy < 96)) {
           item.el.style.display = 'none';
           continue;
         }
         var collide = false;
         for (var j = 0; j < placed.length; j++) {
-          if (Math.abs(sx - placed[j][0]) < 72 && Math.abs(sy - placed[j][1]) < 24) { collide = true; break; }
+          if (Math.abs(sx - placed[j][0]) < (halfW + placed[j][2] + 6) && Math.abs(sy - placed[j][1]) < 24) {
+            collide = true; break;
+          }
         }
         if (collide) {
           item.el.style.display = 'none';
           continue;
         }
-        placed.push([sx, sy]);
+        placed.push([sx, sy, halfW]);
         item.el.style.display = 'block';
         item.el.style.transform = 'translate(-50%,-50%) translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)';
       }
@@ -888,7 +898,7 @@
         });
         /* 外圈转动天盘高亮标：月将加临占时对接点！ */
         var alignPos = compassToVec3(stAz, TIANPAN_R * 1.02, 0.65);
-        addPin(alignPos, '天盘·' + yj.zhi + ' → 加临地盘·' + snap.tst.shichenZhi + '时', 'pin-gold-hi', 14, {
+        addPin(alignPos, '天盘' + yj.zhi + ' → 加临' + snap.tst.shichenZhi + '时', 'pin-gold-hi', 14, {
           title: '天盘「' + yj.zhi + '（' + yj.name + '）」加临地盘「' + snap.tst.shichenZhi + '时」',
           body: '外圈发光金环是「天盘」，内圈青环是「地盘」。太阳此刻处于地盘「' + snap.tst.shichenZhi + '」位，外圈代表太阳的「' + yj.zhi + '」便紧扣其上！',
           yixue: '这就是大六壬起盘第一步「月将加占时」，也是整个天球相对于此刻地面朝向的真实微缩模型！',

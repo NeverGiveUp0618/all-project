@@ -148,7 +148,7 @@
           '</div>' +
         '</div>' +
         '<div class="slider-box">' +
-          '<div class="slider-top"><span>拖动 24 小时：盯着地球外圈金环（天盘）相对内圈青环（地盘）一格格顺转！</span><b>' + city.name + s.tst.str + ' · ' + yj.zhi + '加' + s.tst.shichenZhi + ' · ' + (gen.isDay ? '昼占' : '夜占') + '</b></div>' +
+          '<div class="slider-top"><span>拖动 24 小时：看外金环(天盘)绕内青环(地盘)顺转</span><b>' + city.name + ' ' + s.tst.str + ' · ' + yj.zhi + '加' + s.tst.shichenZhi + ' · ' + (gen.isDay ? '昼占' : '夜占') + '</b></div>' +
           '<input type="range" class="tw-range" id="topic-slider" data-slider="daymin" min="0" max="1439" value="' + hrVal + '">' +
         '</div>' +
         '<div class="guide-list">' +
@@ -173,7 +173,7 @@
           '</div>' +
         '</div>' +
         '<div class="slider-box">' +
-          '<div class="slider-top"><span>单指拖动抬头 360° 环视天穹；拖动滑块看一天太阳东升南中西落与北斗旋转</span><b>' + city.name + ' ' + s.tst.str + '(' + s.tst.shichenZhi + '时) · 太阳仰角 ' + sAlt.toFixed(0) + '°</b></div>' +
+          '<div class="slider-top"><span>拖动看 24 小时太阳东升南中西落与北斗旋转</span><b>' + city.name + ' ' + s.tst.str + '(' + s.tst.shichenZhi + '时) · 太阳仰角 ' + sAlt.toFixed(0) + '°</b></div>' +
           '<input type="range" class="tw-range" id="topic-slider" data-slider="daymin" min="0" max="1439" value="' + hrValH + '">' +
         '</div>' +
         '<div class="guide-list">' +
@@ -528,9 +528,8 @@
     if (!nav) return;
     if (activeTopic === 'horizon') {
       nav.innerHTML =
-        '<button type="button" class="snav" data-fly="south">朝南看太阳</button>' +
-        '<button type="button" class="snav" data-fly="north">朝北看北斗</button>' +
-        '<button type="button" class="snav" data-fly="sun">追踪太阳</button>' +
+        '<button type="button" class="snav" data-fly="south">朝南看日</button>' +
+        '<button type="button" class="snav" data-fly="north">朝北看斗</button>' +
         '<button type="button" class="snav" data-fly="moon">追踪月亮</button>' +
         '<button type="button" class="snav" data-fly="top">仰望天顶</button>' +
         '<button type="button" class="snav" data-fly="reset">复位视角</button>';
