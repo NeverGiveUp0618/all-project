@@ -566,15 +566,14 @@ window.YST_COUNTS={"mangpai":{"plain":78,"qna":11,"selftest":2924,"course":78,"r
       if(pk) p.push('熟悉地标 <b>'+pk+'</b> 处');
       return p.length ? p.join(' · ') : '已熟 <b>0</b>/17 域';
     },
-    // 浑天星象(tianwen):tianwen_study_v1 {lessons, mansions, quizDone}
+    // 浑天星象(tianwen):tianwen_study_v1 {lessons, mansions}
     tianwen:function(){
       var s=J('tianwen_study_v1',null); if(!s) return null;
       var ls=Object.keys(s.lessons||{}).filter(function(x){return s.lessons[x];}).length;
       var ms=Object.keys(s.mansions||{}).filter(function(x){return s.mansions[x];}).length;
-      var qd=+s.quizDone||0, p=[];
-      if(ls) p.push('历法 <b>'+ls+'</b>/6 篇');
+      var p=[];
+      if(ls) p.push('原理 <b>'+ls+'</b>/7 篇');
       if(ms) p.push('识宿 <b>'+ms+'</b>/28');
-      if(qd) p.push('快测 <b>'+qd+'</b> 题');
       return p.length ? p.join(' · ') : null;
     }
   };

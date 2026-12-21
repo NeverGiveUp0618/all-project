@@ -87,8 +87,8 @@ setTimeout(() => {
     ok(/已识 <b>2<\/b> 症/.test(ys.innerHTML) && /收藏 <b>1<\/b> 条/.test(ys.innerHTML),
        '识症医鉴卡显示实时识症与收藏进度');
     const tw = d.querySelector('.card[data-app="tianwen"] .badge');
-    ok(/历法 <b>1<\/b>\/6 篇/.test(tw.innerHTML) && /识宿 <b>2<\/b>\/28/.test(tw.innerHTML),
-       '浑天星象卡显示实时历法与识宿进度');
+    ok(/原理 <b>1<\/b>\/7 篇/.test(tw.innerHTML) && /识宿 <b>2<\/b>\/28/.test(tw.innerHTML),
+       '浑天星象卡显示实时原理与识宿进度');
     // ⚠️ 只查 badge：整页 innerHTML 会扫到 <script> 里的注释，那不算显示出来
     const badges = [...d.querySelectorAll('.card .badge')].map(b => b.innerHTML).join('|');
     ok(!/尚未|暂无|还没/.test(badges), '徽章里不出现「尚未开始」这类占位文本');

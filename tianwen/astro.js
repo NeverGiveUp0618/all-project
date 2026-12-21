@@ -324,6 +324,77 @@
     };
   }
 
+  /* 赤道坐标 (ra, dec) -> 地平坐标 (alt 高度角, az 方位角: 北0°/东90°/南180°/西270°) */
+  function eqToHoriz(raDeg, decDeg, lstDeg, latDeg) {
+    var ha = (lstDeg - raDeg) * DEG;
+    var d = decDeg * DEG, phi = latDeg * DEG;
+    var sinAlt = Math.sin(d) * Math.sin(phi) + Math.cos(d) * Math.cos(phi) * Math.cos(ha);
+    var alt = Math.asin(Math.max(-1, Math.min(1, sinAlt))) * RAD;
+    var y = -Math.cos(d) * Math.sin(ha);
+    var x = Math.sin(d) * Math.cos(phi) - Math.cos(d) * Math.sin(phi) * Math.cos(ha);
+    var az = norm360(Math.atan2(y, x) * RAD);
+    return { alt: alt, az: az };
+  }
+
+  /* 采样当日 24 小时太阳地平轨迹（用于地面仰望天穹绘制真实太阳弧线） */
+  function computeDaySunArc(date, latDeg, lonDeg) {
+    var base = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0);
+    var pts = [];
+    for (var i = 0; i <= 48; i++) {
+      var t = new Date(base.getTime() + i * 1800000);
+      var jd = toJD(t);
+      var s = sunState(jd);
+      var lst = norm360(gmstDeg(jd) + lonDeg);
+      var h = eqToHoriz(s.ra, s.dec, lst, latDeg);
+      pts.push({ alt: h.alt, az: h.az, hour: i * 0.5 });
+    }
+    return pts;
+  }
+
+  /* 大六壬十天干昼夜贵人（甲戊庚牛羊口诀）与十二天将顺逆布盘 */
+  var GAN_LIST = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var GUIREN_MAP = {
+    '甲': { day: '丑', night: '未' }, '戊': { day: '丑', night: '未' }, '庚': { day: '丑', night: '未' },
+    '乙': { day: '子', night: '申' }, '己': { day: '子', night: '申' },
+    '丙': { day: '亥', night: '酉' }, '丁': { day: '亥', night: '酉' },
+    '辛': { day: '午', night: '寅' },
+    '壬': { day: '巳', night: '卯' }, '癸': { day: '巳', night: '卯' }
+  };
+  var TWELVE_GENERALS = [
+    { short: '贵', name: '贵人' }, { short: '腾', name: '螣蛇' }, { short: '朱', name: '朱雀' },
+    { short: '六', name: '六合' }, { short: '勾', name: '勾陈' }, { short: '青', name: '青龙' },
+    { short: '空', name: '天空' }, { short: '白', name: '白虎' }, { short: '常', name: '太常' },
+    { short: '玄', name: '玄武' }, { short: '阴', name: '太阴' }, { short: '后', name: '天后' }
+  ];
+  var YANG_HALF = ['亥', '子', '丑', '寅', '卯', '辰'];
+
+  function computeLiurenGenerals(tianpan, dayGan, shichenIdx) {
+    var gan = GUIREN_MAP[dayGan] ? dayGan : '甲';
+    var isDay = shichenIdx >= 3 && shichenIdx <= 8; // 卯辰巳午未申为昼占
+    var guirenZhi = isDay ? GUIREN_MAP[gan].day : GUIREN_MAP[gan].night;
+    /* 找到天盘贵人支落在地盘的哪一宫 */
+    var guirenDiZhi = '子';
+    for (var i = 0; i < 12; i++) {
+      var dz = ZHI_LIST[i];
+      if (tianpan[dz] === guirenZhi) { guirenDiZhi = dz; break; }
+    }
+    var clockwise = YANG_HALF.indexOf(guirenDiZhi) >= 0;
+    var diStart = ZHI_LIST.indexOf(guirenDiZhi);
+    var mapByDi = {};
+    for (var k = 0; k < 12; k++) {
+      var diIdx = clockwise ? (diStart + k) % 12 : (diStart - k + 12) % 12;
+      mapByDi[ZHI_LIST[diIdx]] = TWELVE_GENERALS[k];
+    }
+    return {
+      dayGan: gan,
+      isDay: isDay,
+      guirenZhi: guirenZhi,
+      guirenDiZhi: guirenDiZhi,
+      clockwise: clockwise,
+      mapByDi: mapByDi
+    };
+  }
+
   /* 查某黄经所属的传统回归十二次地支与当前恒星实测二十八宿 */
   function findMansionByRA(raDeg, mansions) {
     if (!mansions || !mansions.length) return null;
@@ -339,8 +410,9 @@
   }
 
   /* 计算指定日期完整天文与易学快照 */
-  function computeSnapshot(date, lonDeg, mansions) {
+  function computeSnapshot(date, lonDeg, mansions, latDeg) {
     lonDeg = (typeof lonDeg === 'number') ? lonDeg : 104.74; // 默认绵阳东经
+    latDeg = (typeof latDeg === 'number') ? latDeg : 31.46;  // 默认绵阳北纬
     var jd = toJD(date);
     var sun = sunState(jd);
     var moon = moonState(jd, sun.lon);
@@ -349,6 +421,8 @@
     var tst = trueSolarTime(date, lonDeg, sun.eotMin);
     var gmst = gmstDeg(jd);
     var lst = norm360(gmst + lonDeg);
+    var sunHoriz = eqToHoriz(sun.ra, sun.dec, lst, latDeg);
+    var moonHoriz = eqToHoriz(moon.ra, moon.dec, lst, latDeg);
     /* 岁星(木星)传统对应宫位 */
     var jup = planets.filter(function (p) { return p.id === 'jupiter'; })[0];
     var jupCi = YUEJIANG[Math.floor(norm360(jup.geoLon) / 30) % 12];
@@ -369,10 +443,13 @@
       date: date,
       jd: jd,
       lonDeg: lonDeg,
+      latDeg: latDeg,
       gmst: gmst,
       lst: lst,
       sun: sun,
+      sunHoriz: sunHoriz,
       moon: moon,
+      moonHoriz: moonHoriz,
       planets: planets,
       terms: terms,
       tst: tst,
@@ -422,6 +499,11 @@
     obliquityDeg: obliquityDeg,
     eclToEq: eclToEq,
     eqToEcl: eqToEcl,
+    eqToHoriz: eqToHoriz,
+    computeDaySunArc: computeDaySunArc,
+    GAN_LIST: GAN_LIST,
+    TWELVE_GENERALS: TWELVE_GENERALS,
+    computeLiurenGenerals: computeLiurenGenerals,
     SOLAR_TERMS: SOLAR_TERMS,
     YUEJIANG: YUEJIANG,
     ZHI_LIST: ZHI_LIST,

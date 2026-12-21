@@ -14,6 +14,18 @@
     return new THREE.Vector3(r * cb * Math.cos(l), r * Math.sin(b), -r * cb * Math.sin(l));
   }
 
+  /* 地平坐标 (alt 仰角, az 方位角: 北0°/东90°/南180°/西270°) -> 3D 向量 */
+  function horizToVec3(altDeg, azDeg, r) {
+    var al = altDeg * DEG, az = azDeg * DEG, ca = Math.cos(al);
+    return new THREE.Vector3(r * ca * Math.sin(az), r * Math.sin(al), -r * ca * Math.cos(az));
+  }
+
+  /* 罗盘方位角 (顺时针: 北0°/东90°/南180°/西270°) -> 水平面 3D 向量 */
+  function compassToVec3(azDeg, r, y) {
+    var a = azDeg * DEG;
+    return new THREE.Vector3(r * Math.sin(a), y || 0, -r * Math.cos(a));
+  }
+
   /* 地理经纬度 -> 地球局部坐标系 (Three.js SphereGeometry UV: lon=0 在 -X? 校验后标准对齐) */
   function geoToLocal(latDeg, lonDeg, r) {
     var phi = (90 - latDeg) * DEG;
@@ -286,12 +298,131 @@
     );
     earthTiltGroup.add(axisLine);
 
-    /* 地盘十二方位环（大六壬专题专用：直观对比固定地盘方位 vs 旋转天盘！） */
+    /* ===== 大六壬 3D 发光双盘系统（固定青绿地盘内环 + 可平滑转动鎏金天盘外环） ===== */
     var dipanGroup = new THREE.Group();
-    var DIPAN_R = EARTH_R * 2.15;
-    dipanGroup.add(makeCircleLine(DIPAN_R, 0x4cd4a9, 0.65, 120));
-    dipanGroup.add(makeCircleLine(DIPAN_R * 0.86, 0x4cd4a9, 0.25, 120));
+    var DIPAN_R = 6.2;
+    dipanGroup.add(makeCircleLine(DIPAN_R, 0x48d6a8, 0.80, 128));
+    dipanGroup.add(makeCircleLine(DIPAN_R * 0.80, 0x48d6a8, 0.34, 128));
+    for (var di = 0; di < 12; di++) {
+      var azTick = di * 30 - 15;
+      dipanGroup.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([compassToVec3(azTick, DIPAN_R * 0.80, 0), compassToVec3(azTick, DIPAN_R, 0)]),
+        new THREE.LineBasicMaterial({ color: 0x48d6a8, transparent: true, opacity: 0.45 })
+      ));
+    }
+    var dipanHiSector = new THREE.Mesh(
+      new THREE.RingGeometry(DIPAN_R * 0.80, DIPAN_R, 20, 1, -15 * DEG, 30 * DEG),
+      new THREE.MeshBasicMaterial({ color: 0x48d6a8, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false })
+    );
+    dipanHiSector.rotation.x = -Math.PI / 2;
+    dipanGroup.add(dipanHiSector);
     earthSystem.add(dipanGroup);
+
+    var tianpanRingGroup = new THREE.Group();
+    var TIANPAN_R = 8.8;
+    tianpanRingGroup.add(makeCircleLine(TIANPAN_R, 0xeab955, 0.88, 144));
+    tianpanRingGroup.add(makeCircleLine(TIANPAN_R * 0.80, 0xeab955, 0.38, 144));
+    for (var ti = 0; ti < 12; ti++) {
+      var azT = ti * 30 - 15;
+      tianpanRingGroup.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([compassToVec3(azT, TIANPAN_R * 0.80, 0.04), compassToVec3(azT, TIANPAN_R, 0.04)]),
+        new THREE.LineBasicMaterial({ color: 0xeab955, transparent: true, opacity: 0.50 })
+      ));
+    }
+    var tianpanHiSector = new THREE.Mesh(
+      new THREE.RingGeometry(TIANPAN_R * 0.80, TIANPAN_R * 1.03, 20, 1, -15 * DEG, 30 * DEG),
+      new THREE.MeshBasicMaterial({ color: 0xffd562, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false })
+    );
+    tianpanHiSector.rotation.x = -Math.PI / 2;
+    tianpanHiSector.position.y = 0.05;
+    tianpanRingGroup.add(tianpanHiSector);
+    earthSystem.add(tianpanRingGroup);
+    var tianpanTargetRotY = 0;
+
+    /* ===== 专题二专用：「地面仰望天穹」第一人称地平实景剧场 ===== */
+    var DOME_R = 34;
+    var horizonGroup = new THREE.Group();
+    horizonGroup.visible = false;
+
+    /* 圆形观星地平面 + 同心刻度 + 地平圈 + 十字方位线 + 十二地支方位刻痕 */
+    var groundMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(DOME_R, 96),
+      new THREE.MeshBasicMaterial({ color: 0x091322, transparent: true, opacity: 0.94, side: THREE.DoubleSide })
+    );
+    groundMesh.rotation.x = -Math.PI / 2;
+    horizonGroup.add(groundMesh);
+    horizonGroup.add(makeCircleLine(DOME_R, 0x48d6a8, 0.85, 160));
+    horizonGroup.add(makeCircleLine(DOME_R * 0.65, 0x264463, 0.35, 120));
+    horizonGroup.add(makeCircleLine(DOME_R * 0.32, 0x264463, 0.28, 96));
+    horizonGroup.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([compassToVec3(0, DOME_R, 0.06), compassToVec3(180, DOME_R, 0.06)]),
+      new THREE.LineBasicMaterial({ color: 0x52cef0, transparent: true, opacity: 0.45 })
+    ));
+    horizonGroup.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([compassToVec3(90, DOME_R, 0.06), compassToVec3(270, DOME_R, 0.06)]),
+      new THREE.LineBasicMaterial({ color: 0x48d6a8, transparent: true, opacity: 0.38 })
+    ));
+    for (var hi = 0; hi < 12; hi++) {
+      var ha = hi * 30;
+      horizonGroup.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([compassToVec3(ha, DOME_R * 0.90, 0.08), compassToVec3(ha, DOME_R, 0.08)]),
+        new THREE.LineBasicMaterial({ color: 0x48d6a8, transparent: true, opacity: 0.72 })
+      ));
+    }
+
+    /* 天穹半透明穹顶（随太阳高度自动变幻蓝昼 / 暮霞 / 深夜星空色！） */
+    var skyDomeMat = new THREE.MeshBasicMaterial({ color: 0x091830, transparent: true, opacity: 0.46, side: THREE.BackSide, depthWrite: false });
+    var skyDomeMesh = new THREE.Mesh(new THREE.SphereGeometry(DOME_R, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), skyDomeMat);
+    horizonGroup.add(skyDomeMesh);
+
+    /* 天穹仰角圈 (30°/60°) + 正子午弧 (北→天顶→南) + 卯酉弧 (东→天顶→西) */
+    [30, 60].forEach(function (altD) {
+      var rRing = makeCircleLine(DOME_R * Math.cos(altD * DEG), 0x3b638f, 0.34, 128);
+      rRing.position.y = DOME_R * Math.sin(altD * DEG);
+      horizonGroup.add(rRing);
+    });
+    function makeDomeArc(azStart, azEnd, color, opacity) {
+      var pts = [];
+      for (var k = 0; k <= 48; k++) {
+        var frac = k / 48;
+        var alt = frac <= 0.5 ? frac * 180 : (1 - frac) * 180;
+        var az = frac <= 0.5 ? azStart : azEnd;
+        pts.push(horizToVec3(alt, az, DOME_R * 0.99));
+      }
+      return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: opacity }));
+    }
+    horizonGroup.add(makeDomeArc(0, 180, 0x52cef0, 0.46));
+    horizonGroup.add(makeDomeArc(90, 270, 0x48d6a8, 0.32));
+
+    /* 当日太阳视运动轨迹弧（地平线上高亮金弧） */
+    var hzSunArcGroup = new THREE.Group();
+    horizonGroup.add(hzSunArcGroup);
+
+    /* 天穹实景太阳、月球、北极星、北斗七星、地平线上星宿容器 */
+    var hzSunGroup = new THREE.Group();
+    var hzSunMesh = new THREE.Mesh(new THREE.SphereGeometry(1.45, 32, 24), new THREE.MeshBasicMaterial({ map: sunTex }));
+    var hzSunHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    hzSunHalo.scale.set(7.5, 7.5, 1);
+    hzSunGroup.add(hzSunMesh, hzSunHalo);
+    horizonGroup.add(hzSunGroup);
+
+    var hzMoonMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.95, 32, 24),
+      new THREE.MeshBasicMaterial({ map: loader.load('tex/moon.webp') })
+    );
+    horizonGroup.add(hzMoonMesh);
+
+    var hzPolarisDot = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), new THREE.MeshBasicMaterial({ color: 0x8ef0ff }));
+    var hzPolarisLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 1, 0)]),
+      new THREE.LineBasicMaterial({ color: 0x52cef0, transparent: true, opacity: 0.55 })
+    );
+    horizonGroup.add(hzPolarisDot, hzPolarisLine);
+
+    var hzDipperGroup = new THREE.Group();
+    var hzMansionsGroup = new THREE.Group();
+    horizonGroup.add(hzDipperGroup, hzMansionsGroup);
+    scene.add(horizonGroup);
 
     /* 地月引潮力海洋形变壳（清爽通透，不遮挡 2K 高清地球） + 地球本影锥（月食演示） */
     var tideShell = new THREE.Mesh(
@@ -549,7 +680,12 @@
       if (info) {
         el.addEventListener('click', function (ev) {
           ev.stopPropagation();
-          flyToPoint(info.focusPos || node.pos, info.dist || 18);
+          if (currentTopic === 'horizon' && typeof info.hzYaw === 'number') {
+            hzCam.tyaw = info.hzYaw;
+            hzCam.tpitch = Math.max(-0.1, Math.min(1.42, info.hzPitch || 0.35));
+          } else {
+            flyToPoint(info.focusPos || node.pos, info.dist || 18);
+          }
           onPinSelect(info);
         });
       }
@@ -595,9 +731,10 @@
       }
     }
 
-    /* ===== 五大单焦点教学专题机位与自动清场 ===== */
+    /* ===== 六大单焦点教学专题机位与自动清场 ===== */
     var camState = { yaw: 0.78, pitch: 0.56, dist: 46, tyaw: 0.78, tpitch: 0.56, tdist: 46, target: new THREE.Vector3(), ttarget: new THREE.Vector3() };
-    var currentTopic = 'liuren'; // 'liuren' | 'season' | 'moon' | 'stars' | 'solar'
+    var hzCam = { yaw: 180 * DEG, pitch: 26 * DEG, tyaw: 180 * DEG, tpitch: 26 * DEG }; // 地面第一人称视线：默认朝正南微仰看太阳轨迹！
+    var currentTopic = 'liuren'; // 'liuren' | 'horizon' | 'season' | 'moon' | 'stars' | 'solar'
     var starQuadFilter = 'east'; // 默认只点亮青龙七宿，绝不杂乱
     var latestSnap = null;
     var userCity = { name: '绵阳', lon: 104.74, lat: 31.46 };
@@ -607,18 +744,33 @@
       /* 自动转向正对当前太阳与当令月将扇区，绝不跑出画面外！ */
       camState.ttarget.set(0, 0, 0);
       camState.tyaw = (sunLonDeg - 62) * DEG;
-      camState.tpitch = 0.56;
-      camState.tdist = 50;
+      camState.tpitch = 0.58;
+      camState.tdist = 46;
     }
 
     function setTopic(topic, snap) {
       currentTopic = topic;
       mansionHighlight.visible = false;
       var s = snap || latestSnap;
+      if (topic === 'horizon') {
+        camera.fov = 62;
+        camera.updateProjectionMatrix();
+      } else if (camera.fov !== 44) {
+        camera.fov = 44;
+        camera.updateProjectionMatrix();
+      }
       if (topic === 'liuren') {
         extraLayers = { ecliptic: true, equator: false, mansions: false, ray: true, planets: false, tide: false };
         if (s) frameLiurenCamera(s.sun.lon);
-        else { camState.ttarget.set(0, 0, 0); camState.tyaw = 3.5; camState.tpitch = 0.56; camState.tdist = 50; }
+        else { camState.ttarget.set(0, 0, 0); camState.tyaw = 3.5; camState.tpitch = 0.58; camState.tdist = 46; }
+      } else if (topic === 'horizon') {
+        extraLayers = { ecliptic: false, equator: false, mansions: false, ray: false, planets: false, tide: false };
+        /* 白天默认朝正南微仰 16°（同时看见绿色地平圈与金色太阳弧）；晚上朝正北微仰 18°（地平圈+北极星+北斗全收眼底！） */
+        var isDay = s && s.sunHoriz && s.sunHoriz.alt > -4;
+        hzCam.tyaw = isDay ? 180 * DEG : 0;
+        hzCam.tpitch = isDay ? 16 * DEG : 18 * DEG;
+        hzCam.yaw = hzCam.tyaw;
+        hzCam.pitch = hzCam.tpitch;
       } else if (topic === 'season') {
         extraLayers = { ecliptic: true, equator: true, mansions: false, ray: true, planets: false, tide: false };
         camState.ttarget.set(0, 0, 0);
@@ -710,20 +862,96 @@
           yixue: '大六壬、八字定十二时辰均以当地「真太阳时」为准，太阳东升为卯、正南为午、西落为酉、正北背阳为子。',
           focusPos: new THREE.Vector3(0, 0, 0), dist: 12
         });
-        /* 地球脚下地盘四正方位（子午卯酉） */
+        /* 固定青绿地盘内环（子北/午南/卯东/酉西） + 可转动鎏金天盘外环（月将紧扣占时！） */
+        var stAz = snap.tst.shichenIdx * 30;
         var cardinals = [
-          { a: 90,  t: '地盘·午(南)', d: '太阳当顶正南之位（11–13点）' },
-          { a: 270, t: '地盘·子(北)', d: '背对太阳子夜正北之位（23–1点）' },
-          { a: 0,   t: '地盘·卯(东)', d: '日出正东之位（5–7点）' },
-          { a: 180, t: '地盘·酉(西)', d: '日落正西之位（17–19点）' }
+          { a: 180, z: '午', t: '地盘·午(南)', d: '太阳当顶正南之位（11–13点）' },
+          { a: 0,   z: '子', t: '地盘·子(北)', d: '背对太阳子夜正北之位（23–1点）' },
+          { a: 90,  z: '卯', t: '地盘·卯(东)', d: '日出正东之位（5–7点，昼占起）' },
+          { a: 270, z: '酉', t: '地盘·酉(西)', d: '日落正西之位（17–19点，夜占起）' }
         ];
         cardinals.forEach(function (cd) {
-          var cp = eclToVec3(cd.a, 0, DIPAN_R * 1.06);
-          addPin(cp, cd.t, 'pin-jade', 6, {
-            title: cd.t,
-            body: '地球脚下青环代表固定不动的「地盘十二方位」，' + cd.d + '。',
-            yixue: '地盘永远不动，天盘随「月将加占时」转动，天地二盘叠加就构成大六壬宇宙模型。',
-            focusPos: new THREE.Vector3(0, 0, 0), dist: 15
+          var cp = compassToVec3(cd.a, DIPAN_R * 0.90, 0.2);
+          var tianHere = snap.tianpan[cd.z];
+          addPin(cp, cd.t, 'pin-jade', 7, {
+            title: cd.t + '（此刻天盘临「' + tianHere + '」）',
+            body: '内圈青环代表固定不动的「地盘十二宫」，' + cd.d + '。',
+            yixue: '拖动 24 小时滑块，你会看到内圈地盘纹丝不动、外圈金环天盘随太阳自转一格格顺转，此刻天盘「' + tianHere + '」正加临在此位！',
+            focusPos: new THREE.Vector3(0, 0, 0), dist: 16
+          });
+        });
+        /* 外圈转动天盘高亮标：月将加临占时对接点！ */
+        var alignPos = compassToVec3(stAz, TIANPAN_R * 1.02, 0.65);
+        addPin(alignPos, '天盘·' + yj.zhi + ' → 加临地盘·' + snap.tst.shichenZhi + '时', 'pin-gold-hi', 14, {
+          title: '天盘「' + yj.zhi + '（' + yj.name + '）」加临地盘「' + snap.tst.shichenZhi + '时」',
+          body: '外圈发光金环是「天盘」，内圈青环是「地盘」。太阳此刻处于地盘「' + snap.tst.shichenZhi + '」位，外圈代表太阳的「' + yj.zhi + '」便紧扣其上！',
+          yixue: '这就是大六壬起盘第一步「月将加占时」，也是整个天球相对于此刻地面朝向的真实微缩模型！',
+          focusPos: compassToVec3(stAz, 4.5, 0), dist: 18
+        });
+      } else if (currentTopic === 'horizon') {
+        /* 地面仰望天穹：东南西北十二地支地平标 + 太阳 + 月球 + 北极星 + 北斗七星 + 可见亮宿 */
+        var hDirs = [
+          { a: 180, t: '正南 · 午(正午)', cls: 'pin-jade', d: '太阳每天升至最高点的正南方（午时 11–13 点）' },
+          { a: 0,   t: '正北 · 子(北辰)', cls: 'pin-cyan', d: '正北仰望即可见终年不动的北极星与北斗七星' },
+          { a: 90,  t: '正东 · 卯(日出)', cls: 'pin-jade', d: '太阳清晨升起的东方（卯时起算昼占）' },
+          { a: 270, t: '正西 · 酉(日落)', cls: 'pin-jade', d: '太阳黄昏落下的西方（酉时起算夜占）' }
+        ];
+        hDirs.forEach(function (hd) {
+          addPin(compassToVec3(hd.a, DOME_R * 0.96, 1.2), hd.t, hd.cls, 11, {
+            title: hd.t,
+            body: hd.d + '。',
+            yixue: '站在地面面向正南：左东(卯)、右西(酉)、前南(午)、后北(子)，这正是大六壬与风水地盘十二方位的实景原点！',
+            hzYaw: hd.a * DEG, hzPitch: 16 * DEG
+          });
+        });
+        var sH = snap.sunHoriz;
+        if (sH) {
+          var sPos = horizToVec3(Math.max(sH.alt, -4), sH.az, DOME_R * 0.90);
+          addPin(sPos.clone().add(new THREE.Vector3(0, 2.2, 0)),
+            sH.alt >= 0 ? ('太阳（仰角 ' + sH.alt.toFixed(0) + '° · 昼占）') : ('太阳已落山（地平下 ' + Math.abs(sH.alt).toFixed(0) + '° · 夜占）'),
+            'pin-sun', 14, {
+              title: sH.alt >= 0 ? ('白天太阳：仰角 ' + sH.alt.toFixed(1) + '°（' + snap.tst.shichenZhi + '时）') : ('太阳在地平线下（夜占 · ' + snap.tst.shichenZhi + '时）'),
+              body: '金色大弧线就是' + userCity.name + '今天一整天太阳走过的真实天穹路径。夏至弧线高耸近天顶，冬至弧线贴近南方地平线。',
+              yixue: '太阳在地平线上（卯~申）用「昼贵」，落入地平线下（酉~寅）用「夜贵」，抬头看一眼天穹就再也不会记混！',
+              hzYaw: sH.az * DEG, hzPitch: Math.max(8, sH.alt) * DEG
+            });
+        }
+        var mH = snap.moonHoriz;
+        if (mH && mH.alt > -2) {
+          var mPos = horizToVec3(mH.alt, mH.az, DOME_R * 0.88);
+          addPin(mPos.clone().add(new THREE.Vector3(0, 1.8, 0)), '月亮（' + moon.phaseName.split('（')[0] + ' · 仰角' + mH.alt.toFixed(0) + '°）', 'pin-moon', 12, {
+            title: '实时月象：' + moon.phaseName + '（仰角 ' + mH.alt.toFixed(1) + '°）',
+            body: '月球此刻真实悬挂在你头顶这个方向。拖动 24 小时滑块可看它东升西落。',
+            yixue: '观察满月时太阳西落、月亮正好东升（日月相望 180°），新月时日月同升同落。',
+            hzYaw: mH.az * DEG, hzPitch: Math.max(10, mH.alt) * DEG
+          });
+        }
+        var polPos = horizToVec3(userCity.lat, 0, DOME_R * 0.90);
+        addPin(polPos.clone().add(new THREE.Vector3(0, 1.8, 0)), '北极星（仰角 ' + userCity.lat.toFixed(1) + '°）', 'pin-cyan', 13, {
+          title: '北极星 · 北辰（正北仰角 ' + userCity.lat.toFixed(1) + '°）',
+          body: '北极星高度永远等于你所在城市的地理纬度（' + userCity.name + '北纬 ' + userCity.lat.toFixed(2) + '°），终年不动！',
+          yixue: '古称「北辰居其所而众星拱之」，满天二十八宿与北斗七星全都围绕它逆时针旋转。',
+          hzYaw: 0, hzPitch: userCity.lat * DEG
+        });
+        /* 北斗七星玉衡位置标签 */
+        var dMid = ASTRO.eqToHoriz(DATA.BIG_DIPPER[4].ra, DATA.BIG_DIPPER[4].dec, snap.lst, userCity.lat);
+        if (dMid.alt > 2) {
+          addPin(horizToVec3(dMid.alt, dMid.az, DOME_R * 0.88).add(new THREE.Vector3(0, 1.8, 0)), '北斗七星（' + snap.terms.yuejianZhi + '建）', 'pin-gold-hi', 13, {
+            title: '北斗七星实时斗柄姿态（' + snap.terms.yuejianLabel + '）',
+            body: '拖动 24 小时滑块可看北斗每晚绕北极星逆时针旋转；切换季节月份则能看黄昏斗柄依次指向十二方位！',
+            yixue: '「斗柄东指，天下皆春」，立春黄昏指寅即「正月建寅」，这便是十二月建的天文实景！',
+            hzYaw: dMid.az * DEG, hzPitch: Math.max(14, dMid.alt) * DEG
+          });
+        }
+        /* 地平线上方可见的二十八宿（挑高度 > 12° 的清晰呈现） */
+        DATA.MANSIONS.forEach(function (m) {
+          var mh = ASTRO.eqToHoriz(m.ra, m.dec, snap.lst, userCity.lat);
+          if (mh.alt < 12) return;
+          addPin(horizToVec3(mh.alt, mh.az, DOME_R * 0.90), m.name + '宿', 'pin-q-' + m.quad, 5, {
+            title: m.name + '宿 · ' + m.full + '（此刻仰角 ' + mh.alt.toFixed(0) + '°）',
+            body: '此刻真实升起在' + userCity.name + '夜空中的星宿！' + m.meaning,
+            yixue: m.yixue,
+            hzYaw: mh.az * DEG, hzPitch: mh.alt * DEG
           });
         });
       } else if (currentTopic === 'season') {
@@ -855,41 +1083,146 @@
       }
     }
 
+    function updateHorizonDome(snap) {
+      /* 1. 天穹背景色随太阳高度自然过渡：白天晴空蓝 / 日出日落暮霞 / 深夜墨蓝 */
+      var alt = snap.sunHoriz ? snap.sunHoriz.alt : -20;
+      if (alt > 12) { skyDomeMat.color.setHex(0x16447a); skyDomeMat.opacity = 0.56; }
+      else if (alt > -4) { skyDomeMat.color.setHex(0x3a2a42); skyDomeMat.opacity = 0.54; }
+      else { skyDomeMat.color.setHex(0x071224); skyDomeMat.opacity = 0.42; }
+
+      /* 2. 重绘当日太阳视运动金弧 */
+      while (hzSunArcGroup.children.length) hzSunArcGroup.remove(hzSunArcGroup.children[0]);
+      var arcPts = ASTRO.computeDaySunArc(snap.date, userCity.lat, userCity.lon);
+      var upPts = [];
+      arcPts.forEach(function (pt) {
+        if (pt.alt >= -1) upPts.push(horizToVec3(Math.max(0, pt.alt), pt.az, DOME_R * 0.96));
+        else if (upPts.length > 1) {
+          hzSunArcGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(upPts), new THREE.LineBasicMaterial({ color: 0xffd562, transparent: true, opacity: 0.88 })));
+          upPts = [];
+        }
+      });
+      if (upPts.length > 1) {
+        hzSunArcGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(upPts), new THREE.LineBasicMaterial({ color: 0xffd562, transparent: true, opacity: 0.88 })));
+      }
+
+      /* 3. 太阳、月球、北极星实时定位 */
+      if (snap.sunHoriz) {
+        hzSunGroup.position.copy(horizToVec3(snap.sunHoriz.alt, snap.sunHoriz.az, DOME_R * 0.94));
+        hzSunGroup.visible = snap.sunHoriz.alt > -6;
+      }
+      if (snap.moonHoriz) {
+        hzMoonMesh.position.copy(horizToVec3(snap.moonHoriz.alt, snap.moonHoriz.az, DOME_R * 0.92));
+        hzMoonMesh.visible = snap.moonHoriz.alt > -4;
+      }
+      var polPos = horizToVec3(userCity.lat, 0, DOME_R * 0.94);
+      hzPolarisDot.position.copy(polPos);
+      var pArr = hzPolarisLine.geometry.attributes.position;
+      pArr.setXYZ(0, 0, 0, -DOME_R * 0.94 * Math.cos(userCity.lat * DEG));
+      pArr.setXYZ(1, polPos.x, polPos.y, polPos.z);
+      pArr.needsUpdate = true;
+
+      /* 4. 实时北斗七星连线 */
+      while (hzDipperGroup.children.length) hzDipperGroup.remove(hzDipperGroup.children[0]);
+      var dVecs = DATA.BIG_DIPPER.map(function (st) {
+        var h = ASTRO.eqToHoriz(st.ra, st.dec, snap.lst, userCity.lat);
+        return { v: horizToVec3(h.alt, h.az, DOME_R * 0.93), alt: h.alt };
+      });
+      dVecs.forEach(function (dv) {
+        if (dv.alt < 0) return;
+        var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: starGlow, color: 0xffebb0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+        sp.scale.set(2.4, 2.4, 1);
+        sp.position.copy(dv.v);
+        hzDipperGroup.add(sp);
+      });
+      var dChain = [0, 1, 2, 3, 0, 3, 4, 5, 6];
+      for (var c = 0; c < dChain.length - 1; c++) {
+        var a = dVecs[dChain[c]], b = dVecs[dChain[c + 1]];
+        if (a.alt > 0 && b.alt > 0) {
+          hzDipperGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a.v, b.v]), new THREE.LineBasicMaterial({ color: 0xffe494, transparent: true, opacity: 0.92 })));
+        }
+      }
+
+      /* 5. 地平线以上的实时二十八宿星官 */
+      while (hzMansionsGroup.children.length) hzMansionsGroup.remove(hzMansionsGroup.children[0]);
+      DATA.MANSIONS.forEach(function (m) {
+        var qHex = parseInt(DATA.QUADRANTS[m.quad].color.slice(1), 16);
+        var mPts = m.stars.map(function (st) {
+          var h = ASTRO.eqToHoriz(st[0], st[1], snap.lst, userCity.lat);
+          return { v: horizToVec3(h.alt, h.az, DOME_R * 0.95), alt: h.alt };
+        });
+        mPts.forEach(function (mp, idx) {
+          if (mp.alt < 3) return;
+          var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: starGlow, color: idx === 0 ? qHex : 0xddeeff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+          sp.scale.set(idx === 0 ? 1.8 : 1.1, idx === 0 ? 1.8 : 1.1, 1);
+          sp.position.copy(mp.v);
+          hzMansionsGroup.add(sp);
+        });
+        m.lines.forEach(function (pair) {
+          var pa = mPts[pair[0]], pb = mPts[pair[1]];
+          if (pa && pb && pa.alt > 3 && pb.alt > 3) {
+            hzMansionsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([pa.v, pb.v]), new THREE.LineBasicMaterial({ color: qHex, transparent: true, opacity: 0.58 })));
+          }
+        });
+      });
+    }
+
     function applySnapshot(snap, city) {
       latestSnap = snap;
       if (city) userCity = city;
       var sun = snap.sun, moon = snap.moon;
       var isHelio = currentTopic === 'solar';
+      var isHoriz = currentTopic === 'horizon';
 
       /* 地球自转 & 城市钉定位（GMST=0° 时本初子午线朝向春分点 +X，昼夜与真太阳时严格同步） */
       earthMesh.rotation.y = snap.gmst * DEG;
       cloudMesh.rotation.y = earthMesh.rotation.y + 0.06;
       cityPin.position.copy(geoToLocal(userCity.lat, userCity.lon, EARTH_R * 1.02));
 
+      /* 地面仰望天穹 vs 宇宙太空全景 互斥切换 */
+      horizonGroup.visible = isHoriz;
+      sunGroup.visible = !isHoriz;
+      earthSystem.visible = !isHoriz;
+      ringsGroup.visible = !isHoriz;
+
       /* 专题元素精细显隐（彻底消除杂乱！） */
-      earthGuides.visible = (currentTopic === 'season' || currentTopic === 'liuren');
-      subSolarGroup.visible = (currentTopic === 'season');
-      dipanGroup.visible = (currentTopic === 'liuren');
-      eclDisc.visible = (currentTopic === 'season');
-      eqDisc.visible = (currentTopic === 'season');
-      eclGroup.visible = !!extraLayers.ecliptic;
-      eqGroup.visible = !!extraLayers.equator;
-      mansionsGroup.visible = !!extraLayers.mansions;
-      sunRayLine.visible = !!extraLayers.ray;
-      sunRayDot.visible = !!extraLayers.ray;
-      sunRayHalo.visible = !!extraLayers.ray;
-      planetsGroup.visible = !!extraLayers.planets;
-      planetOrbitsGroup.visible = isHelio;
-      jupRayLine.visible = isHelio;
-      moonOrbitGroup.visible = (currentTopic === 'moon' || currentTopic === 'liuren');
-      whiteDisc.visible = (currentTopic === 'moon');
-      nodeAscDot.visible = (currentTopic === 'moon');
-      nodeDescDot.visible = (currentTopic === 'moon');
-      tideShell.visible = !!extraLayers.tide;
-      umbraGroup.visible = (currentTopic === 'moon');
-      sunBeamGroup.visible = (currentTopic === 'moon');
-      obArcLine.visible = (currentTopic === 'season');
-      obWedge.visible = (currentTopic === 'season');
+      earthGuides.visible = !isHoriz && (currentTopic === 'season' || currentTopic === 'liuren');
+      subSolarGroup.visible = !isHoriz && (currentTopic === 'season');
+      dipanGroup.visible = !isHoriz && (currentTopic === 'liuren');
+      tianpanRingGroup.visible = !isHoriz && (currentTopic === 'liuren');
+      eclDisc.visible = !isHoriz && (currentTopic === 'season');
+      eqDisc.visible = !isHoriz && (currentTopic === 'season');
+      eclGroup.visible = !isHoriz && !!extraLayers.ecliptic;
+      eqGroup.visible = !isHoriz && !!extraLayers.equator;
+      mansionsGroup.visible = !isHoriz && !!extraLayers.mansions;
+      sunRayLine.visible = !isHoriz && !!extraLayers.ray;
+      sunRayDot.visible = !isHoriz && !!extraLayers.ray;
+      sunRayHalo.visible = !isHoriz && !!extraLayers.ray;
+      planetsGroup.visible = !isHoriz && !!extraLayers.planets;
+      planetOrbitsGroup.visible = !isHoriz && isHelio;
+      jupRayLine.visible = !isHoriz && isHelio;
+      moonOrbitGroup.visible = !isHoriz && (currentTopic === 'moon' || currentTopic === 'liuren');
+      whiteDisc.visible = !isHoriz && (currentTopic === 'moon');
+      nodeAscDot.visible = !isHoriz && (currentTopic === 'moon');
+      nodeDescDot.visible = !isHoriz && (currentTopic === 'moon');
+      tideShell.visible = !isHoriz && !!extraLayers.tide;
+      umbraGroup.visible = !isHoriz && (currentTopic === 'moon');
+      sunBeamGroup.visible = !isHoriz && (currentTopic === 'moon');
+      obArcLine.visible = !isHoriz && (currentTopic === 'season');
+      obWedge.visible = !isHoriz && (currentTopic === 'season');
+
+      /* 大六壬 3D 发光双盘实时对齐：地盘高亮当前占时，天盘外环平滑旋转使「月将」紧扣「占时」！ */
+      var yjIdx = ASTRO.ZHI_LIST.indexOf(snap.terms.yuejiang.zhi);
+      var stIdx = snap.tst.shichenIdx;
+      /* RingGeometry angle 0 = +X (东/卯 = az 90°), rotation.x=-PI/2 后 angle a -> az = 90° - a；要对准 az = stIdx*30° 则 rotation.z = (90° - stIdx*30°) */
+      dipanHiSector.rotation.z = (90 - stIdx * 30) * DEG;
+      tianpanHiSector.rotation.z = (90 - yjIdx * 30) * DEG;
+      tianpanTargetRotY = -((stIdx - yjIdx) * 30) * DEG;
+
+      if (isHoriz) {
+        updateHorizonDome(snap);
+        rebuildPins(snap);
+        return;
+      }
 
       if (isHelio) {
         sunGroup.position.set(0, 0, 0);
@@ -986,7 +1319,11 @@
       if (ks.length === 1) {
         var dx = e.clientX - ptrs[e.pointerId].x;
         var dy = e.clientY - ptrs[e.pointerId].y;
-        if (panMode) {
+        if (currentTopic === 'horizon') {
+          /* 地面第一人称抬头环视：拖哪儿看哪儿 */
+          hzCam.tyaw -= dx * 0.0055;
+          hzCam.tpitch = Math.max(-0.10, Math.min(1.42, hzCam.tpitch + dy * 0.005));
+        } else if (panMode) {
           panByPixels(dx, dy);
         } else {
           camState.tyaw -= dx * 0.007;
@@ -1012,6 +1349,24 @@
     }, { passive: false });
 
     function flyToBody(kind) {
+      if (currentTopic === 'horizon') {
+        if (kind === 'sun' && latestSnap && latestSnap.sunHoriz) {
+          hzCam.tyaw = latestSnap.sunHoriz.az * DEG;
+          hzCam.tpitch = Math.max(0.18, latestSnap.sunHoriz.alt * DEG);
+        } else if (kind === 'moon' && latestSnap && latestSnap.moonHoriz) {
+          hzCam.tyaw = latestSnap.moonHoriz.az * DEG;
+          hzCam.tpitch = Math.max(0.18, latestSnap.moonHoriz.alt * DEG);
+        } else if (kind === 'north' || kind === 'dipper') {
+          hzCam.tyaw = 0; hzCam.tpitch = 18 * DEG;
+        } else if (kind === 'south' || kind === 'earth') {
+          hzCam.tyaw = 180 * DEG; hzCam.tpitch = 16 * DEG;
+        } else if (kind === 'top') {
+          hzCam.tpitch = 1.38;
+        } else if (kind === 'reset') {
+          setTopic('horizon', latestSnap);
+        }
+        return;
+      }
       if (kind === 'earth') {
         flyToPoint(earthSystem.position.clone(), currentTopic === 'solar' ? 14 : 10.5);
       } else if (kind === 'sun') {
@@ -1043,6 +1398,11 @@
     }
 
     function nudgeCamera(dYaw, dPitch, zoomFac) {
+      if (currentTopic === 'horizon') {
+        if (dYaw) hzCam.tyaw += dYaw;
+        if (dPitch) hzCam.tpitch = Math.max(-0.10, Math.min(1.42, hzCam.tpitch + dPitch));
+        return;
+      }
       if (dYaw) camState.tyaw += dYaw;
       if (dPitch) camState.tpitch = Math.max(-1.45, Math.min(1.45, camState.tpitch + dPitch));
       if (zoomFac) camState.tdist = Math.max(5.5, Math.min(155, camState.tdist * zoomFac));
@@ -1060,20 +1420,41 @@
     var rafId = 0;
     function tick() {
       rafId = requestAnimationFrame(tick);
-      var dy = camState.tyaw - camState.yaw;
-      while (dy > Math.PI) dy -= Math.PI * 2;
-      while (dy < -Math.PI) dy += Math.PI * 2;
-      camState.yaw += dy * 0.12;
-      camState.pitch += (camState.tpitch - camState.pitch) * 0.12;
-      camState.dist += (camState.tdist - camState.dist) * 0.12;
-      camState.target.lerp(camState.ttarget, 0.12);
-      var cp = Math.cos(camState.pitch);
-      camera.position.set(
-        camState.target.x + camState.dist * cp * Math.sin(camState.yaw),
-        camState.target.y + camState.dist * Math.sin(camState.pitch),
-        camState.target.z + camState.dist * cp * Math.cos(camState.yaw)
-      );
-      camera.lookAt(camState.target);
+      /* 外圈大六壬天盘平滑旋转对齐 */
+      var dtRot = tianpanTargetRotY - tianpanRingGroup.rotation.y;
+      while (dtRot > Math.PI) dtRot -= Math.PI * 2;
+      while (dtRot < -Math.PI) dtRot += Math.PI * 2;
+      tianpanRingGroup.rotation.y += dtRot * 0.14;
+
+      if (currentTopic === 'horizon') {
+        var dhy = hzCam.tyaw - hzCam.yaw;
+        while (dhy > Math.PI) dhy -= Math.PI * 2;
+        while (dhy < -Math.PI) dhy += Math.PI * 2;
+        hzCam.yaw += dhy * 0.14;
+        hzCam.pitch += (hzCam.tpitch - hzCam.pitch) * 0.14;
+        camera.position.set(0, 2.2, 0);
+        var cpH = Math.cos(hzCam.pitch);
+        camera.lookAt(
+          24 * cpH * Math.sin(hzCam.yaw),
+          2.2 + 24 * Math.sin(hzCam.pitch),
+          -24 * cpH * Math.cos(hzCam.yaw)
+        );
+      } else {
+        var dy = camState.tyaw - camState.yaw;
+        while (dy > Math.PI) dy -= Math.PI * 2;
+        while (dy < -Math.PI) dy += Math.PI * 2;
+        camState.yaw += dy * 0.12;
+        camState.pitch += (camState.tpitch - camState.pitch) * 0.12;
+        camState.dist += (camState.tdist - camState.dist) * 0.12;
+        camState.target.lerp(camState.ttarget, 0.12);
+        var cp = Math.cos(camState.pitch);
+        camera.position.set(
+          camState.target.x + camState.dist * cp * Math.sin(camState.yaw),
+          camState.target.y + camState.dist * Math.sin(camState.pitch),
+          camState.target.z + camState.dist * cp * Math.cos(camState.yaw)
+        );
+        camera.lookAt(camState.target);
+      }
       sunMesh.rotation.y += 0.0015;
       renderer.render(scene, camera);
       projectPins();
