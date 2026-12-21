@@ -131,6 +131,14 @@ if (!ls) {
       var k = Object.keys(s.known || {}).filter(function (x) { return s.known[x]; }).length;
       var pk=Object.keys(s.placeKnown||{}).filter(function(k){return s.placeKnown[k];}).length;
       return (k || pk) ? ('已熟 ' + k + '/17 域 · 地标 '+pk+' 处') : '';
+    }],
+    ['浑天星象', function () {
+      var s = J('tianwen_study_v1', null);
+      if (!s) return '';
+      var ls = Object.keys(s.lessons || {}).filter(function (x) { return s.lessons[x]; }).length;
+      var ms = Object.keys(s.mansions || {}).filter(function (x) { return s.mansions[x]; }).length;
+      var qd = +s.quizDone || 0;
+      return (ls || ms || qd) ? ('历法 ' + ls + '/6 篇 · 识宿 ' + ms + '/28 · 快测 ' + qd + ' 题') : '';
     }]
   ];
   var t = document.getElementById('apps'), any = false;

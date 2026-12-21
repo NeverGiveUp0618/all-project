@@ -31,6 +31,8 @@ const dom = new JSDOM(html, {
     w.localStorage.setItem('jingang_practice_v1', JSON.stringify({ v: 1, sessions: 3, read: { 'jg-1': 1 }, mastered: { 'jg-1': true, 'cs-1': true } }));
     // 识症医鉴
     w.localStorage.setItem('yishi_study_v1', JSON.stringify({ v: 1, viewed: { urticaria: 1, stroke: 1 }, saved: { urticaria: true } }));
+    // 浑天星象
+    w.localStorage.setItem('tianwen_study_v1', JSON.stringify({ v: 1, lessons: { ecliptic_equator: 1 }, mansions: { jiao: 1, xin: 1 }, quizDone: 5, quizRight: 4 }));
   }
 });
 const d = dom.window.document;
@@ -40,10 +42,10 @@ setTimeout(() => {
   const nos = cards.map(c => c.querySelector('.no').textContent);
 
   console.log('\n== 顺序固定 ==');
-  ok(cards.length === 12, '12 张卡片（绵阳图鉴紧随识症医鉴）');
-  ok(keys.join() === 'mangpai,bazi,jingang,yishi,mianyang,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse',
+  ok(cards.length === 13, '13 张卡片（浑天星象紧随绵阳图鉴）');
+  ok(keys.join() === 'mangpai,bazi,jingang,yishi,mianyang,tianwen,xiangfa,zeri,luopan,yangong,fengshui,jingjiang,lrcourse',
      '顺序＝html 原序（即便 lrcourse 用了 99 次也没被提到前面）');
-  ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖,拾,拾壹,拾贰', '序号壹到拾贰，没乱');
+  ok(nos.join() === '壹,贰,叁,肆,伍,陆,柒,捌,玖,拾,拾壹,拾贰,拾叁', '序号壹到拾叁，没乱');
   ok(!/appendChild\(c\)/.test(html) || !/sort\(function\(a,b\)/.test(html),
      '源码里没有按频率重排的逻辑');
 
@@ -84,6 +86,9 @@ setTimeout(() => {
     const ys = d.querySelector('.card[data-app="yishi"] .badge');
     ok(/已识 <b>2<\/b> 症/.test(ys.innerHTML) && /收藏 <b>1<\/b> 条/.test(ys.innerHTML),
        '识症医鉴卡显示实时识症与收藏进度');
+    const tw = d.querySelector('.card[data-app="tianwen"] .badge');
+    ok(/历法 <b>1<\/b>\/6 篇/.test(tw.innerHTML) && /识宿 <b>2<\/b>\/28/.test(tw.innerHTML),
+       '浑天星象卡显示实时历法与识宿进度');
     // ⚠️ 只查 badge：整页 innerHTML 会扫到 <script> 里的注释，那不算显示出来
     const badges = [...d.querySelectorAll('.card .badge')].map(b => b.innerHTML).join('|');
     ok(!/尚未|暂无|还没/.test(badges), '徽章里不出现「尚未开始」这类占位文本');
@@ -91,7 +96,7 @@ setTimeout(() => {
 
   console.log('\n== 两处 App 名一致 ==');
   const names = [...html.matchAll(/(\w+):'([^']+)'/g)].filter(m => keys.includes(m[1]));
-  ok(names.length === 12, 'index.html 的 NAMES 覆盖 12 个 App');
+  ok(names.length === 13, 'index.html 的 NAMES 覆盖 13 个 App');
   ok(names.every(m => new RegExp(m[1] + '\\s*:\\s*\\{u:').test(view)), 'view.html 的 APP 表也都有');
 
   console.log('\n== 进度备份 ==');
