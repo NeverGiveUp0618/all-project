@@ -351,6 +351,59 @@
     return pts;
   }
 
+  /* 计算当日日出、日落、正午最高仰角与白昼时长（地面仰望教学用） */
+  function computeDaySunStats(date, latDeg, lonDeg) {
+    var base = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0);
+    var N = 96; // 每 15 分钟采样一次
+    var prevAlt = null, riseH = null, setH = null, maxAlt = -90, upCount = 0;
+    for (var i = 0; i <= N; i++) {
+      var h = (i / N) * 24;
+      var t = new Date(base.getTime() + h * 3600000);
+      var jd = toJD(t);
+      var s = sunState(jd);
+      var lst = norm360(gmstDeg(jd) + lonDeg);
+      var hz = eqToHoriz(s.ra, s.dec, lst, latDeg);
+      if (hz.alt > maxAlt) maxAlt = hz.alt;
+      if (i < N && hz.alt >= 0) upCount++;
+      if (prevAlt !== null) {
+        if (prevAlt < 0 && hz.alt >= 0 && riseH === null) {
+          var f1 = -prevAlt / (hz.alt - prevAlt);
+          riseH = ((i - 1 + f1) / N) * 24;
+        } else if (prevAlt >= 0 && hz.alt < 0 && setH === null) {
+          var f2 = prevAlt / (prevAlt - hz.alt);
+          setH = ((i - 1 + f2) / N) * 24;
+        }
+      }
+      prevAlt = hz.alt;
+    }
+    function fmtH(hr) {
+      if (hr === null) return '—';
+      var hh = Math.floor(hr), mm = Math.round((hr - hh) * 60);
+      if (mm === 60) { hh++; mm = 0; }
+      return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    }
+    return {
+      sunriseStr: fmtH(riseH),
+      sunsetStr: fmtH(setH),
+      maxAlt: maxAlt,
+      daylightHours: (upCount / N) * 24
+    };
+  }
+
+  /* 寻找到下一个真实月全食('lunar')或日全食('solar')时刻（朔望恰好落在白道交点罗睺/计都附近） */
+  function findNextEclipse(fromDate, type) {
+    var targetPhase = type === 'solar' ? 0 : 180;
+    var d = findNextMoonPhase(fromDate, targetPhase);
+    for (var k = 0; k < 48; k++) {
+      var jd = toJD(d);
+      var s = sunState(jd);
+      var m = moonState(jd, s.lon);
+      if (Math.abs(m.lat) < 0.72) return d;
+      d = findNextMoonPhase(new Date(d.getTime() + 15 * 86400000), targetPhase);
+    }
+    return d;
+  }
+
   /* 大六壬十天干昼夜贵人（甲戊庚牛羊口诀）与十二天将顺逆布盘 */
   var GAN_LIST = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
   var GUIREN_MAP = {
@@ -501,6 +554,8 @@
     eqToEcl: eqToEcl,
     eqToHoriz: eqToHoriz,
     computeDaySunArc: computeDaySunArc,
+    computeDaySunStats: computeDaySunStats,
+    findNextEclipse: findNextEclipse,
     GAN_LIST: GAN_LIST,
     TWELVE_GENERALS: TWELVE_GENERALS,
     computeLiurenGenerals: computeLiurenGenerals,

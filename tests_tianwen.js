@@ -69,6 +69,12 @@ setTimeout(() => {
   const arc = A.computeDaySunArc(new Date('2026-06-21T05:00:00Z'), 31.46, 104.74);
   const maxAlt = Math.max(...arc.map(p => p.alt));
   ok(arc.length === 49 && maxAlt > 80 && maxAlt < 84, `夏至绵阳正午太阳仰角弧线准确（最高 ${maxAlt.toFixed(1)}°）`);
+  const sunStats = A.computeDaySunStats(new Date('2026-06-21T05:00:00Z'), 31.46, 104.74);
+  ok(sunStats.daylightHours > 13.5 && sunStats.daylightHours < 14.8 && sunStats.maxAlt > 80,
+     `夏至绵阳白昼时长与日出日落计算准确（白昼 ${sunStats.daylightHours.toFixed(1)}h）`);
+  const ecDate = A.findNextEclipse(new Date('2026-01-01T00:00:00Z'), 'lunar');
+  const ecSnap = A.computeSnapshot(ecDate, 104.74, D.MANSIONS, 31.46);
+  ok(Math.abs(ecSnap.moon.lat) < 0.85, `月全食搜索精准命中交点附近（黄纬 ${ecSnap.moon.lat.toFixed(2)}°）`);
 
   // 大六壬十二天将与昼夜贵人顺逆
   const snapDay = A.computeSnapshot(new Date('2026-06-22T05:00:00Z'), 104.74, D.MANSIONS, 31.46);
@@ -123,9 +129,12 @@ setTimeout(() => {
   d.querySelector('#liuren-panel [data-day-gan="丙"]').click();
   ok(d.getElementById('liuren-panel').textContent.includes('丙日'), '点击切换日干「丙」实时刷新昼夜贵人与天将排布');
 
-  // 视图三：二十八星宿手动标已识
+  // 视图三：二十八星宿（含实时星官连线缩略 SVG + 宫位快查 + 手动标已识）
   d.querySelector('.tab[data-tab="mansions"]').click();
-  ok(d.querySelectorAll('#mansions-grid .mcard').length === 7, '青龙七宿卡片齐全');
+  ok(d.querySelectorAll('#mansions-grid .mcard').length === 7 && d.querySelectorAll('#mansions-grid .mcard-sky').length === 7,
+     '青龙七宿卡片及真实星官连线缩略 SVG 全部正常渲染');
+  ok(d.getElementById('btn-3d-play') !== null && d.getElementById('xiu-search') !== null,
+     '全屏舞台播/停控制钮与 28 宿搜索框齐全');
   d.querySelector('[data-toggle-xiu="jiao"]').click();
   let st = JSON.parse(w.localStorage.getItem('tianwen_study_v1'));
   ok(st && st.mansions && !!st.mansions.jiao, '手动标注已识星宿写入 tianwen_study_v1');

@@ -186,7 +186,7 @@ button, input, select { font-family: inherit; color: inherit; }
 .hud-tr {
   position: absolute; right: 8px; top: 8px; z-index: 4; pointer-events: none;
   background: rgba(5, 11, 22, 0.84); border: 1px solid var(--line);
-  border-radius: 10px; padding: 5px 7px; text-align: center; width: 82px;
+  border-radius: 10px; padding: 5px 8px; text-align: center; min-width: 90px;
 }
 .hud-tr svg { display: block; margin: 0 auto 2px; width: 38px; height: 38px; }
 .hud-tr strong { display: block; font-size: 10.5px; color: var(--ink); }
@@ -352,6 +352,36 @@ button, input, select { font-family: inherit; color: inherit; }
   display: grid; gap: 7px;
 }
 .mcard-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; }
+.mcard-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mcard-sky {
+  flex: 0 0 82px; width: 82px; height: 54px; border-radius: 9px;
+  background: radial-gradient(circle at 50% 50%, #101f3a, #060c18);
+  border: 1px solid rgba(130, 178, 238, 0.25); overflow: hidden;
+}
+.msearch-row { margin-bottom: 9px; }
+.msearch {
+  width: 100%; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 13px; outline: 0;
+}
+.msearch:focus { border-color: var(--gold); }
+.sun-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+}
+.sstat {
+  padding: 5px 6px; border-radius: 8px; background: rgba(11, 20, 36, 0.78);
+  border: 1px solid var(--line-soft); text-align: center;
+}
+.sstat small { display: block; font-size: 10px; color: var(--ink-mute); }
+.sstat b { display: block; font-size: 12px; color: var(--gold); margin-top: 1px; }
+.leap-vis {
+  padding: 9px 11px; border-radius: 10px; background: rgba(11, 20, 36, 0.78);
+  border: 1px solid var(--line-soft); display: grid; gap: 5px; font-size: 11.5px;
+}
+.leap-row { display: flex; align-items: center; gap: 8px; }
+.leap-row span { flex: 0 0 96px; color: var(--ink-dim); white-space: nowrap; }
+.leap-bar { flex: 1; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.leap-bar i { display: block; height: 100%; border-radius: 999px; font-style: normal; }
+.leap-note { color: var(--cyan); font-size: 11.5px; line-height: 1.45; }
 .mcard h3 { margin: 0; font-size: 16px; }
 .mcard-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--cyan-bg); color: var(--cyan); font-weight: 600; }
 .mcard p { margin: 0; font-size: 13px; color: var(--ink-dim); }

@@ -50,6 +50,79 @@
     return tex;
   }
 
+  /* 1024×1024 高清 3D 十二地支盘面贴图（内青地盘 / 外金天盘，直接刻在 3D 盘面上肉眼可见转动！） */
+  function makePlateRingTexture(isTianpan, maxAniso) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 1024;
+    var ctx = c.getContext('2d');
+    var cx = 512, cy = 512;
+    var rIn = isTianpan ? 395 : 390;
+    var rOut = isTianpan ? 496 : 492;
+    /* 柔和环形底色 */
+    ctx.beginPath();
+    ctx.arc(cx, cy, rOut, 0, Math.PI * 2);
+    ctx.arc(cx, cy, rIn, 0, Math.PI * 2, true);
+    ctx.fillStyle = isTianpan ? 'rgba(234, 185, 85, 0.11)' : 'rgba(72, 214, 168, 0.10)';
+    ctx.fill();
+    /* 12 宫清晰汉字地支（顺时针：子北→卯东→午南→酉西） */
+    var zhis = ASTRO.ZHI_LIST;
+    var yjByZhi = {};
+    ASTRO.YUEJIANG.forEach(function (y) { yjByZhi[y.zhi] = y.name; });
+    var rTxt = (rIn + rOut) * 0.5;
+    for (var i = 0; i < 12; i++) {
+      var ang = (i * 30 - 90) * DEG;
+      var x = cx + rTxt * Math.cos(ang);
+      var y = cy + rTxt * Math.sin(ang);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang + Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isTianpan ? '#ffe498' : '#7ef2cc';
+      ctx.font = 'bold ' + (isTianpan ? '44px' : '42px') + ' "PingFang SC","Noto Sans SC",sans-serif';
+      ctx.fillText(zhis[i], 0, isTianpan ? -12 : 0);
+      if (isTianpan && yjByZhi[zhis[i]]) {
+        ctx.fillStyle = 'rgba(255, 224, 140, 0.80)';
+        ctx.font = '600 20px "PingFang SC","Noto Sans SC",sans-serif';
+        ctx.fillText(yjByZhi[zhis[i]], 0, 22);
+      }
+      ctx.restore();
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = maxAniso || 4;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  /* 1024×1024 地面仰望天穹十二方位地平罗盘贴图 */
+  function makeHorizonCompassTexture(maxAniso) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 1024;
+    var ctx = c.getContext('2d');
+    var cx = 512, cy = 512;
+    var zhis = ASTRO.ZHI_LIST;
+    var dirTag = { 0: '北·子', 3: '东·卯', 6: '南·午', 9: '西·酉' };
+    for (var i = 0; i < 12; i++) {
+      var ang = (i * 30 - 90) * DEG;
+      var x = cx + 448 * Math.cos(ang);
+      var y = cy + 448 * Math.sin(ang);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang + Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      var isMain = !!dirTag[i];
+      ctx.fillStyle = isMain ? '#82f5d0' : 'rgba(130, 210, 235, 0.72)';
+      ctx.font = (isMain ? 'bold 34px' : '600 24px') + ' "PingFang SC","Noto Sans SC",sans-serif';
+      ctx.fillText(dirTag[i] || zhis[i], 0, 0);
+      ctx.restore();
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = maxAniso || 4;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
   function makeSaturnRingTexture() {
     var c = document.createElement('canvas');
     c.width = 256; c.height = 16;
@@ -66,6 +139,79 @@
       ctx.fillRect(x, 0, 1, 16);
     }
     var tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  /* 1024×1024 高清 3D 十二地支盘面贴图（内青地盘 / 外金天盘，直接刻在 3D 盘面上肉眼可见转动！） */
+  function makePlateRingTexture(isTianpan, maxAniso) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 1024;
+    var ctx = c.getContext('2d');
+    var cx = 512, cy = 512;
+    var rIn = isTianpan ? 395 : 390;
+    var rOut = isTianpan ? 496 : 492;
+    /* 柔和环形底色 */
+    ctx.beginPath();
+    ctx.arc(cx, cy, rOut, 0, Math.PI * 2);
+    ctx.arc(cx, cy, rIn, 0, Math.PI * 2, true);
+    ctx.fillStyle = isTianpan ? 'rgba(234, 185, 85, 0.11)' : 'rgba(72, 214, 168, 0.10)';
+    ctx.fill();
+    /* 12 宫清晰汉字地支（顺时针：子北→卯东→午南→酉西） */
+    var zhis = ASTRO.ZHI_LIST;
+    var yjByZhi = {};
+    ASTRO.YUEJIANG.forEach(function (y) { yjByZhi[y.zhi] = y.name; });
+    var rTxt = (rIn + rOut) * 0.5;
+    for (var i = 0; i < 12; i++) {
+      var ang = (i * 30 - 90) * DEG;
+      var x = cx + rTxt * Math.cos(ang);
+      var y = cy + rTxt * Math.sin(ang);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang + Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isTianpan ? '#ffe498' : '#7ef2cc';
+      ctx.font = 'bold ' + (isTianpan ? '44px' : '42px') + ' "PingFang SC","Noto Sans SC",sans-serif';
+      ctx.fillText(zhis[i], 0, isTianpan ? -12 : 0);
+      if (isTianpan && yjByZhi[zhis[i]]) {
+        ctx.fillStyle = 'rgba(255, 224, 140, 0.80)';
+        ctx.font = '600 20px "PingFang SC","Noto Sans SC",sans-serif';
+        ctx.fillText(yjByZhi[zhis[i]], 0, 22);
+      }
+      ctx.restore();
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = maxAniso || 4;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  /* 1024×1024 地面仰望天穹十二方位地平罗盘贴图 */
+  function makeHorizonCompassTexture(maxAniso) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 1024;
+    var ctx = c.getContext('2d');
+    var cx = 512, cy = 512;
+    var zhis = ASTRO.ZHI_LIST;
+    var dirTag = { 0: '北·子', 3: '东·卯', 6: '南·午', 9: '西·酉' };
+    for (var i = 0; i < 12; i++) {
+      var ang = (i * 30 - 90) * DEG;
+      var x = cx + 448 * Math.cos(ang);
+      var y = cy + 448 * Math.sin(ang);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang + Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      var isMain = !!dirTag[i];
+      ctx.fillStyle = isMain ? '#82f5d0' : 'rgba(130, 210, 235, 0.72)';
+      ctx.font = (isMain ? 'bold 34px' : '600 24px') + ' "PingFang SC","Noto Sans SC",sans-serif';
+      ctx.fillText(dirTag[i] || zhis[i], 0, 0);
+      ctx.restore();
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = maxAniso || 4;
     tex.needsUpdate = true;
     return tex;
   }
@@ -319,6 +465,13 @@
     );
     dipanHiSector.rotation.x = -Math.PI / 2;
     dipanGroup.add(dipanHiSector);
+    var dipanDialMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(DIPAN_R * 2.04, DIPAN_R * 2.04),
+      new THREE.MeshBasicMaterial({ map: makePlateRingTexture(false, maxAniso), transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    );
+    dipanDialMesh.rotation.x = -Math.PI / 2;
+    dipanDialMesh.position.y = 0.02;
+    dipanGroup.add(dipanDialMesh);
     earthSystem.add(dipanGroup);
 
     var tianpanRingGroup = new THREE.Group();
@@ -339,6 +492,13 @@
     tianpanHiSector.rotation.x = -Math.PI / 2;
     tianpanHiSector.position.y = 0.05;
     tianpanRingGroup.add(tianpanHiSector);
+    var tianpanDialMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(TIANPAN_R * 2.04, TIANPAN_R * 2.04),
+      new THREE.MeshBasicMaterial({ map: makePlateRingTexture(true, maxAniso), transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    );
+    tianpanDialMesh.rotation.x = -Math.PI / 2;
+    tianpanDialMesh.position.y = 0.06;
+    tianpanRingGroup.add(tianpanDialMesh);
     earthSystem.add(tianpanRingGroup);
     var tianpanTargetRotY = 0;
 
@@ -354,6 +514,13 @@
     );
     groundMesh.rotation.x = -Math.PI / 2;
     horizonGroup.add(groundMesh);
+    var hzCompassDial = new THREE.Mesh(
+      new THREE.PlaneGeometry(DOME_R * 2.02, DOME_R * 2.02),
+      new THREE.MeshBasicMaterial({ map: makeHorizonCompassTexture(maxAniso), transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    );
+    hzCompassDial.rotation.x = -Math.PI / 2;
+    hzCompassDial.position.y = 0.05;
+    horizonGroup.add(hzCompassDial);
     horizonGroup.add(makeCircleLine(DOME_R, 0x48d6a8, 0.85, 160));
     horizonGroup.add(makeCircleLine(DOME_R * 0.65, 0x264463, 0.35, 120));
     horizonGroup.add(makeCircleLine(DOME_R * 0.32, 0x264463, 0.28, 96));
@@ -408,6 +575,12 @@
     hzSunHalo.scale.set(7.5, 7.5, 1);
     hzSunGroup.add(hzSunMesh, hzSunHalo);
     horizonGroup.add(hzSunGroup);
+    /* 太阳高度角金色垂线（从太阳直落到地平圈，直观展示仰角高低！） */
+    var hzSunPlumb = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 1, 0)]),
+      new THREE.LineBasicMaterial({ color: 0xffd562, transparent: true, opacity: 0.62 })
+    );
+    horizonGroup.add(hzSunPlumb);
 
     var hzMoonMesh = new THREE.Mesh(
       new THREE.SphereGeometry(0.95, 32, 24),
@@ -1123,8 +1296,17 @@
 
       /* 3. 太阳、月球、北极星实时定位 */
       if (snap.sunHoriz) {
-        hzSunGroup.position.copy(horizToVec3(snap.sunHoriz.alt, snap.sunHoriz.az, DOME_R * 0.94));
+        var sp3 = horizToVec3(snap.sunHoriz.alt, snap.sunHoriz.az, DOME_R * 0.94);
+        hzSunGroup.position.copy(sp3);
         hzSunGroup.visible = snap.sunHoriz.alt > -6;
+        hzSunPlumb.visible = snap.sunHoriz.alt > 2;
+        if (hzSunPlumb.visible) {
+          var hp = horizToVec3(0, snap.sunHoriz.az, DOME_R * 0.94);
+          var sArr = hzSunPlumb.geometry.attributes.position;
+          sArr.setXYZ(0, hp.x, hp.y, hp.z);
+          sArr.setXYZ(1, sp3.x, sp3.y, sp3.z);
+          sArr.needsUpdate = true;
+        }
       }
       if (snap.moonHoriz) {
         hzMoonMesh.position.copy(horizToVec3(snap.moonHoriz.alt, snap.moonHoriz.az, DOME_R * 0.92));
@@ -1279,9 +1461,12 @@
       umbraGroup.lookAt(sunDir.clone().multiplyScalar(-20));
       sunBeamGroup.lookAt(sunDir.clone().multiplyScalar(20));
 
-      /* 月球与 5.14° 白道盘 */
+      /* 月球与 5.14° 白道盘（月全食钻入地球暗影锥时自动呈现真实铜红血月！） */
       var mVec = eclToVec3(moon.lon, moon.lat, MOON_ORBIT_R);
       moonMesh.position.copy(mVec);
+      var isLunarEclipse = Math.abs(moon.lat) < 0.95 && Math.abs(((moon.phaseAngle - 180 + 540) % 360) - 180) < 4.5;
+      moonMesh.material.color.setHex(isLunarEclipse ? 0xd9583c : 0xffffff);
+      moonMesh.material.emissive.setHex(isLunarEclipse ? 0x52160c : 0x000000);
       var qN = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), moon.nodeAsc * DEG);
       var qT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 5.145 * DEG);
       whitePlaneGroup.quaternion.copy(qN).multiply(qT);

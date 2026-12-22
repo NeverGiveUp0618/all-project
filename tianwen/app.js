@@ -15,6 +15,7 @@
   var activeTopic = 'liuren'; // 'liuren' | 'horizon' | 'season' | 'moon' | 'stars' | 'solar'
   var starQuadFilter = 'east';
   var activeQuad = 'east';
+  var xiuQuery = '';
   var dayGan = '甲';
   var scrollPos = {};
   var engine = null;
@@ -163,6 +164,7 @@
       var hrValH = d.getHours() * 60 + d.getMinutes();
       var sAlt = s.sunHoriz ? s.sunHoriz.alt : 0;
       var sAz = s.sunHoriz ? s.sunHoriz.az : 180;
+      var st = ASTRO.computeDaySunStats(d, city.lat, city.lon);
       dock.innerHTML =
         '<div class="dock-head"><h2>专题二：站在' + city.name + '地面抬头仰望天穹（第一人称实景）</h2>' +
           '<div class="dock-acts">' + playBtnHtml +
@@ -172,6 +174,12 @@
             '<button type="button" class="chip" data-set-hour="23">深夜看斗·子</button>' +
           '</div>' +
         '</div>' +
+        '<div class="sun-stats">' +
+          '<div class="sstat"><small>今日日出</small><b>' + st.sunriseStr + '</b></div>' +
+          '<div class="sstat"><small>正午仰角</small><b>' + st.maxAlt.toFixed(1) + '°</b></div>' +
+          '<div class="sstat"><small>今日日落</small><b>' + st.sunsetStr + '</b></div>' +
+          '<div class="sstat"><small>白昼时长</small><b>' + st.daylightHours.toFixed(1) + ' 小时</b></div>' +
+        '</div>' +
         '<div class="slider-box">' +
           '<div class="slider-top"><span>拖动看 24 小时太阳东升南中西落与北斗旋转</span><b>' + city.name + ' ' + s.tst.str + '(' + s.tst.shichenZhi + '时) · 太阳仰角 ' + sAlt.toFixed(0) + '°</b></div>' +
           '<input type="range" class="tw-range" id="topic-slider" data-slider="daymin" min="0" max="1439" value="' + hrValH + '">' +
@@ -179,7 +187,7 @@
         '<div class="guide-list">' +
           '<button type="button" class="guide-item" data-demo="hz-sun"><b>1. 抬头看太阳弧线定十二时辰：</b><span>金色大弧线是今天太阳走过的天穹轨迹！此刻太阳方位 ' + sAz.toFixed(0) + '°、仰角 ' + sAlt.toFixed(0) + '°（' + (sAlt >= 0 ? '地平线上·昼占' : '地平线下·夜占') + '）。</span><em class="demo-pill">点我演示：朝正南看太阳弧线 ›</em></button>' +
           '<button type="button" class="guide-item cyan" data-demo="hz-north"><b>2. 转身朝正北看北极星与北斗：</b><span>正北仰角 ' + city.lat.toFixed(1) + '° 处即终年不动的「北极星」，北斗七星整夜围绕它逆时针旋转！</span><em class="demo-pill">点我演示：转身朝北看北斗旋转 ›</em></button>' +
-          '<button type="button" class="guide-item jade" data-demo="hz-solstice"><b>3. 一眼看懂冬夏冷暖差别：</b><span>点此一键在夏至正午与冬至正午之间切换，亲眼对比夏至太阳高挂头顶 vs 冬至太阳贴近南天！</span><em class="demo-pill">点我演示：夏至 ⇄ 冬至太阳高度 ›</em></button>' +
+          '<button type="button" class="guide-item jade" data-demo="hz-solstice"><b>3. 一眼看懂冬夏昼长冷暖差别：</b><span>点此一键在夏至正午（白昼 ~14.2h / 仰角 82°）与冬至正午（白昼 ~10.1h / 仰角 35°）间往返对比！</span><em class="demo-pill">点我演示：夏至 ⇄ 冬至太阳高度 ›</em></button>' +
         '</div>';
       return;
     }
@@ -212,15 +220,21 @@
       dock.innerHTML =
         '<div class="dock-head"><h2>专题四：月相盈亏 · 5°白道与日月食 · 潮汐</h2>' +
           '<div class="dock-acts">' + playBtnHtml +
-            '<button type="button" class="chip" data-jump="newmoon">初一·朔(新月)</button>' +
+            '<button type="button" class="chip" data-jump="newmoon">初一·朔</button>' +
             '<button type="button" class="chip" data-jump="firstq">初八·上弦</button>' +
-            '<button type="button" class="chip" data-jump="fullmoon">十五·望(满月)</button>' +
-            '<button type="button" class="chip" data-jump="lastq">廿三·下弦</button>' +
+            '<button type="button" class="chip" data-jump="fullmoon">十五·望</button>' +
+            '<button type="button" class="chip" data-eclipse="lunar">演示月全食</button>' +
+            '<button type="button" class="chip" data-eclipse="solar">演示日全食</button>' +
           '</div>' +
         '</div>' +
         '<div class="slider-box">' +
           '<div class="slider-top"><span>拖动看完整 29.5 天朔望月周期（对照金色太阳光来向与右上角月相盘）</span><b>' + s.moon.phaseName + ' · 亮 ' + Math.round(s.moon.illum * 100) + '% · 潮汐 ' + s.moon.tideIndex + '</b></div>' +
           '<input type="range" class="tw-range" id="topic-slider" data-slider="moonage" min="0" max="295" value="' + Math.max(0, Math.min(295, ageVal)) + '">' +
+        '</div>' +
+        '<div class="leap-vis">' +
+          '<div class="leap-row"><span>回归年 365.24天</span><div class="leap-bar"><i style="width:100%;background:linear-gradient(90deg,#eab955,#ffd97d)"></i></div></div>' +
+          '<div class="leap-row"><span>12朔望月 354.37天</span><div class="leap-bar"><i style="width:97%;background:linear-gradient(90deg,#52cef0,#9ee9ff)"></i></div></div>' +
+          '<div class="leap-note"><b>闰月原理：</b>12 个阴历月比阳历一年短 10.87 天，3 年攒出 1 个多月，故古人把「不含中气之月」置为闰月（19 年 7 闰），让农历牢牢锁住四季！</div>' +
         '</div>' +
         '<div class="guide-list">' +
           '<button type="button" class="guide-item" data-demo="moon-cycle"><b>1. 看懂真实月相盈亏：</b><span>顺着金色「太阳光来向」看月球，始终一半向阳。初一背光为朔、十五全亮为望，与右上角实时月相严格对应。</span><em class="demo-pill">点我演示：29.5 天月相推演 ›</em></button>' +
@@ -359,16 +373,56 @@
     '</div>';
   }
 
-  /* ===== 视图三：二十八星宿四象图鉴 ===== */
+  /* 用每宿真实 J2000 恒星坐标实时绘制发光星官连线缩略 SVG（零外图，一眼认星形！） */
+  function renderMansionMiniSVG(m) {
+    var col = DATA.QUADRANTS[m.quad] ? DATA.QUADRANTS[m.quad].color : '#52cef0';
+    var ras = m.stars.map(function (st) { return st[0]; });
+    var decs = m.stars.map(function (st) { return st[1]; });
+    /* 处理跨 0°/360° 的星宿（如室/壁） */
+    if (Math.max.apply(null, ras) - Math.min.apply(null, ras) > 180) {
+      ras = ras.map(function (r) { return r > 180 ? r - 360 : r; });
+    }
+    var minR = Math.min.apply(null, ras), maxR = Math.max.apply(null, ras);
+    var minD = Math.min.apply(null, decs), maxD = Math.max.apply(null, decs);
+    var spanR = Math.max(4, maxR - minR), spanD = Math.max(4, maxD - minD);
+    var pts = ras.map(function (r, idx) {
+      /* 仰望星空赤经自东向西递增，左右反转更贴合抬头实视 */
+      var x = 70 - ((r - minR) / spanR) * 58;
+      var y = 44 - ((decs[idx] - minD) / spanD) * 34;
+      return [x, y];
+    });
+    var lines = m.lines.map(function (p) {
+      var a = pts[p[0]], b = pts[p[1]];
+      if (!a || !b) return '';
+      return '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + col + '" stroke-width="1.3" stroke-opacity="0.72"/>';
+    }).join('');
+    var dots = pts.map(function (pt, idx) {
+      var r = idx === 0 ? 2.8 : 1.9;
+      return '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + r + '" fill="' + (idx === 0 ? '#ffe59e' : '#eef5ff') + '"/>';
+    }).join('');
+    return '<svg class="mcard-sky" viewBox="0 0 82 54" aria-label="' + m.name + '宿星官连线图">' + lines + dots + '</svg>';
+  }
+
+  /* ===== 视图三：二十八星宿四象图鉴（含真实星官连线缩略图 + 宫位快查） ===== */
   function renderMansionsView() {
     document.querySelectorAll('#quad-seg .seg-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-quad') === activeQuad); });
     var q = DATA.QUADRANTS[activeQuad];
-    $('quad-banner').innerHTML = '<strong style="color:' + q.color + '">' + q.name + '（' + q.season + '）</strong>' + q.desc;
-    var list = DATA.MANSIONS.filter(function (m) { return m.quad === activeQuad; });
+    var kw = (xiuQuery || '').trim();
+    var list = kw
+      ? DATA.MANSIONS.filter(function (m) {
+          return (m.name + m.full + m.zhi + m.ci + m.star + m.yixue).indexOf(kw) >= 0;
+        })
+      : DATA.MANSIONS.filter(function (m) { return m.quad === activeQuad; });
+    $('quad-banner').innerHTML = kw
+      ? ('<strong style="color:var(--gold)">全天 28 宿搜索「' + kw + '」</strong>共找到 ' + list.length + ' 宿（清空搜索框恢复按四象浏览）')
+      : ('<strong style="color:' + q.color + '">' + q.name + '（' + q.season + '）</strong>' + q.desc);
     $('mansions-grid').innerHTML = list.map(function (m) {
       var known = !!(state.mansions && state.mansions[m.id]);
       return '<div class="mcard">' +
-        '<div class="mcard-top"><h3>' + m.name + '宿 · ' + m.full + '</h3><span class="mcard-tag">' + m.zhi + '宫 · ' + m.ci + ' · ' + m.du + '°</span></div>' +
+        '<div class="mcard-head">' +
+          '<div><h3 style="margin:0 0 4px">' + m.name + '宿 · ' + m.full + '</h3><span class="mcard-tag">' + m.zhi + '宫 · ' + m.ci + ' · ' + m.du + '°</span></div>' +
+          renderMansionMiniSVG(m) +
+        '</div>' +
         '<p><b>距星实测：</b>' + m.star + '（RA ' + m.ra.toFixed(1) + '° / Dec ' + m.dec.toFixed(1) + '°）</p>' +
         '<p><b>观测天时：</b>' + m.season + '</p>' +
         '<p><b>天文典故：</b>' + m.meaning + '</p>' +
@@ -565,6 +619,8 @@
 
   function setPlaying(on) {
     playing = !!on;
+    var bp = $('btn-3d-play');
+    if (bp) { bp.classList.toggle('on', playing); bp.textContent = playing ? '停' : '播'; }
     renderTopicDock();
     if (!playing) {
       var inp = $('dt-input');
@@ -616,9 +672,12 @@
     $('btn-apply-birth').addEventListener('click', applyBirthInput);
     $('btn-now').addEventListener('click', function () { setPlaying(false); simMs = Date.now(); syncSimulation(true); });
     $('dt-input').addEventListener('change', applyBirthInput);
+    $('btn-3d-play').addEventListener('click', function () { setPlaying(!playing); });
     $('btn-3d-in').addEventListener('click', function () { if (engine) engine.zoomBy(0.8); });
     $('btn-3d-out').addEventListener('click', function () { if (engine) engine.zoomBy(1.25); });
     $('pin-pop-close').addEventListener('click', hidePinPop);
+    var xs = $('xiu-search');
+    if (xs) xs.addEventListener('input', function () { xiuQuery = this.value; renderMansionsView(); });
     $('btn-3d-pan').addEventListener('click', function () {
       var on = !this.classList.contains('on');
       this.classList.toggle('on', on);
@@ -763,6 +822,25 @@
         }
         syncSimulation(true);
         if (activeTopic === 'liuren' && engine && latestSnap) engine.frameLiurenCamera(latestSnap.sun.lon);
+        return;
+      }
+
+      var ec = e.target.closest ? e.target.closest('[data-eclipse]') : null;
+      if (ec) {
+        setPlaying(false);
+        var et = ec.getAttribute('data-eclipse');
+        simMs = ASTRO.findNextEclipse(new Date(simMs), et).getTime();
+        syncSimulation(true);
+        if (engine) engine.flyToBody(et === 'lunar' ? 'umbra' : 'reset');
+        showPinPop(et === 'lunar' ? {
+          title: '真实月全食（红月）实景还原',
+          body: '已精准跳至下一次望日恰好撞入罗睺/计都交点的时刻！看月球钻进地球暗影锥并染成铜红血月。',
+          yixue: '这直观解答了为何并非每个十五都月食：必须白道交点（罗睺/计都）与望日重合！'
+        } : {
+          title: '真实日全食实景还原',
+          body: '已精准跳至下一次朔日（初一）月球恰好经过罗睺/计都交点、严丝合缝挡在太阳与地球之间的时刻！',
+          yixue: '日、月、地三点严格共线，月球在地球上投下本影，古称「日食」。'
+        });
         return;
       }
 
