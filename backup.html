@@ -40,6 +40,16 @@
   td:last-child{text-align:right;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
   .msg{margin-top:10px;font-size:14.5px;line-height:1.7;min-height:1.2em}
   .ok{color:#7fd6a8}.bad{color:#ff8f8f}.warn{color:var(--gold)}
+  .wx-banner{background:rgba(217,184,119,.12);border:1px solid rgba(217,184,119,.42);border-radius:12px;
+    padding:12px 14px;margin-bottom:16px;font-size:13.5px;line-height:1.75;color:var(--gold-hi)}
+  .wx-banner b{color:var(--cyan)}
+  .frag-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .frag-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(5,7,15,.45);font-size:13.5px}
+  .frag-item .btn{margin:0;padding:7px 12px;font-size:13.5px;flex-shrink:0}
+  .dl-carry{background:rgba(127,214,168,.12);border:1px solid rgba(127,214,168,.42);border-radius:14px;
+    padding:16px 18px;margin-bottom:16px}
+  .dl-carry h2{font-size:16px;margin:0 0 6px;color:#7fd6a8}
   .foot{margin-top:28px;font-size:12px;letter-spacing:.2em;text-align:center;
     color:rgba(138,148,172,.58)}
   @media (min-width:600px){
@@ -57,6 +67,20 @@
   换手机、清缓存都会没——<b>换设备前先在这里导出，到新设备上导回去</b>。
 </div>
 
+<div id="wxBanner" class="wx-banner" hidden>
+  ⚠️ 检测到你在<b>微信内置浏览器</b>中打开：微信和手机系统浏览器的数据是<b>完全隔离</b>的。<br>
+  · 微信里最稳做法：点「生成备份」→「<b>生成恢复链接</b>」，逐条一键复制发给「文件传输助手」。<br>
+  · 如果一定要下载 <code>.json</code> 文件：点「<b>带数据去浏览器存文件</b>」，再点右上角「··· → 在浏览器中打开」，会把微信里的真实数据一起带过去下载，<b>千万别空手切浏览器导出</b>。
+</div>
+
+<div id="dlCarry" class="dl-carry" hidden>
+  <h2>已收到来自微信的进度备份</h2>
+  <div class="tip" id="dlCarryInfo"></div>
+  <button class="btn main" id="dlCarrySave">下载 .json 备份文件</button>
+  <button class="btn" id="dlCarryImp">也同步导入到当前浏览器</button>
+  <div class="msg" id="dlCarryMsg"></div>
+</div>
+
 <div class="panel">
   <h2>本机现有的进度</h2>
   <table id="list"></table>
@@ -66,20 +90,21 @@
 <div class="panel">
   <h2>① 导出</h2>
   <p class="tip">点「生成备份」，再选一种带走：<br>
-  ⭐ <b>生成恢复链接</b>（最省事）：把链接发给自己，新手机点开就自动恢复，不用复制粘贴。<br>
-  · <b>复制</b>：复制整段文本，发给自己保存。<br>
-  · <b>存成文件</b>：仅适用于原本就在系统浏览器/电脑浏览器学习的场景；⚠️ <b>微信里学习的切勿点「在浏览器中打开」再导出</b>（两个浏览器数据隔离，切过去导出会是空的），微信内请直接用「生成恢复链接」或「复制」。</p>
+  ⭐ <b>生成恢复链接</b>（微信最省事）：自动压缩并生成一键复制按钮，发给「文件传输助手」，新手机点开就自动恢复。<br>
+  · <b>带数据去浏览器存文件 / 存成文件</b>：电脑或系统浏览器直接下载 <code>.json</code>；微信内会自动把当前真实进度装进网址，点右上角「在浏览器中打开」即可下载微信里的真实数据。<br>
+  · <b>复制</b>：复制整段备份文本保存。</p>
   <button class="btn main" id="gen">生成备份</button>
-  <button class="btn" id="copy" disabled>复制</button>
   <button class="btn" id="link" disabled>生成恢复链接</button>
   <button class="btn" id="dl" disabled>存成文件</button>
+  <button class="btn" id="copy" disabled>复制</button>
+  <div id="fragBtns" class="frag-list"></div>
   <textarea id="out" placeholder="备份文本会出现在这里" readonly></textarea>
   <div class="msg" id="m1"></div>
 </div>
 
 <div class="panel">
   <h2>② 导入</h2>
-  <p class="tip">把之前备份的文本<b>整段粘贴</b>到下面，再点「恢复」。默认是<b>合并</b>：只写回备份里有的项，本机其他数据不动。</p>
+  <p class="tip">支持直接粘贴<b>备份文本</b>或<b>单条恢复链接</b>，或点「从文件选」读入 <code>.json</code>，再点「恢复」。默认是<b>合并</b>：只写回备份里有的项，本机其他数据不动。</p>
   <textarea id="in" placeholder="在这里粘贴备份文本"></textarea>
   <button class="btn main" id="imp">恢复</button>
   <button class="btn" id="file">从文件选</button>
@@ -105,8 +130,8 @@ var SKIP = /^(yst_stat_|wst_last$|wst_usage$|yg_)/;
 var APPS = [
   ['八字日练',   /^bazi(_|$)(?!course_)/],
   ['命理精讲',   /^bazi_course_/],
-  ['六壬神课',   /^liuren_course_/],
-  ['盲派八字',   /^mp_course_/],
+  ['六壬神课',   /^liuren_(course_|basic_course_|gate_)/],
+  ['盲派八字',   /^mp_(course_|gate_)/],
   ['旧版六壬神课', /^(lr_|bfStoryDone)/],
   ['风水识形',   /^guanshan_/],
   ['择日学习',   /^zeri/],
@@ -164,6 +189,70 @@ function render() {
 APPS.sort(function (a, b) { return b[1].source.length - a[1].source.length; });
 render();
 
+var isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
+if (isWeChat) {
+  $('#wxBanner').hidden = false;
+  $('#dl').textContent = '带数据去浏览器存文件';
+}
+
+function copyText(txt, onOk, onFail) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () {
+      if (navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(function (t) {
+          if (t === txt) onOk(); else onFail('剪贴板内容对不上');
+        }, onOk);
+      } else onOk();
+    }, function () { legacy(); });
+    return;
+  }
+  legacy();
+  function legacy() {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.setSelectionRange(0, txt.length);
+    var done = false;
+    try { done = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (done) onOk(); else onFail('这个浏览器不让脚本复制');
+  }
+}
+
+function renderFragBtns(urls) {
+  var box = $('#fragBtns');
+  if (!box) return;
+  if (!urls || !urls.length) { box.innerHTML = ''; return; }
+  box.innerHTML = urls.map(function (u, idx) {
+    var label = urls.length === 1 ? '恢复链接（' + u.length + ' 字）' : ('第 ' + (idx + 1) + ' / ' + urls.length + ' 条（' + u.length + ' 字）');
+    return '<div class="frag-item"><span>' + label + '</span><button type="button" class="btn main" data-cp="' + idx + '">一键复制</button></div>';
+  }).join('');
+  [].slice.call(box.querySelectorAll('[data-cp]')).forEach(function (b) {
+    b.onclick = function () {
+      var u = urls[+b.dataset.cp];
+      copyText(u, function () {
+        b.textContent = '✓ 已复制';
+        b.classList.remove('main');
+      }, function () {
+        $('#out').value = u;
+        $('#out').focus();
+        $('#out').select();
+        b.textContent = '请长按文本框复制';
+      });
+    };
+  });
+}
+
+function triggerJsonDownload(text, fname) {
+  var b = new Blob([text], { type: 'application/json' });
+  var u = URL.createObjectURL(b), a = document.createElement('a');
+  a.href = u; a.download = fname || ('易术堂进度-' + new Date().toISOString().slice(0, 10) + '.json');
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
+}
+
 var payload = '';
 ['copy','link','dl'].forEach(function (id) { $('#'+id).addEventListener('click', function () { try { localStorage.setItem('yg_export', String(Date.now())); } catch (e) {} }); });
 $('#gen').onclick = function () {
@@ -181,9 +270,12 @@ $('#gen').onclick = function () {
     host: location.host, n: keys.length, data: data
   });
   $('#out').value = payload;
+  renderFragBtns([]);
   $('#copy').disabled = $('#dl').disabled = $('#link').disabled = !payload;
   $('#m1').innerHTML = '<span class="ok">已生成</span>：' + keys.length + ' 项，' +
-    bytes(payload.length) + '。<b>请把下面这段文本整段复制保存</b>。';
+    bytes(payload.length) + '。' + (isWeChat
+      ? '推荐点「<b>生成恢复链接</b>」，或点「<b>带数据去浏览器存文件</b>」。'
+      : '请选择「生成恢复链接」「存成文件」或「复制」。');
 };
 
 $('#copy').onclick = function () {
@@ -285,9 +377,10 @@ $('#link').onclick = function () {
     if (body.length <= FRAG) {
       var url = base + '#' + tag + '=' + body;
       $('#out').value = url;
+      renderFragBtns([url]);
       $('#m1').innerHTML = '<span class="ok">已生成恢复链接</span>（' + url.length + ' 字符' +
         (z ? '，已压缩 ' + Math.round((1 - z.length / toB64(payload).length) * 100) + '%' : '') +
-        '）。<b>发给自己，新手机点开就自动恢复</b>。';
+        '）。点上方「<b>一键复制</b>」发给自己，新手机点开就自动恢复。';
       return;
     }
     // 太大就切片：每条链接一片，按顺序点开，集齐自动合并
@@ -297,25 +390,37 @@ $('#link').onclick = function () {
       return base + '#' + tag + '=' + (k + 1) + '/' + parts.length + ',' + p;
     });
     $('#out').value = urls.join('\n\n');
+    renderFragBtns(urls);
     $('#m1').innerHTML = '<span class="ok">数据较多，切成了 ' + parts.length + ' 条链接</span>' +
       (z ? '（已压缩 ' + Math.round((1 - z.length / toB64(payload).length) * 100) + '%）' : '') +
-      '。<b>把这 ' + parts.length + ' 条全发给自己，在新手机上一条条点开</b>——' +
-      '点完最后一条就会自动拼好，中间顺序错了也不要紧。';
+      '。<b>逐个点上方「一键复制」发给文件传输助手，在新手机上一条条点开</b>——' +
+      '点完最后一条自动拼好，顺序错了也不要紧。';
   });
 };
 
 $('#dl').onclick = function () {
   if (!payload) return;
-  // ⚠️ 微信内置浏览器多半拦下载，所以这只是加分项，复制才是主力
+  if (isWeChat) {
+    $('#m1').textContent = '正在把微信里的真实数据装进网址…';
+    gzipB64(payload).then(function (z) {
+      var body = z || toB64(payload), tag = z ? 'dlz' : 'dlr';
+      if (body.length > 48000) {
+        $('#m1').innerHTML = '<span class="warn">数据太大，网址装不下</span>（压缩后 ' + body.length + ' 字）。请改用「<b>生成恢复链接</b>」（自动分片）。';
+        return;
+      }
+      var carryUrl = location.origin + location.pathname + '#' + tag + '=' + body;
+      try { history.replaceState(null, '', carryUrl); } catch (e) { location.hash = '#' + tag + '=' + body; }
+      $('#out').value = carryUrl;
+      $('#m1').innerHTML = '<span class="ok">✅ 已把微信里的这份真实进度装进当前网址！</span><br>' +
+        '现在请点微信右上角「<b>···</b>」→「<b>在浏览器中打开</b>」，系统浏览器打开后会自动下载这份微信真实进度（不会变成浏览器的旧/空数据）。';
+    });
+    return;
+  }
   try {
-    var b = new Blob([payload], { type: 'application/json' });
-    var u = URL.createObjectURL(b), a = document.createElement('a');
-    a.href = u; a.download = '易术堂进度-' + new Date().toISOString().slice(0, 10) + '.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
-    $('#m1').innerHTML = '已触发下载。<b>微信里多半不给下</b>，那就用「复制」。';
+    triggerJsonDownload(payload);
+    $('#m1').innerHTML = '<span class="ok">已触发下载 .json 备份文件。</span>';
   } catch (e) {
-    $('#m1').innerHTML = '<span class="warn">这个浏览器不支持下载</span>，请用「复制」。';
+    $('#m1').innerHTML = '<span class="warn">这个浏览器不支持下载</span>，请用「复制」或「生成恢复链接」。';
   }
 };
 
@@ -336,6 +441,46 @@ $('#fi').onchange = function () {
 var FRAG_KEY = '_yst_frag';
 (function () {
   var h = location.hash || '';
+  /* 微信「带数据去浏览器存文件」落地处理：#dlz= / #dlr= */
+  var dlm = /^#(dlz|dlr)=(.*)$/.exec(h);
+  if (dlm) {
+    var dtag = dlm[1], dbody = dlm[2];
+    function showCarry(raw) {
+      if (!raw) {
+        $('#m2').innerHTML = '<span class="bad">从网址读取微信备份失败</span>，可能网址被截断，请回微信改用「生成恢复链接」。';
+        return;
+      }
+      var obj = null;
+      try { obj = JSON.parse(raw); } catch (e) {}
+      var cnt = obj && obj.data ? Object.keys(obj.data).length : 0;
+      $('#dlCarry').hidden = false;
+      $('#dlCarryInfo').innerHTML = '这份数据直接来自<b>微信里的真实进度</b>（共 <b>' + cnt + '</b> 项，' + bytes(raw.length) +
+        (obj && obj.at ? '，生成于 ' + obj.at : '') + '），与当前浏览器原本的数据无关。';
+      var fname = '易术堂进度-微信导出-' + new Date().toISOString().slice(0, 10) + '.json';
+      $('#dlCarrySave').onclick = function () {
+        try { triggerJsonDownload(raw, fname); $('#dlCarryMsg').innerHTML = '<span class="ok">已开始下载 ' + fname + '</span>'; }
+        catch (e) { $('#dlCarryMsg').innerHTML = '<span class="bad">当前浏览器不支持下载</span>'; }
+      };
+      $('#dlCarryImp').onclick = function () {
+        $('#in').value = raw;
+        $('#imp').click();
+      };
+      if (!isWeChat) {
+        try {
+          triggerJsonDownload(raw, fname);
+          $('#dlCarryMsg').innerHTML = '<span class="ok">已自动开始下载 ' + fname + '</span>（如未弹出请点上方绿色按钮）。';
+        } catch (e) {
+          $('#dlCarryMsg').innerHTML = '请点上方「下载 .json 备份文件」保存。';
+        }
+      } else {
+        $('#dlCarryMsg').innerHTML = '<span class="warn">你目前还在微信里</span>，请点右上角「··· → 在浏览器中打开」来下载文件。';
+      }
+    }
+    if (dtag === 'dlz') ungzipB64(dbody).then(showCarry);
+    else { var dr = null; try { dr = fromB64(dbody); } catch (e) {} showCarry(dr); }
+    return;
+  }
+
   var m = /^#([rz])=(.*)$/.exec(h);
   if (!m) return;
   var tag = m[1], body = m[2];
@@ -388,6 +533,22 @@ $('#imp').onclick = function () {
   if (!ls) return;
   var raw = $('#in').value.trim();
   if (!raw) { $('#m2').innerHTML = '<span class="bad">先粘贴备份文本</span>'; return; }
+  /* 也支持直接把单条恢复链接（#z=... 或 #r=...）粘贴进输入框直接恢复 */
+  var lm = /#([rz]|dlz|dlr)=([A-Za-z0-9_-]+)$/.exec(raw);
+  if (lm) {
+    var ltag = lm[1], lbody = lm[2];
+    if (ltag === 'z' || ltag === 'dlz') {
+      $('#m2').textContent = '正在解压链接里的备份…';
+      ungzipB64(lbody).then(function (t) {
+        if (!t) { $('#m2').innerHTML = '<span class="bad">链接解压失败，可能被截断了</span>'; return; }
+        $('#in').value = t;
+        $('#imp').click();
+      });
+      return;
+    } else {
+      try { $('#in').value = fromB64(lbody); $('#imp').click(); return; } catch (e) {}
+    }
+  }
   // ⚠️ 粘贴常带杂质：微信/输入法可能塞进零宽字符，聊天软件会把 " 变成中文引号，
   //    有的还会在首尾加空格或把长文本截断。先洗一遍，再报错才有意义。
   raw = raw.replace(/[\u200B-\u200D\uFEFF]/g, '')      // 零宽字符

@@ -56,8 +56,31 @@ setTimeout(()=>{const dA=A.window.document;
         ok(JSON.parse(w.localStorage.getItem('bazi_cat_stats')||'{}')['财'].a===200,'中文键无损');
         ok(w.localStorage.getItem('mianyang_map_v1')===store.mianyang_map_v1 && w.localStorage.getItem('mianyang_scope_v1')==='area:north','地图地标、错题与涪城范围偏好完整恢复');
         ok(w.localStorage.getItem('_yst_frag')===null,'拼好后碎片自动清理，不占地方');
-        console.log(`\n${fail?'✗':'✓'} 通过 ${pass} 项，失败 ${fail} 项`);
-        process.exit(fail?1:0);
+        // 丙机：模拟微信内点「带数据去浏览器存文件」→ 空白系统浏览器打开 #dlz= 链接
+        const WX=new JSDOM(html,{runScripts:'dangerously',url:'https://x.io/all/backup.html',
+          beforeParse(w2){polyfill(w2);Object.defineProperty(w2.navigator,'userAgent',{value:'Mozilla/5.0 MicroMessenger/8.0',configurable:true});for(const k in store)w2.localStorage.setItem(k,store[k]);}});
+        setTimeout(()=>{
+          const dW=WX.window.document;
+          ok(!dW.getElementById('wxBanner').hidden,'微信内置浏览器显示数据隔离提示条');
+          dW.getElementById('gen').click();
+          dW.getElementById('dl').click();
+          setTimeout(()=>{
+            const carryUrl=dW.getElementById('out').value;
+            ok(/#dlz=/.test(carryUrl),'微信内点存成文件将真实进度装入 #dlz= 网址');
+            const EXT=new JSDOM(html,{runScripts:'dangerously',url:carryUrl,
+              beforeParse(w3){polyfill(w3);w3.URL.createObjectURL=()=>'blob:mock';w3.URL.revokeObjectURL=()=>{};}});
+            setTimeout(()=>{
+              const dE=EXT.window.document;
+              ok(!dE.getElementById('dlCarry').hidden,'系统浏览器打开 #dlz= 显示「已收到来自微信的进度备份」');
+              ok(dE.getElementById('dlCarryInfo').textContent.includes('微信里的真实进度'),'明确区分微信数据与系统浏览器空数据');
+              EXT.window.confirm=()=>true;
+              dE.getElementById('dlCarryImp').click();
+              ok(Object.keys(JSON.parse(EXT.window.localStorage.getItem('bazi_course_seen')||'{}')).length===375,'外部浏览器点同步导入可原样写入微信 375 条记录');
+              console.log(`\n${fail?'✗':'✓'} 通过 ${pass} 项，失败 ${fail} 项`);
+              process.exit(fail?1:0);
+            },180);
+          },180);
+        },120);
       },250);
       return;
     }
