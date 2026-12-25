@@ -50,6 +50,17 @@
   .dl-carry{background:rgba(127,214,168,.12);border:1px solid rgba(127,214,168,.42);border-radius:14px;
     padding:16px 18px;margin-bottom:16px}
   .dl-carry h2{font-size:16px;margin:0 0 6px;color:#7fd6a8}
+  .cloud-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .cloud-row label{font-size:14px;color:var(--ink-dim);display:inline-flex;align-items:center;gap:6px}
+  .inp,select.inp{padding:9px 11px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(5,7,15,.65);color:var(--ink);font:14px/1.4 ui-monospace,Menlo,monospace;min-width:0}
+  .inp.grow{flex:1;min-width:180px}
+  select.inp{font-family:inherit}
+  .cloud-status{font-size:13.5px;padding:9px 12px;border-radius:10px;margin-top:8px;
+    background:rgba(5,7,15,.45);border:1px solid rgba(217,184,119,.18);line-height:1.7}
+  details.guide{margin-top:12px;font-size:13.5px;color:var(--ink-dim);line-height:1.8}
+  details.guide summary{cursor:pointer;color:var(--cyan);user-select:none}
+  details.guide ol{margin:6px 0 0;padding-left:20px}
   .foot{margin-top:28px;font-size:12px;letter-spacing:.2em;text-align:center;
     color:rgba(138,148,172,.58)}
   @media (min-width:600px){
@@ -87,8 +98,47 @@
   <div class="msg" id="sum"></div>
 </div>
 
+<div class="panel" id="cloudPanel">
+  <h2>☁️ 自动云备份（GitHub 私密 Gist）</h2>
+  <p class="tip">填一次自己的 GitHub Token（仅勾选 <code>gist</code> 权限），以后在微信或浏览器正常刷题时，会按设定间隔<b>后台静默自动备份</b>到你的私密 Gist（不覆盖空数据）。换手机或微信清缓存后，粘 Token 点「从云端恢复」即可找回。Token 只存本机，绝不写入任何导出文件。</p>
+  <div id="cloudStatus" class="cloud-status">正在读取云备份状态…</div>
+  <div class="cloud-row">
+    <input id="cToken" class="inp grow" type="password" autocomplete="off" placeholder="粘贴 GitHub Token（ghp_... 或 github_pat_...）">
+    <button type="button" class="btn" id="cEye" style="margin:0;padding:8px 12px;font-size:13.5px">显示</button>
+  </div>
+  <div class="cloud-row">
+    <label><input id="cEnable" type="checkbox"> 开启按间隔自动备份</label>
+    <label>间隔：
+      <select id="cInterval" class="inp">
+        <option value="60">每 1 小时</option>
+        <option value="360">每 6 小时</option>
+        <option value="1440" selected>每天一次（推荐）</option>
+        <option value="4320">每 3 天</option>
+        <option value="10080">每 7 天</option>
+      </select>
+    </label>
+  </div>
+  <div class="cloud-row">
+    <input id="cGistId" class="inp grow" type="text" autocomplete="off" placeholder="Gist ID（留空会自动查找或新建，通常不用填）">
+  </div>
+  <div>
+    <button type="button" class="btn main" id="cSaveRun">保存并立即备份</button>
+    <button type="button" class="btn" id="cSave">仅保存设置</button>
+    <button type="button" class="btn" id="cPull">从云端恢复</button>
+  </div>
+  <div class="msg" id="mCloud"></div>
+  <details class="guide">
+    <summary>怎么获取只带 gist 权限的 Token？（3 步，1 分钟）</summary>
+    <ol>
+      <li>登录 GitHub，打开 <b>Settings → Developer settings → Personal access tokens → Tokens (classic)</b>（点「Generate new token (classic)」）。</li>
+      <li>Note 随便填（如 <code>yishutang-backup</code>），Expiration 选 <b>No expiration</b>（或 1 年），下方权限<b>只勾选 <code>gist</code> 这一项</b>，点底部 Generate token。</li>
+      <li>把生成的 <code>ghp_...</code> 复制粘进上面输入框，顺手存一份到手机备忘录或微信收藏（以后换手机或清缓存后，只粘这个 Token 就能一键找回云端进度）。</li>
+    </ol>
+  </details>
+</div>
+
 <div class="panel">
-  <h2>① 导出</h2>
+  <h2>① 手动导出</h2>
   <p class="tip">点「生成备份」，再选一种带走：<br>
   ⭐ <b>生成恢复链接</b>（微信最省事）：自动压缩并生成一键复制按钮，发给「文件传输助手」，新手机点开就自动恢复。<br>
   · <b>带数据去浏览器存文件 / 存成文件</b>：电脑或系统浏览器直接下载 <code>.json</code>；微信内会自动把当前真实进度装进网址，点右上角「在浏览器中打开」即可下载微信里的真实数据。<br>
@@ -114,6 +164,7 @@
 
 <div class="foot">易 术 堂 &nbsp;·&nbsp; <a href="./">返回导航</a> &nbsp;·&nbsp; <a href="check.html">数据自检</a></div>
 
+<script src="guard.js"></script>
 <script>
 'use strict';
 var $ = function (s) { return document.querySelector(s); };
@@ -599,6 +650,126 @@ $('#imp').onclick = function () {
     (bad ? '，<span class="bad">' + bad + ' 项写不进去（存储空间不足？）</span>' : '') +
     '。<b><a href="./">回导航看看</a></b>';
 };
+
+/* ☁️ 自动云备份（GitHub 私密 Gist）界面绑定 */
+(function initCloudUI() {
+  var stEl = $('#cloudStatus'), tokEl = $('#cToken'), enEl = $('#cEnable'),
+      intEl = $('#cInterval'), gidEl = $('#cGistId'), msgEl = $('#mCloud');
+  if (!stEl || !tokEl) return;
+
+  function fmtTime(ts) {
+    if (!ts) return '尚未备份';
+    var d = new Date(ts), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function fmtInterval(min) {
+    min = +min || 1440;
+    if (min < 120) return '每 ' + min + ' 分钟';
+    if (min < 1440) return '每 ' + Math.round(min / 60) + ' 小时';
+    var days = Math.round(min / 1440);
+    return days === 1 ? '每天一次' : ('每 ' + days + ' 天');
+  }
+
+  function renderCloudStatus() {
+    if (!window.YG || !YG.cloudCfg) {
+      stEl.innerHTML = '<span class="warn">未加载守护脚本，请刷新页面重试。</span>';
+      return;
+    }
+    var c = YG.cloudCfg();
+    if (!c.token) {
+      stEl.innerHTML = '状态：<b>未配置</b>（填入 GitHub Token 后即可开启定时自动云备份）';
+    } else if (!c.enabled) {
+      stEl.innerHTML = '状态：<span class="warn">已配置 Token，自动备份已暂停</span> · 上次云备份：' + fmtTime(c.lastSync) +
+        (c.lastCount ? '（' + c.lastCount + ' 项）' : '');
+    } else {
+      stEl.innerHTML = '状态：<span class="ok">✅ 自动云备份运行中</span>（' + fmtInterval(c.intervalMin) + '）<br>' +
+        '上次云备份：<b>' + fmtTime(c.lastSync) + '</b>' + (c.lastCount ? '（共 ' + c.lastCount + ' 项）' : '') +
+        (c.gistId ? ' · Gist: <code>' + c.gistId.slice(0, 10) + '…</code>' : '') +
+        (c.lastErr ? '<br><span class="bad">最近提示：' + c.lastErr + '</span>' : '');
+    }
+  }
+
+  if (window.YG && YG.cloudCfg) {
+    var init = YG.cloudCfg();
+    tokEl.value = init.token || '';
+    enEl.checked = !!init.enabled;
+    intEl.value = String(init.intervalMin || 1440);
+    gidEl.value = init.gistId || '';
+  }
+  renderCloudStatus();
+
+  $('#cEye').onclick = function () {
+    var show = tokEl.type === 'password';
+    tokEl.type = show ? 'text' : 'password';
+    this.textContent = show ? '隐藏' : '显示';
+  };
+
+  function readForm() {
+    return {
+      token: tokEl.value.trim(),
+      enabled: enEl.checked,
+      intervalMin: +intEl.value || 1440,
+      gistId: gidEl.value.trim()
+    };
+  }
+
+  $('#cSave').onclick = function () {
+    if (!window.YG) return;
+    var f = readForm();
+    if (f.enabled && !f.token) {
+      msgEl.innerHTML = '<span class="bad">开启自动备份前，请先粘贴 GitHub Token</span>';
+      return;
+    }
+    YG.saveCloudCfg(f);
+    renderCloudStatus();
+    msgEl.innerHTML = '<span class="ok">✅ 设置已保存</span>（' + (f.enabled ? '已开启' + fmtInterval(f.intervalMin) + '自动备份' : '自动备份已关闭') + '）。';
+  };
+
+  $('#cSaveRun').onclick = function () {
+    if (!window.YG) return;
+    var f = readForm();
+    if (!f.token) {
+      msgEl.innerHTML = '<span class="bad">请先粘贴 GitHub Token</span>';
+      return;
+    }
+    if (!f.enabled) { f.enabled = true; enEl.checked = true; }
+    YG.saveCloudCfg(f);
+    renderCloudStatus();
+    msgEl.textContent = '正在备份到你的私密 GitHub Gist…';
+    YG.cloudBackup({ force: true, token: f.token, gistId: f.gistId }).then(function (r) {
+      var c = YG.cloudCfg();
+      if (c.gistId) gidEl.value = c.gistId;
+      renderCloudStatus();
+      if (r.ok) {
+        msgEl.innerHTML = '<span class="ok">✅ 云端备份成功！</span>已上传 <b>' + r.count + '</b> 项（' + bytes(r.bytes || 0) + '），后续将按「' + fmtInterval(c.intervalMin) + '」后台静默自动备份。';
+      } else {
+        msgEl.innerHTML = '<span class="bad">云端备份未完成</span>：' + (r.err || r.reason || '未知错误');
+      }
+    });
+  };
+
+  $('#cPull').onclick = function () {
+    if (!window.YG) return;
+    var f = readForm();
+    if (!f.token) {
+      msgEl.innerHTML = '<span class="bad">请先粘贴 GitHub Token 再从云端恢复</span>';
+      return;
+    }
+    msgEl.textContent = '正在从你的私密 GitHub Gist 查找最新备份…';
+    YG.cloudRestore({ token: f.token, gistId: f.gistId }).then(function (r) {
+      var c = YG.cloudCfg();
+      if (c.gistId) gidEl.value = c.gistId;
+      renderCloudStatus();
+      if (!r.ok) {
+        msgEl.innerHTML = '<span class="bad">拉取失败</span>：' + (r.err || '未知错误');
+        return;
+      }
+      msgEl.innerHTML = '<span class="ok">已读取云端备份</span>（' + r.count + ' 项，备份时间：' + (r.at || '未知') + '），请在弹窗中确认恢复。';
+      $('#in').value = r.raw;
+      $('#imp').click();
+    });
+  };
+})();
 </script>
 </body>
 </html>
