@@ -60,12 +60,13 @@ function openPage(pre){
   ok(/云端备份成功/.test(dA.getElementById('mCloud').textContent),'重度数据一键保存到私密 Gist 成功');
   ok(!raw.includes('ghp_heavy_secret')&&!raw.includes('yst_stat_bazi'),'上传数据排除 Token 与看板缓存');
 
-  // 乙机：全新设备，只填 Token 点「从云端恢复」
+  // 乙机：全新设备，只填 Token 点「从云端恢复」→ 页面内出现确认框（不依赖微信可能拦截的 window.confirm）→ 点「确认恢复到本机」
   const B=openPage({}), wB=B.window, dB=wB.document;
-  wB.confirm=()=>true;
   dB.getElementById('cToken').value='ghp_heavy_secret';
   dB.getElementById('cPull').click();
   await new Promise(r=>setTimeout(r,80));
+  ok(!dB.getElementById('restoreConfirm').hidden,'拉取云端备份后显示页内确认恢复卡片（不依赖原生弹窗）');
+  dB.getElementById('cConfirmOk').click();
   ok(/已从云端恢复/.test(dB.getElementById('mCloud').textContent),'新设备仅凭 Token 从云端恢复成功');
   ok(Object.keys(JSON.parse(wB.localStorage.getItem('bazi_course_seen')||'{}')).length===375,'命理精讲 375 条记录一条不少');
   ok(Object.keys(JSON.parse(wB.localStorage.getItem('guanshan_srs')||'{}')).length===421,'风水 421 条记录一条不少');

@@ -39,6 +39,10 @@
   select.inp{font-family:inherit}
   .cloud-status{font-size:13.5px;padding:10px 12px;border-radius:10px;margin-top:4px;
     background:rgba(5,7,15,.45);border:1px solid rgba(217,184,119,.18);line-height:1.7}
+  .confirm-box{margin-top:12px;padding:12px 14px;border-radius:12px;
+    background:rgba(127,214,168,.12);border:1px solid rgba(127,214,168,.45);font-size:14px;line-height:1.7}
+  .confirm-box .btn{margin-top:8px}
+  .btn.ok-btn{background:rgba(127,214,168,.2);border-color:rgba(127,214,168,.6);color:#9be8be}
   table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
   td{padding:7px 2px;border-bottom:1px solid rgba(217,184,119,.12)}
   td:last-child{text-align:right;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -84,6 +88,11 @@
     <button type="button" class="btn main" id="cSaveRun">保存并立即备份</button>
     <button type="button" class="btn" id="cSave">仅保存设置</button>
     <button type="button" class="btn" id="cPull">从云端恢复</button>
+  </div>
+  <div id="restoreConfirm" class="confirm-box" hidden>
+    <div id="restoreConfirmInfo"></div>
+    <button type="button" class="btn ok-btn" id="cConfirmOk">确认恢复到本机</button>
+    <button type="button" class="btn" id="cConfirmNo">取消</button>
   </div>
   <div class="msg" id="mCloud"></div>
 
@@ -177,7 +186,9 @@ function render() {
 APPS.sort(function (a, b) { return b[1].source.length - a[1].source.length; });
 render();
 
-function applyRestoreObj(o, msgEl) {
+var pendingRestore = null;
+
+function askRestoreObj(o, msgEl) {
   if (!ls) return;
   if (!o || o.t !== 'yishutang-backup' || !o.data || typeof o.data !== 'object') {
     msgEl.innerHTML = '<span class="bad">云端备份格式异常</span>';
@@ -186,9 +197,25 @@ function applyRestoreObj(o, msgEl) {
   var keys = Object.keys(o.data);
   if (!keys.length) { msgEl.innerHTML = '<span class="bad">这份云端备份是空的</span>'; return; }
   var over = keys.filter(function (k) { return ls.getItem(k) !== null; }).length;
-  var tip = '这份云端备份生成于 ' + (o.at || '未知时间') + '，共 ' + keys.length + ' 项。\n' +
-    (over ? '其中 ' + over + ' 项本机已有，会被覆盖。\n' : '') + '确定恢复吗？';
-  if (!window.confirm(tip)) { msgEl.textContent = '已取消，本机数据未改动。'; return; }
+  pendingRestore = { o: o, keys: keys, msgEl: msgEl };
+  $('#restoreConfirmInfo').innerHTML = '已找到云端备份（生成于 <b>' + (o.at || '未知时间') + '</b>，共 <b>' + keys.length + '</b> 项' +
+    (over ? '，其中 <b>' + over + '</b> 项会覆盖本机现有记录' : '') + '）。确定写入本机吗？';
+  $('#restoreConfirm').hidden = false;
+  msgEl.textContent = '';
+}
+
+$('#cConfirmNo').onclick = function () {
+  var msgEl = (pendingRestore && pendingRestore.msgEl) || $('#mCloud');
+  pendingRestore = null;
+  $('#restoreConfirm').hidden = true;
+  msgEl.textContent = '已取消，本机数据未改动。';
+};
+
+$('#cConfirmOk').onclick = function () {
+  if (!pendingRestore || !ls) return;
+  var o = pendingRestore.o, keys = pendingRestore.keys, msgEl = pendingRestore.msgEl;
+  pendingRestore = null;
+  $('#restoreConfirm').hidden = true;
   var n = 0, bad = 0;
   keys.forEach(function (k) {
     if (SKIP.test(k)) return;
@@ -202,7 +229,7 @@ function applyRestoreObj(o, msgEl) {
   msgEl.innerHTML = '<span class="ok">✅ 已从云端恢复 ' + n + ' 项</span>' +
     (bad ? '，<span class="bad">' + bad + ' 项写入失败</span>' : '') +
     '。<b><a href="./">回导航看看</a></b>';
-}
+};
 
 (function initCloudUI() {
   var stEl = $('#cloudStatus'), tokEl = $('#cToken'), enEl = $('#cEnable'),
@@ -315,7 +342,7 @@ function applyRestoreObj(o, msgEl) {
         msgEl.innerHTML = '<span class="bad">拉取失败</span>：' + (r.err || '未知错误');
         return;
       }
-      applyRestoreObj(r.obj, msgEl);
+      askRestoreObj(r.obj, msgEl);
     });
   };
 })();

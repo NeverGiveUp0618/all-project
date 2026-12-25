@@ -107,7 +107,7 @@ setTimeout(() => {
     // ⚠️ 看板缓存不能进备份：带到新设备会把旧文本钉住
     ok(/yst_stat_/.test(bh) && /SKIP/.test(bh), '备份排除了 yst_stat_ 看板缓存');
     ok(/yishutang-backup/.test(bh), '备份文件带类型标记，能挡住别家的 json');
-    ok(/window\.confirm/.test(bh), '覆盖前要用户确认（恢复不可逆）');
+    ok(/id="restoreConfirm"/.test(bh) && /id="cConfirmOk"/.test(bh), '覆盖前页内确认恢复（兼容微信不弹原生 confirm）');
     ok(/id="cloudPanel"/.test(bh) && /id="cSaveRun"/.test(bh) && /id="cPull"/.test(bh), '云端自动备份与一键恢复入口齐全');
     ok(!/id="wxBanner"|id="gen"|id="in"/.test(bh), '已移除杂乱的旧手动导出/导入与微信隔离横幅');
   }
