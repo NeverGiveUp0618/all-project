@@ -104,47 +104,12 @@ setTimeout(() => {
     const fs2 = require('fs'), path2 = require('path');
     const bh = fs2.readFileSync(path2.join(__dirname, 'backup.html'), 'utf8');
     ok(/backup\.html/.test(html), '导航页有备份入口');
-    // ⚠️ 看板缓存不能进备份：带到新设备会把旧文本钉住，正是这次要修的毛病
+    // ⚠️ 看板缓存不能进备份：带到新设备会把旧文本钉住
     ok(/yst_stat_/.test(bh) && /SKIP/.test(bh), '备份排除了 yst_stat_ 看板缓存');
     ok(/yishutang-backup/.test(bh), '备份文件带类型标记，能挡住别家的 json');
     ok(/window\.confirm/.test(bh), '覆盖前要用户确认（恢复不可逆）');
-    // 真跑一遍：甲机导出 → 乙机导入
-    const { JSDOM: J2 } = require('jsdom');
-    const A = new J2(bh, { runScripts: 'dangerously', url: 'https://x.io/a/backup.html',
-      beforeParse(w) { w.localStorage.setItem('bazi_cat_stats', JSON.stringify({ 财: { a: 20 } })); } });
-    setTimeout(() => {
-      A.window.document.getElementById('gen').click();
-      const bak = A.window.document.getElementById('out').value;
-      const B = new J2(bh, { runScripts: 'dangerously', url: 'https://x.io/b/backup.html' });
-      setTimeout(() => {
-        const w = B.window, doc = w.document;
-        w.confirm = () => true;
-        doc.getElementById('in').value = bak;
-        doc.getElementById('imp').click();
-        ok(w.localStorage.getItem('bazi_cat_stats') === JSON.stringify({ 财: { a: 20 } }),
-           '导出→导入后数据一致（跨设备恢复走得通）');
-        doc.getElementById('in').value = '不是备份';
-        doc.getElementById('imp').click();
-        ok(/读不出来/.test(doc.getElementById('m2').textContent), '乱粘贴会被挡下');
-        // ⚠️ 截断是微信里最常见的失败，必须点名报出来而不是笼统说"不是备份"
-        doc.getElementById('in').value = bak.slice(0, 40);
-        doc.getElementById('imp').click();
-        ok(/截断/.test(doc.getElementById('m2').textContent), '被截断时明确指出是截断');
-        // 粘贴常带的杂质：前后多余的话、中文引号、零宽字符——都该自动洗掉
-        doc.getElementById('in').value = '我的备份：' + bak.replace(/"/g, '\u201d') + ' 以上';
-        doc.getElementById('imp').click();
-        ok(/已恢复/.test(doc.getElementById('m2').textContent), '带杂质的粘贴能自动清洗');
-
-        // ⚠️ 恢复链接的往返（gzip／分片／乱序拼合）放在 tests_backup.js 测——
-        //    那条路是异步的（要等 CompressionStream 压缩完），塞在这里只会把本文件搞乱。
-        ok(/id="link"/.test(bh), '有「生成恢复链接」按钮');
-        ok(/CompressionStream/.test(bh), '链接走 gzip 压缩（不压缩塞不下）');
-        ok(/FRAG/.test(bh), '超长会切成多条链接');
-        console.log(`\n${fail ? '✗' : '✓'} 通过 ${pass} 项，失败 ${fail} 项`);
-        process.exit(fail ? 1 : 0);
-      }, 250);
-    }, 250);
-    return;
+    ok(/id="cloudPanel"/.test(bh) && /id="cSaveRun"/.test(bh) && /id="cPull"/.test(bh), '云端自动备份与一键恢复入口齐全');
+    ok(!/id="wxBanner"|id="gen"|id="in"/.test(bh), '已移除杂乱的旧手动导出/导入与微信隔离横幅');
   }
 
   console.log(`\n${fail ? '✗' : '✓'} 通过 ${pass} 项，失败 ${fail} 项`);

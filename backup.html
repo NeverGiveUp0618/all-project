@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>进度备份 · 易术堂</title>
+<title>云端备份 · 易术堂</title>
 <link rel="icon" href="data:,">
 <style>
   :root{
@@ -15,56 +15,42 @@
     --safe-b:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0 auto;max-width:760px;padding:20px 18px calc(32px + var(--safe-b));
+  body{margin:0 auto;max-width:720px;padding:22px 18px calc(32px + var(--safe-b));
     background:radial-gradient(120% 80% at 50% 0%,var(--bg1) 0%,var(--bg0) 70%) fixed;
-    color:var(--ink);font:16.5px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
     min-height:100vh}
   a{color:var(--cyan);text-decoration:none}
   h1{font-size:22px;margin:0 0 4px;letter-spacing:.06em;color:var(--gold-hi)}
-  .sub{color:var(--ink-dim);font-size:14px;margin-bottom:20px;line-height:1.75}
+  .sub{color:var(--ink-dim);font-size:14px;margin-bottom:18px;line-height:1.7}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;
     padding:16px 18px;margin-bottom:16px}
-  .panel h2{font-size:16px;margin:0 0 6px;color:var(--gold);letter-spacing:.08em}
-  .tip{font-size:13.5px;color:var(--ink-dim);line-height:1.8;margin:6px 0 0}
-  .btn{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid var(--line);
-    background:rgba(217,184,119,.1);color:var(--gold-hi);font-size:15.5px;font-family:inherit;
-    cursor:pointer;margin:9px 8px 0 0}
+  .panel h2{font-size:16px;margin:0 0 8px;color:var(--gold);letter-spacing:.08em}
+  .btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(217,184,119,.1);color:var(--gold-hi);font-size:15px;font-family:inherit;
+    cursor:pointer;margin:10px 8px 0 0}
   .btn:active{background:rgba(217,184,119,.22)}
   .btn.main{background:rgba(143,211,224,.14);border-color:rgba(143,211,224,.4);color:var(--cyan)}
   .btn[disabled]{opacity:.4}
-  textarea{width:100%;min-height:120px;margin-top:10px;padding:12px;border-radius:10px;
-    border:1px solid var(--line);background:rgba(5,7,15,.6);color:var(--ink);
-    font:13px/1.6 ui-monospace,Menlo,monospace;resize:vertical}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
-  td{padding:7px 2px;border-bottom:1px solid rgba(217,184,119,.12)}
-  td:last-child{text-align:right;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .msg{margin-top:10px;font-size:14.5px;line-height:1.7;min-height:1.2em}
-  .ok{color:#7fd6a8}.bad{color:#ff8f8f}.warn{color:var(--gold)}
-  .wx-banner{background:rgba(217,184,119,.12);border:1px solid rgba(217,184,119,.42);border-radius:12px;
-    padding:12px 14px;margin-bottom:16px;font-size:13.5px;line-height:1.75;color:var(--gold-hi)}
-  .wx-banner b{color:var(--cyan)}
-  .frag-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .frag-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(5,7,15,.45);font-size:13.5px}
-  .frag-item .btn{margin:0;padding:7px 12px;font-size:13.5px;flex-shrink:0}
-  .dl-carry{background:rgba(127,214,168,.12);border:1px solid rgba(127,214,168,.42);border-radius:14px;
-    padding:16px 18px;margin-bottom:16px}
-  .dl-carry h2{font-size:16px;margin:0 0 6px;color:#7fd6a8}
   .cloud-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
   .cloud-row label{font-size:14px;color:var(--ink-dim);display:inline-flex;align-items:center;gap:6px}
   .inp,select.inp{padding:9px 11px;border-radius:9px;border:1px solid var(--line);
     background:rgba(5,7,15,.65);color:var(--ink);font:14px/1.4 ui-monospace,Menlo,monospace;min-width:0}
   .inp.grow{flex:1;min-width:180px}
   select.inp{font-family:inherit}
-  .cloud-status{font-size:13.5px;padding:9px 12px;border-radius:10px;margin-top:8px;
+  .cloud-status{font-size:13.5px;padding:10px 12px;border-radius:10px;margin-top:4px;
     background:rgba(5,7,15,.45);border:1px solid rgba(217,184,119,.18);line-height:1.7}
-  details.guide{margin-top:12px;font-size:13.5px;color:var(--ink-dim);line-height:1.8}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+  td{padding:7px 2px;border-bottom:1px solid rgba(217,184,119,.12)}
+  td:last-child{text-align:right;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .msg{margin-top:10px;font-size:14px;line-height:1.7;min-height:1.2em}
+  .ok{color:#7fd6a8}.bad{color:#ff8f8f}.warn{color:var(--gold)}
+  details.guide{margin-top:14px;font-size:13.5px;color:var(--ink-dim);line-height:1.8}
   details.guide summary{cursor:pointer;color:var(--cyan);user-select:none}
-  details.guide ol{margin:6px 0 0;padding-left:20px}
-  .foot{margin-top:28px;font-size:12px;letter-spacing:.2em;text-align:center;
+  details.guide ol{margin:8px 0 0;padding-left:20px}
+  .foot{margin-top:26px;font-size:12px;letter-spacing:.2em;text-align:center;
     color:rgba(138,148,172,.58)}
   @media (min-width:600px){
-    body{font-size:17.5px;padding:24px 26px calc(36px + var(--safe-b))}
+    body{font-size:17px;padding:24px 26px calc(36px + var(--safe-b))}
     h1{font-size:24px}
     .panel{padding:20px 22px}
   }
@@ -72,38 +58,14 @@
 </head>
 <body>
 
-<h1>进度备份</h1>
-<div class="sub">
-  学习进度只存在<b>这台设备的这个浏览器</b>里，不上服务器、不跨设备同步。<br>
-  换手机、清缓存都会没——<b>换设备前先在这里导出，到新设备上导回去</b>。
-</div>
-
-<div id="wxBanner" class="wx-banner" hidden>
-  ⚠️ 检测到你在<b>微信内置浏览器</b>中打开：微信和手机系统浏览器的数据是<b>完全隔离</b>的。<br>
-  · 微信里最稳做法：点「生成备份」→「<b>生成恢复链接</b>」，逐条一键复制发给「文件传输助手」。<br>
-  · 如果一定要下载 <code>.json</code> 文件：点「<b>带数据去浏览器存文件</b>」，再点右上角「··· → 在浏览器中打开」，会把微信里的真实数据一起带过去下载，<b>千万别空手切浏览器导出</b>。
-</div>
-
-<div id="dlCarry" class="dl-carry" hidden>
-  <h2>已收到来自微信的进度备份</h2>
-  <div class="tip" id="dlCarryInfo"></div>
-  <button class="btn main" id="dlCarrySave">下载 .json 备份文件</button>
-  <button class="btn" id="dlCarryImp">也同步导入到当前浏览器</button>
-  <div class="msg" id="dlCarryMsg"></div>
-</div>
-
-<div class="panel">
-  <h2>本机现有的进度</h2>
-  <table id="list"></table>
-  <div class="msg" id="sum"></div>
-</div>
+<h1>云端自动备份</h1>
+<div class="sub">按间隔自动备份到你的私密 GitHub Gist，换设备或清缓存后粘贴 Token 即可一键找回。</div>
 
 <div class="panel" id="cloudPanel">
-  <h2>☁️ 自动云备份（GitHub 私密 Gist）</h2>
-  <p class="tip">填一次自己的 GitHub Token（仅勾选 <code>gist</code> 权限），以后在微信或浏览器正常刷题时，会按设定间隔<b>后台静默自动备份</b>到你的私密 Gist（不覆盖空数据）。换手机或微信清缓存后，粘 Token 点「从云端恢复」即可找回。Token 只存本机，绝不写入任何导出文件。</p>
+  <h2>☁️ 自动云备份</h2>
   <div id="cloudStatus" class="cloud-status">正在读取云备份状态…</div>
   <div class="cloud-row">
-    <input id="cToken" class="inp grow" type="password" autocomplete="off" placeholder="粘贴 GitHub Token（ghp_... 或 github_pat_...）">
+    <input id="cToken" class="inp grow" type="password" autocomplete="off" placeholder="粘贴 GitHub Token（ghp_...）">
     <button type="button" class="btn" id="cEye" style="margin:0;padding:8px 12px;font-size:13.5px">显示</button>
   </div>
   <div class="cloud-row">
@@ -112,14 +74,11 @@
       <select id="cInterval" class="inp">
         <option value="60">每 1 小时</option>
         <option value="360">每 6 小时</option>
-        <option value="1440" selected>每天一次（推荐）</option>
+        <option value="1440" selected>每天一次</option>
         <option value="4320">每 3 天</option>
         <option value="10080">每 7 天</option>
       </select>
     </label>
-  </div>
-  <div class="cloud-row">
-    <input id="cGistId" class="inp grow" type="text" autocomplete="off" placeholder="Gist ID（留空会自动查找或新建，通常不用填）">
   </div>
   <div>
     <button type="button" class="btn main" id="cSaveRun">保存并立即备份</button>
@@ -127,39 +86,24 @@
     <button type="button" class="btn" id="cPull">从云端恢复</button>
   </div>
   <div class="msg" id="mCloud"></div>
+
   <details class="guide">
-    <summary>怎么获取只带 gist 权限的 Token？（3 步，1 分钟）</summary>
+    <summary>高级设置与 Token 获取说明</summary>
+    <div class="cloud-row" style="margin-top:10px">
+      <input id="cGistId" class="inp grow" type="text" autocomplete="off" placeholder="Gist ID（留空会自动查找或新建，通常不用填）">
+    </div>
     <ol>
-      <li>登录 GitHub，打开 <b>Settings → Developer settings → Personal access tokens → Tokens (classic)</b>（点「Generate new token (classic)」）。</li>
-      <li>Note 随便填（如 <code>yishutang-backup</code>），Expiration 选 <b>No expiration</b>（或 1 年），下方权限<b>只勾选 <code>gist</code> 这一项</b>，点底部 Generate token。</li>
-      <li>把生成的 <code>ghp_...</code> 复制粘进上面输入框，顺手存一份到手机备忘录或微信收藏（以后换手机或清缓存后，只粘这个 Token 就能一键找回云端进度）。</li>
+      <li>点此打开 <a href="https://github.com/settings/tokens/new?scopes=gist&description=yishutang-backup" target="_blank" rel="noopener">GitHub Token 创建页</a>（已自动勾选 <code>gist</code> 权限）。</li>
+      <li>Expiration 选 <b>No expiration</b>，拉到底点 <b>Generate token</b>。</li>
+      <li>复制 <code>ghp_...</code> 粘到上方并妥善留存一份，换设备时粘回即可一键恢复。Token 仅存本机，不写入云端备份。</li>
     </ol>
   </details>
 </div>
 
 <div class="panel">
-  <h2>① 手动导出</h2>
-  <p class="tip">点「生成备份」，再选一种带走：<br>
-  ⭐ <b>生成恢复链接</b>（微信最省事）：自动压缩并生成一键复制按钮，发给「文件传输助手」，新手机点开就自动恢复。<br>
-  · <b>带数据去浏览器存文件 / 存成文件</b>：电脑或系统浏览器直接下载 <code>.json</code>；微信内会自动把当前真实进度装进网址，点右上角「在浏览器中打开」即可下载微信里的真实数据。<br>
-  · <b>复制</b>：复制整段备份文本保存。</p>
-  <button class="btn main" id="gen">生成备份</button>
-  <button class="btn" id="link" disabled>生成恢复链接</button>
-  <button class="btn" id="dl" disabled>存成文件</button>
-  <button class="btn" id="copy" disabled>复制</button>
-  <div id="fragBtns" class="frag-list"></div>
-  <textarea id="out" placeholder="备份文本会出现在这里" readonly></textarea>
-  <div class="msg" id="m1"></div>
-</div>
-
-<div class="panel">
-  <h2>② 导入</h2>
-  <p class="tip">支持直接粘贴<b>备份文本</b>或<b>单条恢复链接</b>，或点「从文件选」读入 <code>.json</code>，再点「恢复」。默认是<b>合并</b>：只写回备份里有的项，本机其他数据不动。</p>
-  <textarea id="in" placeholder="在这里粘贴备份文本"></textarea>
-  <button class="btn main" id="imp">恢复</button>
-  <button class="btn" id="file">从文件选</button>
-  <input type="file" id="fi" accept=".json,.txt,application/json,text/plain" style="display:none">
-  <div class="msg" id="m2"></div>
+  <h2>本机现有的进度</h2>
+  <table id="list"></table>
+  <div class="msg" id="sum"></div>
 </div>
 
 <div class="foot">易 术 堂 &nbsp;·&nbsp; <a href="./">返回导航</a> &nbsp;·&nbsp; <a href="check.html">数据自检</a></div>
@@ -171,13 +115,8 @@ var $ = function (s) { return document.querySelector(s); };
 var ls = null;
 try { ls = window.localStorage; } catch (e) {}
 
-/* ⚠️ 这些键不备份：
-   yst_stat_*  看板缓存，恢复后会自动重算，带过去反而会把旧文本钉住
-   wst_last/wst_usage  只是"上次打开的是哪个"，换设备没意义 */
 var SKIP = /^(yst_stat_|wst_last$|wst_usage$|yg_)/;
 
-/* 各 App 认哪些键——只用来在界面上分组显示，导出仍以实际存在的键为准，
-   将来 App 加了新键也不会漏备份。 */
 var APPS = [
   ['八字日练',   /^bazi(_|$)(?!course_)/],
   ['命理精讲',   /^bazi_course_/],
@@ -218,7 +157,6 @@ function render() {
     var n = 0, size = 0;
     keys.forEach(function (k) {
       if (used[k]) return;
-      // ⚠️ 「八字日练」的规则要排掉 bazi_course_ 与 bazi_xiangyi_，先让更专的规则占位
       if (a[1].test(k)) { used[k] = 1; n++; size += (ls.getItem(k) || '').length; }
     });
     total += size;
@@ -236,422 +174,36 @@ function render() {
     : '<span class="bad">本机在这个网址下没有任何学习数据。</span>';
 }
 
-/* 更专的规则要先匹配，否则 bazi_course_* 会被「八字日练」的规则先吃掉 */
 APPS.sort(function (a, b) { return b[1].source.length - a[1].source.length; });
 render();
 
-var isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
-if (isWeChat) {
-  $('#wxBanner').hidden = false;
-  $('#dl').textContent = '带数据去浏览器存文件';
-}
-
-function copyText(txt, onOk, onFail) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(function () {
-      if (navigator.clipboard.readText) {
-        navigator.clipboard.readText().then(function (t) {
-          if (t === txt) onOk(); else onFail('剪贴板内容对不上');
-        }, onOk);
-      } else onOk();
-    }, function () { legacy(); });
-    return;
-  }
-  legacy();
-  function legacy() {
-    var ta = document.createElement('textarea');
-    ta.value = txt;
-    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.setSelectionRange(0, txt.length);
-    var done = false;
-    try { done = document.execCommand('copy'); } catch (e) {}
-    ta.remove();
-    if (done) onOk(); else onFail('这个浏览器不让脚本复制');
-  }
-}
-
-function renderFragBtns(urls) {
-  var box = $('#fragBtns');
-  if (!box) return;
-  if (!urls || !urls.length) { box.innerHTML = ''; return; }
-  box.innerHTML = urls.map(function (u, idx) {
-    var label = urls.length === 1 ? '恢复链接（' + u.length + ' 字）' : ('第 ' + (idx + 1) + ' / ' + urls.length + ' 条（' + u.length + ' 字）');
-    return '<div class="frag-item"><span>' + label + '</span><button type="button" class="btn main" data-cp="' + idx + '">一键复制</button></div>';
-  }).join('');
-  [].slice.call(box.querySelectorAll('[data-cp]')).forEach(function (b) {
-    b.onclick = function () {
-      var u = urls[+b.dataset.cp];
-      copyText(u, function () {
-        b.textContent = '✓ 已复制';
-        b.classList.remove('main');
-      }, function () {
-        $('#out').value = u;
-        $('#out').focus();
-        $('#out').select();
-        b.textContent = '请长按文本框复制';
-      });
-    };
-  });
-}
-
-function triggerJsonDownload(text, fname) {
-  var b = new Blob([text], { type: 'application/json' });
-  var u = URL.createObjectURL(b), a = document.createElement('a');
-  a.href = u; a.download = fname || ('易术堂进度-' + new Date().toISOString().slice(0, 10) + '.json');
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
-}
-
-var payload = '';
-['copy','link','dl'].forEach(function (id) { $('#'+id).addEventListener('click', function () { try { localStorage.setItem('yg_export', String(Date.now())); } catch (e) {} }); });
-$('#gen').onclick = function () {
+function applyRestoreObj(o, msgEl) {
   if (!ls) return;
-  var keys = allKeys(), data = {};
-  // ⚠️ 别直接存字符串：那样每个 " 都会被转义成 \"，整份备份凭空胖 13%。
-  //    能解析成对象的就存对象，恢复时再 stringify 回去。
-  keys.forEach(function (k) {
-    var v = ls.getItem(k);
-    try { data[k] = JSON.parse(v); } catch (e) { data[k] = v; }
-  });
-  payload = JSON.stringify({
-    t: 'yishutang-backup', v: 2,
-    at: new Date().toISOString().slice(0, 19).replace('T', ' '),
-    host: location.host, n: keys.length, data: data
-  });
-  $('#out').value = payload;
-  renderFragBtns([]);
-  $('#copy').disabled = $('#dl').disabled = $('#link').disabled = !payload;
-  $('#m1').innerHTML = '<span class="ok">已生成</span>：' + keys.length + ' 项，' +
-    bytes(payload.length) + '。' + (isWeChat
-      ? '推荐点「<b>生成恢复链接</b>」，或点「<b>带数据去浏览器存文件</b>」。'
-      : '请选择「生成恢复链接」「存成文件」或「复制」。');
-};
-
-$('#copy').onclick = function () {
-  if (!payload) return;
-  var m = $('#m1');
-  function good() {
-    m.innerHTML = '<span class="ok">已复制</span>（' + payload.length +
-      ' 个字符）。发给自己保存，粘回去时<b>要一字不差</b>。';
-  }
-  function fail(why) {
-    m.innerHTML = '<span class="warn">复制没成功</span>（' + why + '）。<br>' +
-      '请<b>长按下面的文本框 → 全选 → 复制</b>；或者点「存成文件」。';
-  }
-  // ⚠️ 顺序很要紧：execCommand 在微信/iOS 上常常"返回 true 但剪贴板是空的"，
-  //    先信它就会让人以为复制好了，粘出来却是别的东西。所以 clipboard API 优先，
-  //    而且复制完回读一次校验，确认真进了剪贴板。
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(payload).then(function () {
-      if (navigator.clipboard.readText) {
-        navigator.clipboard.readText().then(function (t) {
-          if (t === payload) good();
-          else fail('剪贴板里的内容对不上');
-        }, good);   // 读不了剪贴板是常态（要权限），不算失败
-      } else good();
-    }, function () { legacy(); });
-    return;
-  }
-  legacy();
-  function legacy() {
-    var el = $('#out');
-    el.removeAttribute('readonly');
-    el.focus();
-    el.setSelectionRange(0, el.value.length);
-    var done = false;
-    try { done = document.execCommand('copy'); } catch (e) {}
-    el.setAttribute('readonly', 'readonly');
-    if (done) good(); else fail('这个浏览器不让脚本复制');
-  }
-};
-
-/* ⭐ 恢复链接：把备份塞进 URL 的 # 后面。
-   为什么要这条路——微信里复制长文本极不可靠（剪贴板被截断、execCommand 假成功），
-   而"发一条链接给自己、在新手机上点开"是微信里最顺的操作。
-   # 后面的内容不会发到服务器，只在浏览器本地解析。 */
-// ⚠️ btoa 只吃 Latin-1，中文必须先转成 UTF-8 字节。
-//    这里不用 TextEncoder——老一点的 webview 里没有；unescape/encodeURIComponent
-//    这一对虽然是老写法，但从 iOS 到微信 X5 全都有。
-function toB64(str) {
-  return btoa(unescape(encodeURIComponent(str)))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-function fromB64(b) {
-  var t = b.replace(/-/g, '+').replace(/_/g, '/');
-  while (t.length % 4) t += '=';
-  return decodeURIComponent(escape(atob(t)));
-}
-
-/* ⭐ gzip：实测一份重度使用的数据 base64 要 45000 字符（链接塞不下），
-   gzip 后只要 6300 字符——省 86%，这才让"发链接"这条路真正可用。
-   CompressionStream 是浏览器原生的，老 webview 没有就退回不压缩。 */
-function gzipB64(str) {
-  if (typeof CompressionStream === 'undefined' || typeof Blob === 'undefined') {
-    return Promise.resolve(null);
-  }
-  try {
-    var st = new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
-    return new Response(st).arrayBuffer().then(function (buf) {
-      var u = new Uint8Array(buf), bin = '';
-      // 一次转几千个，别用 apply 一把梭——大数组会爆栈
-      for (var i = 0; i < u.length; i += 8192) {
-        bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
-      }
-      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }).catch(function () { return null; });
-  } catch (e) { return Promise.resolve(null); }
-}
-function ungzipB64(b) {
-  if (typeof DecompressionStream === 'undefined') return Promise.resolve(null);
-  try {
-    var t = b.replace(/-/g, '+').replace(/_/g, '/');
-    while (t.length % 4) t += '=';
-    var bin = atob(t), u = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    var st = new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
-    return new Response(st).text().catch(function () { return null; });
-  } catch (e) { return Promise.resolve(null); }
-}
-
-var FRAG = 3000;   // 每片的数据长度；再长有的聊天软件就开始截断了
-
-$('#link').onclick = function () {
-  if (!payload) return;
-  $('#m1').textContent = '正在压缩…';
-  gzipB64(payload).then(function (z) {
-    var body, tag;
-    if (z) { body = z; tag = 'z'; }
-    else { body = toB64(payload); tag = 'r'; }      // 压不了就退回原样
-    var base = location.origin + location.pathname;
-    if (body.length <= FRAG) {
-      var url = base + '#' + tag + '=' + body;
-      $('#out').value = url;
-      renderFragBtns([url]);
-      $('#m1').innerHTML = '<span class="ok">已生成恢复链接</span>（' + url.length + ' 字符' +
-        (z ? '，已压缩 ' + Math.round((1 - z.length / toB64(payload).length) * 100) + '%' : '') +
-        '）。点上方「<b>一键复制</b>」发给自己，新手机点开就自动恢复。';
-      return;
-    }
-    // 太大就切片：每条链接一片，按顺序点开，集齐自动合并
-    var parts = [], i;
-    for (i = 0; i < body.length; i += FRAG) parts.push(body.slice(i, i + FRAG));
-    var urls = parts.map(function (p, k) {
-      return base + '#' + tag + '=' + (k + 1) + '/' + parts.length + ',' + p;
-    });
-    $('#out').value = urls.join('\n\n');
-    renderFragBtns(urls);
-    $('#m1').innerHTML = '<span class="ok">数据较多，切成了 ' + parts.length + ' 条链接</span>' +
-      (z ? '（已压缩 ' + Math.round((1 - z.length / toB64(payload).length) * 100) + '%）' : '') +
-      '。<b>逐个点上方「一键复制」发给文件传输助手，在新手机上一条条点开</b>——' +
-      '点完最后一条自动拼好，顺序错了也不要紧。';
-  });
-};
-
-$('#dl').onclick = function () {
-  if (!payload) return;
-  if (isWeChat) {
-    $('#m1').textContent = '正在把微信里的真实数据装进网址…';
-    gzipB64(payload).then(function (z) {
-      var body = z || toB64(payload), tag = z ? 'dlz' : 'dlr';
-      if (body.length > 48000) {
-        $('#m1').innerHTML = '<span class="warn">数据太大，网址装不下</span>（压缩后 ' + body.length + ' 字）。请改用「<b>生成恢复链接</b>」（自动分片）。';
-        return;
-      }
-      var carryUrl = location.origin + location.pathname + '#' + tag + '=' + body;
-      try { history.replaceState(null, '', carryUrl); } catch (e) { location.hash = '#' + tag + '=' + body; }
-      $('#out').value = carryUrl;
-      $('#m1').innerHTML = '<span class="ok">✅ 已把微信里的这份真实进度装进当前网址！</span><br>' +
-        '现在请点微信右上角「<b>···</b>」→「<b>在浏览器中打开</b>」，系统浏览器打开后会自动下载这份微信真实进度（不会变成浏览器的旧/空数据）。';
-    });
-    return;
-  }
-  try {
-    triggerJsonDownload(payload);
-    $('#m1').innerHTML = '<span class="ok">已触发下载 .json 备份文件。</span>';
-  } catch (e) {
-    $('#m1').innerHTML = '<span class="warn">这个浏览器不支持下载</span>，请用「复制」或「生成恢复链接」。';
-  }
-};
-
-$('#file').onclick = function () { $('#fi').click(); };
-$('#fi').onchange = function () {
-  var f = this.files && this.files[0];
-  if (!f) return;
-  var r = new FileReader();
-  r.onload = function () { $('#in').value = String(r.result || ''); $('#m2').textContent = '已读入文件，点「恢复」。'; };
-  r.readAsText(f);
-};
-
-/* 点开恢复链接进来：把数据填好并直接走恢复流程，不让人再手动粘一次 */
-/* 点开恢复链接进来。三种形态：
-     #r=xxx          未压缩、单条
-     #z=xxx          gzip、单条
-     #z=2/5,xxx      gzip、第 2 片（共 5 片）——分片暂存在 localStorage，集齐自动合并 */
-var FRAG_KEY = '_yst_frag';
-(function () {
-  var h = location.hash || '';
-  /* 微信「带数据去浏览器存文件」落地处理：#dlz= / #dlr= */
-  var dlm = /^#(dlz|dlr)=(.*)$/.exec(h);
-  if (dlm) {
-    var dtag = dlm[1], dbody = dlm[2];
-    function showCarry(raw) {
-      if (!raw) {
-        $('#m2').innerHTML = '<span class="bad">从网址读取微信备份失败</span>，可能网址被截断，请回微信改用「生成恢复链接」。';
-        return;
-      }
-      var obj = null;
-      try { obj = JSON.parse(raw); } catch (e) {}
-      var cnt = obj && obj.data ? Object.keys(obj.data).length : 0;
-      $('#dlCarry').hidden = false;
-      $('#dlCarryInfo').innerHTML = '这份数据直接来自<b>微信里的真实进度</b>（共 <b>' + cnt + '</b> 项，' + bytes(raw.length) +
-        (obj && obj.at ? '，生成于 ' + obj.at : '') + '），与当前浏览器原本的数据无关。';
-      var fname = '易术堂进度-微信导出-' + new Date().toISOString().slice(0, 10) + '.json';
-      $('#dlCarrySave').onclick = function () {
-        try { triggerJsonDownload(raw, fname); $('#dlCarryMsg').innerHTML = '<span class="ok">已开始下载 ' + fname + '</span>'; }
-        catch (e) { $('#dlCarryMsg').innerHTML = '<span class="bad">当前浏览器不支持下载</span>'; }
-      };
-      $('#dlCarryImp').onclick = function () {
-        $('#in').value = raw;
-        $('#imp').click();
-      };
-      if (!isWeChat) {
-        try {
-          triggerJsonDownload(raw, fname);
-          $('#dlCarryMsg').innerHTML = '<span class="ok">已自动开始下载 ' + fname + '</span>（如未弹出请点上方绿色按钮）。';
-        } catch (e) {
-          $('#dlCarryMsg').innerHTML = '请点上方「下载 .json 备份文件」保存。';
-        }
-      } else {
-        $('#dlCarryMsg').innerHTML = '<span class="warn">你目前还在微信里</span>，请点右上角「··· → 在浏览器中打开」来下载文件。';
-      }
-    }
-    if (dtag === 'dlz') ungzipB64(dbody).then(showCarry);
-    else { var dr = null; try { dr = fromB64(dbody); } catch (e) {} showCarry(dr); }
-    return;
-  }
-
-  var m = /^#([rz])=(.*)$/.exec(h);
-  if (!m) return;
-  var tag = m[1], body = m[2];
-  var fm = /^(\d+)\/(\d+),([\s\S]*)$/.exec(body);
-
-  if (fm) {
-    var idx = +fm[1], total = +fm[2], part = fm[3];
-    var box = {};
-    try { box = JSON.parse(ls.getItem(FRAG_KEY) || '{}'); } catch (e) {}
-    if (box.total !== total || box.tag !== tag) box = { total: total, tag: tag, parts: {} };
-    box.parts[idx] = part;
-    try { ls.setItem(FRAG_KEY, JSON.stringify(box)); } catch (e) {}
-    var have = Object.keys(box.parts).length;
-    if (have < total) {
-      var miss = [];
-      for (var i = 1; i <= total; i++) if (!box.parts[i]) miss.push(i);
-      $('#m2').innerHTML = '<span class="ok">已收到第 ' + idx + ' 片</span>（' + have + '/' + total +
-        '）。<b>还差第 ' + miss.join('、') + ' 片</b>，把剩下的链接也点开。';
-      return;
-    }
-    body = '';
-    for (var j = 1; j <= total; j++) body += box.parts[j];
-    try { ls.removeItem(FRAG_KEY); } catch (e) {}   // 拼好就把碎片清掉，别占地方
-  }
-
-  function done(raw) {
-    if (!raw) {
-      $('#m2').innerHTML = '<span class="bad">这个恢复链接是坏的</span>——多半是发送时被截断了。';
-      return;
-    }
-    $('#in').value = raw;
-    $('#m2').innerHTML = '<span class="ok">从链接读到了备份</span>，点下面的「恢复」写入本机。';
-    try { $('#imp').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-  }
-  if (tag === 'z') {
-    $('#m2').textContent = '正在解压…';
-    ungzipB64(body).then(function (t) {
-      if (t) return done(t);
-      $('#m2').innerHTML = '<span class="bad">这个浏览器解不开压缩包</span>——' +
-        '请在导出的那台手机上改用「复制」或「存成文件」。';
-    });
-  } else {
-    var raw = null;
-    try { raw = fromB64(body); } catch (e) {}
-    done(raw);
-  }
-})();
-
-$('#imp').onclick = function () {
-  if (!ls) return;
-  var raw = $('#in').value.trim();
-  if (!raw) { $('#m2').innerHTML = '<span class="bad">先粘贴备份文本</span>'; return; }
-  /* 也支持直接把单条恢复链接（#z=... 或 #r=...）粘贴进输入框直接恢复 */
-  var lm = /#([rz]|dlz|dlr)=([A-Za-z0-9_-]+)$/.exec(raw);
-  if (lm) {
-    var ltag = lm[1], lbody = lm[2];
-    if (ltag === 'z' || ltag === 'dlz') {
-      $('#m2').textContent = '正在解压链接里的备份…';
-      ungzipB64(lbody).then(function (t) {
-        if (!t) { $('#m2').innerHTML = '<span class="bad">链接解压失败，可能被截断了</span>'; return; }
-        $('#in').value = t;
-        $('#imp').click();
-      });
-      return;
-    } else {
-      try { $('#in').value = fromB64(lbody); $('#imp').click(); return; } catch (e) {}
-    }
-  }
-  // ⚠️ 粘贴常带杂质：微信/输入法可能塞进零宽字符，聊天软件会把 " 变成中文引号，
-  //    有的还会在首尾加空格或把长文本截断。先洗一遍，再报错才有意义。
-  raw = raw.replace(/[\u200B-\u200D\uFEFF]/g, '')      // 零宽字符
-           .replace(/[\u201C\u201D]/g, '"')             // 中文双引号
-           .replace(/[\u2018\u2019]/g, "'")             // 中文单引号
-           .trim();
-  var i0 = raw.indexOf('{'), i1 = raw.lastIndexOf('}');
-  if (i0 > 0 || (i1 >= 0 && i1 < raw.length - 1)) raw = raw.slice(i0, i1 + 1);   // 掐掉前后多余的话
-
-  var o;
-  try { o = JSON.parse(raw); } catch (e) {
-    // 报出到底哪里不对——光说"不是备份"帮不上忙
-    var head = raw.slice(0, 24), tail = raw.slice(-24);
-    var why;
-    if (!raw) why = '框里是空的';
-    else if (raw.charAt(0) !== '{') why = '开头不是 {，而是「' + head + '…」';
-    else if (raw.charAt(raw.length - 1) !== '}') why = '结尾不是 }，最后是「…' + tail + '」——<b>多半是复制时被截断了</b>';
-    else why = '中间有损坏（' + String(e.message).slice(0, 40) + '）';
-    $('#m2').innerHTML = '<span class="bad">读不出来</span>：' + why +
-      '<br><span class="tip">收到 ' + raw.length + ' 个字符。' +
-      '如果字符数明显少于导出时提示的数目，就是没复制全——' +
-      '改用「存成文件」再用「从文件选」，或分两次复制。</span>';
-    return;
-  }
   if (!o || o.t !== 'yishutang-backup' || !o.data || typeof o.data !== 'object') {
-    $('#m2').innerHTML = '<span class="bad">这不是易术堂的备份文件</span>';
+    msgEl.innerHTML = '<span class="bad">云端备份格式异常</span>';
     return;
   }
   var keys = Object.keys(o.data);
-  if (!keys.length) { $('#m2').innerHTML = '<span class="bad">这份备份是空的</span>'; return; }
-  // 覆盖是不可逆的，先让人看清楚要写多少、其中多少会盖掉现有的
+  if (!keys.length) { msgEl.innerHTML = '<span class="bad">这份云端备份是空的</span>'; return; }
   var over = keys.filter(function (k) { return ls.getItem(k) !== null; }).length;
-  var msg = '这份备份导出于 ' + (o.at || '未知时间') + '，共 ' + keys.length + ' 项。\n' +
+  var tip = '这份云端备份生成于 ' + (o.at || '未知时间') + '，共 ' + keys.length + ' 项。\n' +
     (over ? '其中 ' + over + ' 项本机已有，会被覆盖。\n' : '') + '确定恢复吗？';
-  if (!window.confirm(msg)) { $('#m2').textContent = '已取消，什么都没动。'; return; }
+  if (!window.confirm(tip)) { msgEl.textContent = '已取消，本机数据未改动。'; return; }
   var n = 0, bad = 0;
   keys.forEach(function (k) {
-    if (SKIP.test(k)) return;            // 备份里若混进缓存键，恢复时照样跳过
+    if (SKIP.test(k)) return;
     try {
       var v = o.data[k];
-      // v2 起 value 存的是对象（省转义），v1 存的是字符串——两种都要吃得下
       ls.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
       n++;
     } catch (e) { bad++; }
   });
   render();
-  $('#m2').innerHTML = '<span class="ok">已恢复 ' + n + ' 项</span>' +
-    (bad ? '，<span class="bad">' + bad + ' 项写不进去（存储空间不足？）</span>' : '') +
+  msgEl.innerHTML = '<span class="ok">✅ 已从云端恢复 ' + n + ' 项</span>' +
+    (bad ? '，<span class="bad">' + bad + ' 项写入失败</span>' : '') +
     '。<b><a href="./">回导航看看</a></b>';
-};
+}
 
-/* ☁️ 自动云备份（GitHub 私密 Gist）界面绑定 */
 (function initCloudUI() {
   var stEl = $('#cloudStatus'), tokEl = $('#cToken'), enEl = $('#cEnable'),
       intEl = $('#cInterval'), gidEl = $('#cGistId'), msgEl = $('#mCloud');
@@ -677,14 +229,13 @@ $('#imp').onclick = function () {
     }
     var c = YG.cloudCfg();
     if (!c.token) {
-      stEl.innerHTML = '状态：<b>未配置</b>（填入 GitHub Token 后即可开启定时自动云备份）';
+      stEl.innerHTML = '状态：<b>未配置</b>（填入 GitHub Token 后即可开启自动备份）';
     } else if (!c.enabled) {
-      stEl.innerHTML = '状态：<span class="warn">已配置 Token，自动备份已暂停</span> · 上次云备份：' + fmtTime(c.lastSync) +
+      stEl.innerHTML = '状态：<span class="warn">自动备份已暂停</span> · 上次备份：' + fmtTime(c.lastSync) +
         (c.lastCount ? '（' + c.lastCount + ' 项）' : '');
     } else {
       stEl.innerHTML = '状态：<span class="ok">✅ 自动云备份运行中</span>（' + fmtInterval(c.intervalMin) + '）<br>' +
-        '上次云备份：<b>' + fmtTime(c.lastSync) + '</b>' + (c.lastCount ? '（共 ' + c.lastCount + ' 项）' : '') +
-        (c.gistId ? ' · Gist: <code>' + c.gistId.slice(0, 10) + '…</code>' : '') +
+        '上次备份：<b>' + fmtTime(c.lastSync) + '</b>' + (c.lastCount ? '（共 ' + c.lastCount + ' 项）' : '') +
         (c.lastErr ? '<br><span class="bad">最近提示：' + c.lastErr + '</span>' : '');
     }
   }
@@ -722,7 +273,7 @@ $('#imp').onclick = function () {
     }
     YG.saveCloudCfg(f);
     renderCloudStatus();
-    msgEl.innerHTML = '<span class="ok">✅ 设置已保存</span>（' + (f.enabled ? '已开启' + fmtInterval(f.intervalMin) + '自动备份' : '自动备份已关闭') + '）。';
+    msgEl.innerHTML = '<span class="ok">✅ 设置已保存</span>（' + (f.enabled ? fmtInterval(f.intervalMin) + '自动备份' : '自动备份已关闭') + '）。';
   };
 
   $('#cSaveRun').onclick = function () {
@@ -735,13 +286,13 @@ $('#imp').onclick = function () {
     if (!f.enabled) { f.enabled = true; enEl.checked = true; }
     YG.saveCloudCfg(f);
     renderCloudStatus();
-    msgEl.textContent = '正在备份到你的私密 GitHub Gist…';
+    msgEl.textContent = '正在备份到云端…';
     YG.cloudBackup({ force: true, token: f.token, gistId: f.gistId }).then(function (r) {
       var c = YG.cloudCfg();
       if (c.gistId) gidEl.value = c.gistId;
       renderCloudStatus();
       if (r.ok) {
-        msgEl.innerHTML = '<span class="ok">✅ 云端备份成功！</span>已上传 <b>' + r.count + '</b> 项（' + bytes(r.bytes || 0) + '），后续将按「' + fmtInterval(c.intervalMin) + '」后台静默自动备份。';
+        msgEl.innerHTML = '<span class="ok">✅ 云端备份成功！</span>已上传 <b>' + r.count + '</b> 项（' + bytes(r.bytes || 0) + '），后续将按「' + fmtInterval(c.intervalMin) + '」自动备份。';
       } else {
         msgEl.innerHTML = '<span class="bad">云端备份未完成</span>：' + (r.err || r.reason || '未知错误');
       }
@@ -755,7 +306,7 @@ $('#imp').onclick = function () {
       msgEl.innerHTML = '<span class="bad">请先粘贴 GitHub Token 再从云端恢复</span>';
       return;
     }
-    msgEl.textContent = '正在从你的私密 GitHub Gist 查找最新备份…';
+    msgEl.textContent = '正在从云端读取最新备份…';
     YG.cloudRestore({ token: f.token, gistId: f.gistId }).then(function (r) {
       var c = YG.cloudCfg();
       if (c.gistId) gidEl.value = c.gistId;
@@ -764,9 +315,7 @@ $('#imp').onclick = function () {
         msgEl.innerHTML = '<span class="bad">拉取失败</span>：' + (r.err || '未知错误');
         return;
       }
-      msgEl.innerHTML = '<span class="ok">已读取云端备份</span>（' + r.count + ' 项，备份时间：' + (r.at || '未知') + '），请在弹窗中确认恢复。';
-      $('#in').value = r.raw;
-      $('#imp').click();
+      applyRestoreObj(r.obj, msgEl);
     });
   };
 })();
